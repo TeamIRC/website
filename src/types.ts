@@ -315,3 +315,23 @@ export interface VerticalTabsContent {
   subtitle?: string;
   items: VerticalTabsItem[];
 }
+
+export interface TournamentMedia {
+  title: string;
+  image: string;
+  video?: string;
+  youtube?: string;
+}
+
+export interface TournamentTimelineContent {
+  intro: string;
+  items: Array<{
+    title: string;
+    period: string;
+    game: string;
+    featured?: boolean;
+    description: string;
+    stats: string[];
+    media: TournamentMedia[];
+  }>;
+}

@@ -331,6 +331,14 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
 
 /* Responsive design for template arrays */
 @media (max-width: 768px) {
+  .page:has(.template-TournamentTimeline) #title {
+    font-size: clamp(.9rem, 3.95vw, 1.3rem);
+  }
+
+  .page:has(.template-TournamentTimeline) #title::after {
+    bottom: 1.15em;
+  }
+
   #title {
     font-size: 1.3rem;
     text-align: left;

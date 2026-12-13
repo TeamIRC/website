@@ -2,40 +2,90 @@
   "templates": [
     {
       "id": "safeleague-editions",
-      "template": "CardGrid",
+      "template": "TournamentTimeline",
       "content": {
-        "subtitle": "<p>L'association prend en charge l'organisation d'événements, en ligne ou en duplex, qui poursuivent trois objectifs : identifier de nouveaux projets de développement, élargir le réseau de notre audience et du public engagé au sein de l'association, et mettre en évidence un partenaire clé qui matérialise l'une de nos thématiques de sensibilisation.</p>",
-        "columns": 2,
+        "intro": "Avec la SAFE League, les jeunes organisent des tournois en ligne, commentent les matchs et présentent leurs projets sur notre WebTV. Chaque édition associe un partenaire à l’une de nos actions de sensibilisation.",
         "items": [
           {
-            "icon": "🏆",
             "title": "1st Edition",
-            "description": "Tournoi à élimination directe sur un mois.",
-            "features": ["16 équipes", "96 joueurs", "2 divisions", "4 casters"]
+            "period": "Janvier 2021",
+            "game": "Rainbow Six Siege · Xbox",
+            "description": "Le 2 janvier, la première SAFE League débute avec les huitièmes de finale. Réparties en deux divisions selon leur niveau, les équipes s’affrontent à la manette dans un tournoi à élimination directe.",
+            "stats": ["16 équipes", "96 joueurs", "2 divisions", "4 casters"],
+            "media": [
+              { "image": "/contents/safe-league/first-semis.webp", "title": "Les deux demi-finales" },
+              { "image": "/contents/safe-league/first-poster.webp", "title": "Affiche de la première édition" },
+              { "image": "/contents/safe-league/first-final.webp", "title": "Finale entre Smoken Esport et Ryujin" }
+            ]
           },
           {
-            "icon": "🏆",
             "title": "April Edition",
-            "description": "Tournoi organisé sur un mois avec deux niveaux de compétition.",
-            "features": ["16 équipes", "112 joueurs", "2 divisions", "6 casters"]
+            "period": "Avril – mai 2021",
+            "game": "Rainbow Six Siege · Xbox",
+            "description": "Les quarts de finale débutent le 9 avril. Six casters se relaient pour commenter les rencontres des deux divisions. Le programme prévoit les finales et un match d’exhibition le week-end du 30 avril au 2 mai.",
+            "stats": ["16 équipes", "112 joueurs", "2 divisions", "6 casters"],
+            "media": [
+              { "image": "/contents/safe-league/april-trailer.webp", "title": "Bande-annonce de l’April Edition", "video": "/contents/safe-league/april.mp4", "youtube": "itMu19lTs8E" },
+              { "image": "/contents/safe-league/april-week.webp", "title": "Programme du premier week-end" },
+              { "image": "/contents/safe-league/april-table.webp", "title": "Tableau des quarts de finale de la première division" },
+              { "image": "/contents/safe-league/april-trophy.webp", "title": "Palmarès de l’April Edition" }
+            ]
           },
           {
-            "icon": "☀️",
             "title": "Summer Edition",
-            "description": "Une édition estivale organisée avec MTP Esport, club esport professionnel à Montpellier.",
-            "features": ["16 équipes", "128 joueurs", "2 divisions", "6 casters", "Partenariat MTP Esport"]
+            "period": "Juillet 2021",
+            "game": "Rainbow Six Siege · Xbox",
+            "description": "Les premières rencontres ont lieu du 9 au 11 juillet. À Montpellier, MTP Esport accueille l’émission qui précède la finale. IRC Astro et MadSnow remportent chacune leur division.",
+            "stats": ["16 équipes", "128 joueurs", "2 divisions", "6 casters"],
+            "media": [
+              { "image": "/contents/safe-league/summer-winners.webp", "title": "IRC Astro et MadSnow, vainqueurs de l’édition" },
+              { "image": "/contents/safe-league/summer-show.webp", "title": "Avant la finale chez MTP Esport", "youtube": "x_ojkpbhw9M" },
+              { "image": "/contents/safe-league/summer-results.webp", "title": "Résultats du week-end du 9 au 11 juillet" },
+              { "image": "/contents/safe-league/summer-final.webp", "title": "Affiche de la finale avec MTP Esport" }
+            ]
           },
           {
-            "icon": "📅",
             "title": "Season One",
-            "description": "Un championnat sur deux mois organisé sous licence officielle Ubisoft.",
-            "features": ["20 équipes", "160 joueurs", "2 divisions", "8 casters", "Partenariat MTP Esport"]
+            "period": "Septembre – décembre 2021",
+            "game": "Rainbow Six Siege · Xbox",
+            "description": "Avec MTP Esport, la SAFE League adopte un format de championnat. Dix semaines de poules précèdent les phases finales. Chaque semaine, le Safe Show revient sur les matchs et donne la parole aux invités de l’association.",
+            "stats": ["20 équipes", "160 joueurs", "2 divisions", "8 casters"],
+            "media": [
+              { "image": "/contents/safe-league/season-teams.webp", "title": "Les équipes des divisions compétitive et académique" },
+              { "image": "/contents/safe-league/season-format.webp", "title": "Des phases de poules aux finales" },
+              { "image": "/contents/safe-league/season-results.webp", "title": "Résultats de la première semaine" }
+            ]
           },
           {
-            "icon": "⚡",
-            "title": "Safe League X Rigel",
-            "description": "Une journée de compétition dont tous les matchs sont diffusés sur la chaîne Team IRC, avec le soutien du Village Esport.",
-            "features": ["16 équipes", "48 joueurs", "3 casters", "Tous les matchs diffusés"]
+            "title": "Summer 2022",
+            "featured": true,
+            "period": "27 juin – 27 août 2022",
+            "game": "Rainbow Six Siege · Xbox",
+            "description": "L’émission du 25 juin ouvre cette édition sous licence officielle Ubisoft. Après neuf semaines de compétition, FDA Esports remporte la division compétitive et Clyver la division académique.",
+            "stats": ["9 semaines", "2 divisions", "10 matchs par semaine"],
+            "media": [
+              { "image": "/contents/safe-league/trailer.webp", "title": "Bande-annonce de Summer 2022", "video": "/contents/safe-league/trailer.mp4" },
+              { "image": "/contents/safe-league/summer22-safe-show.png", "title": "SAFE Show ! · Summer 2022" },
+              { "image": "/contents/safe-league/summer22-teams.webp", "title": "Répartition des équipes dans les deux divisions" },
+              { "image": "/contents/safe-league/summer22-scores.webp", "title": "Classement de la division compétitive en semaine 9" },
+              { "image": "/contents/safe-league/summer22-winner.webp", "title": "Récompenses de FDA Esports" },
+              { "image": "/contents/safe-league/summer22-academy.webp", "title": "Récompenses de Clyver" },
+              { "image": "/contents/safe-league/clutch.webp", "title": "Semaine 5 · Un contre trois", "video": "/contents/safe-league/clutch.mp4" },
+              { "image": "/contents/safe-league/slayer.webp", "title": "Semaine 5 · Slayer", "video": "/contents/safe-league/slayer.mp4" },
+              { "image": "/contents/safe-league/thvnder.webp", "title": "Semaine 5 · Thvnder", "video": "/contents/safe-league/thvnder.mp4" },
+              { "image": "/contents/safe-league/twitch.webp", "title": "Semaine 5 · Extrait du direct", "video": "/contents/safe-league/twitch.mp4" },
+              { "image": "/contents/safe-league/summer22-move.webp", "title": "Move de la semaine · Semaine 9", "youtube": "FUhkJ-__NkQ" }
+            ]
+          },
+          {
+            "title": "SAFE League × Rigel",
+            "period": "Décembre 2022",
+            "game": "Rocket League",
+            "description": "Le week-end du 17 décembre, Rigel Esport et Team IRC organisent une journée de compétition avec le soutien d’Esports Village. Les trois casters commentent tous les matchs en direct sur la chaîne Team IRC.",
+            "stats": ["16 équipes", "48 joueurs", "3 casters"],
+            "media": [
+              { "image": "/contents/SAFE_League_RL_alpha.webp", "title": "Logo de la SAFE League sur Rocket League" }
+            ]
           }
         ]
       }
