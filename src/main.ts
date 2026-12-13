@@ -11,6 +11,7 @@ import {
     FaAt,
     FaPhone,
     FaEnvelope,
+    FaArrowUp,
 } from "oh-vue-icons/icons";
 import { createApp } from 'vue'
 import Vue3Marquee from "vue3-marquee"
@@ -31,6 +32,7 @@ addIcons(
     FaAt,
     FaPhone,
     FaEnvelope,
+    FaArrowUp,
 );
 
 createApp(App)

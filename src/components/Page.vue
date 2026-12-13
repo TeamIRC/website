@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed } from "vue";
 import { useRoute } from "vue-router";
+import { usePreferredReducedMotion, useWindowScroll } from "@vueuse/core";
 import { Base, default as templates } from "../templates";
 import type { PageData, TemplateItem } from "../types";
 
@@ -10,6 +11,19 @@ const pageData = shallowRef((await import(`../pages/${root}/${page}.json`)).defa
 const edit = ref(false);
 localStorage.setItem('origin', route.fullPath);
 const login = localStorage.getItem('login');
+
+const pageTitle = ref<HTMLHeadingElement | null>(null);
+const { y: scrollY } = useWindowScroll();
+const showBackToTop = computed(() => scrollY.value > 400);
+const reducedMotion = usePreferredReducedMotion();
+
+const scrollToTop = () => {
+  pageTitle.value?.focus({ preventScroll: true });
+  window.scrollTo({
+    top: 0,
+    behavior: reducedMotion.value === "reduce" ? "auto" : "smooth",
+  });
+};
 
 // Enhanced data handling for both single template and template arrays
 const isTemplateArray = computed(() => {
@@ -129,7 +143,7 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
 <template>
   <div class="page">
     <div id="title">
-      <h1>{{ title }}</h1>
+      <h1 ref="pageTitle" tabindex="-1">{{ title }}</h1>
       <button v-if="login"
         @click="edit = !edit">
         {{ edit ? "Mettre-à-jour" : "Editer" }}
@@ -173,6 +187,17 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
         />
       </div>
     </div>
+
+    <button
+      v-if="showBackToTop"
+      type="button"
+      class="back-to-top"
+      aria-label="Retour en haut de page"
+      title="Retour en haut de page"
+      @click="scrollToTop"
+    >
+      <v-icon name="fa-arrow-up" scale="1.25" aria-hidden="true" />
+    </button>
   </div>
 </template>
 
@@ -180,16 +205,18 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
 .page {
   font-family: "NeuePlak-Light";
   width: 100%;
+  display: flex;
+  flex-direction: column;
   flex-grow: 1;
   background-color: var(--page-bg);
   color: var(--page-txt);
 }
 
 #title {
+  align-self: center;
   padding: 0;
   color: var(--page-title);
   position: relative;
-  display: inline-block;
   font-family: "NeuePlak-Bold";
   font-size: 1.6em;
   line-height: 1.1;
@@ -213,6 +240,7 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
 .template-container {
   display: flex;
   flex-direction: column;
+  flex-grow: 1;
   width: 100%;
 }
 
@@ -226,6 +254,7 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
 }
 
 .template-item:last-child {
+  flex-grow: 1;
   width: 100%;
   position: relative;
 }
@@ -242,6 +271,38 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
 
 .template-item :deep(h2) {
   padding-bottom: 2rem;
+}
+
+.back-to-top {
+  --size: 3rem;
+  --gap: 1rem;
+  position: sticky;
+  bottom: max(var(--gap), env(safe-area-inset-bottom));
+  align-self: flex-end;
+  z-index: 3;
+  /* Keep the button above the footer without adding height to the page. */
+  margin: calc(-1 * (var(--size) + var(--gap))) var(--gap) var(--gap) 0;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: none;
+  border-radius: 50%;
+  background: var(--foot-text);
+  color: var(--foot-bg);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  cursor: pointer;
+}
+
+.back-to-top:hover {
+  background: var(--br2-dk-3);
+  color: var(--br2-lt-1);
+}
+
+.back-to-top:focus-visible {
+  outline: 3px solid var(--page-txt);
+  outline-offset: 3px;
 }
 
 /* Error and warning message styles */
@@ -282,7 +343,7 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
   }
 
   .page {
-    padding: 15px;
+    padding: 15px 15px 0;
   }
 
   .error-message,
