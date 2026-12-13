@@ -371,7 +371,7 @@ onUnmounted(() => {
     right: -100%;
     height: 100vh;
     width: 100%;
-    background: white;
+    background: var(--nav-mobile-bg);
     flex-direction: column;
     padding: 2rem;
     margin: 0;
@@ -407,10 +407,6 @@ onUnmounted(() => {
     translate: 0px;
     grid-template-columns: 1fr;
     gap: 1rem;
-  }
-
-  .dark .nav-links {
-    background: #1a1a1a;
   }
 }
 </style>

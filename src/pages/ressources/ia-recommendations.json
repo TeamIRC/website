@@ -189,7 +189,7 @@
     {
       "id": "tags-footer",
       "template": "Base",
-      "content": "<div style='display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;'><span style='background-color: rgba(255, 255, 255, 0.2); padding: 0.75rem 1.5rem; border-radius: 2rem; font-size: 1rem; font-weight: 600; backdrop-filter: blur(10px); color: white;'>🤖 Explore</span><span style='background-color: rgba(255, 255, 255, 0.2); padding: 0.75rem 1.5rem; border-radius: 2rem; font-size: 1rem; font-weight: 600; backdrop-filter: blur(10px); color: white;'>🎨 Crée</span><span style='background-color: rgba(255, 255, 255, 0.2); padding: 0.75rem 1.5rem; border-radius: 2rem; font-size: 1rem; font-weight: 600; backdrop-filter: blur(10px); color: white;'>📚 Apprends</span><span style='background-color: rgba(255, 255, 255, 0.2); padding: 0.75rem 1.5rem; border-radius: 2rem; font-size: 1rem; font-weight: 600; backdrop-filter: blur(10px); color: white;'>🤝 Partage</span></div>"
+      "content": "<div style='display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;'><span style='background-color: var(--br2-dk-4); padding: 0.75rem 1.5rem; border-radius: 2rem; font-size: 1rem; font-weight: 600; color: var(--white);'>🤖 Explore</span><span style='background-color: var(--br2-dk-4); padding: 0.75rem 1.5rem; border-radius: 2rem; font-size: 1rem; font-weight: 600; color: var(--white);'>🎨 Crée</span><span style='background-color: var(--br2-dk-4); padding: 0.75rem 1.5rem; border-radius: 2rem; font-size: 1rem; font-weight: 600; color: var(--white);'>📚 Apprends</span><span style='background-color: var(--br2-dk-4); padding: 0.75rem 1.5rem; border-radius: 2rem; font-size: 1rem; font-weight: 600; color: var(--white);'>🤝 Partage</span></div>"
     }
   ]
 }

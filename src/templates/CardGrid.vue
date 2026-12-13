@@ -240,7 +240,6 @@ const removeItem = (index: number) => {
 .section-subtitle {
   font-size: 1.1rem;
   color: var(--page-txt);
-  opacity: 0.8;
   max-width: 700px;
   margin: 0 auto;
 }
@@ -269,7 +268,7 @@ const removeItem = (index: number) => {
   background-color: var(--card-bg-alt);
   border-radius: 1rem;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 15px -6px var(--shadow-soft);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
@@ -277,22 +276,22 @@ const removeItem = (index: number) => {
 
 .card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 25px -10px var(--shadow-strong);
 }
 
 /* En-têtes de carte avec gradient */
 .color-header {
   padding: 1.5rem;
-  color: white;
+  color: var(--white);
 }
 
-.gradient-blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
-.gradient-purple { background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%); }
-.gradient-green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-.gradient-orange { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
-.gradient-red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
-.gradient-pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
-.gradient-gray { background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%); }
+.gradient-blue { background: linear-gradient(135deg, var(--gradient-blue-start) 0%, var(--gradient-blue-end) 100%); }
+.gradient-purple { background: linear-gradient(135deg, var(--gradient-purple-start) 0%, var(--gradient-purple-end) 100%); }
+.gradient-green { background: linear-gradient(135deg, var(--gradient-green-start) 0%, var(--gradient-green-end) 100%); }
+.gradient-orange { background: linear-gradient(135deg, var(--gradient-orange-start) 0%, var(--gradient-orange-end) 100%); }
+.gradient-red { background: linear-gradient(135deg, var(--gradient-red-start) 0%, var(--gradient-red-end) 100%); }
+.gradient-pink { background: linear-gradient(135deg, var(--gradient-pink-start) 0%, var(--gradient-pink-end) 100%); }
+.gradient-gray { background: linear-gradient(135deg, var(--gradient-gray-start) 0%, var(--gradient-gray-end) 100%); }
 
 .tool-meta {
   display: flex;
@@ -317,7 +316,7 @@ const removeItem = (index: number) => {
 }
 
 .tool-age {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--br2-dk-4);
   padding: 0.25rem 0.75rem;
   border-radius: 1rem;
   font-size: 0.85rem;
@@ -331,7 +330,7 @@ const removeItem = (index: number) => {
 }
 
 .category-tag {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--br2-dk-4);
   padding: 0.25rem 0.75rem;
   border-radius: 1rem;
   font-size: 0.8rem;
@@ -508,7 +507,7 @@ const removeItem = (index: number) => {
 
 .tool-link:hover {
   background-color: var(--br2-dk-2);
-  color: white;
+  color: var(--white);
 }
 
 /* Mode édition */
@@ -552,7 +551,7 @@ const removeItem = (index: number) => {
 
 .remove-btn {
   background-color: var(--red-dk-2);
-  color: white;
+  color: var(--white);
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
@@ -562,7 +561,7 @@ const removeItem = (index: number) => {
 
 .add-btn {
   background-color: var(--gre-dk-1);
-  color: white;
+  color: var(--white);
   border: none;
   padding: 1rem;
   border-radius: 0.5rem;

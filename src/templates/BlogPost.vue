@@ -26,7 +26,7 @@ watch(
 	text-align: right;
 	font-style: italic;
 	margin-bottom: 32px;
-	color: var(--secondary-lt-2);
+	color: var(--page-meta);
 	font-size: 0.95em;
 }
 
@@ -45,7 +45,7 @@ article {
 :deep(p::first-letter) {
 	font-size: 200%;
 	font-weight: 800;
-	color: var(--primary-lt-3);
+	color: var(--page-accent);
     float: left;
     margin-right: 8px;
     line-height: 1;
@@ -55,9 +55,9 @@ article {
 	display: block;
 	margin: 48px 10%;
 	padding: 24px;
-	border-left: 4px solid var(--primary-lt-3);
-	background-color: var(--secondary-dk-3);
-	color: var(--secondary-lt-3);
+	border-left: 4px solid var(--page-accent);
+	background-color: var(--page-bg);
+	color: var(--page-txt);
 	font-style: italic;
 	line-height: 1.8;
 	border-radius: 0 8px 8px 0;
@@ -65,7 +65,7 @@ article {
 
 :deep(h1), :deep(h2), :deep(h3) {
 	margin: 40px 0 20px;
-	color: var(--primary-lt-3);
+	color: var(--page-accent);
 }
 
 :deep(img) {
@@ -73,6 +73,6 @@ article {
 	margin: 32px auto;
 	display: block;
 	border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    box-shadow: 0 10px 30px -12px var(--shadow-strong);
 }
 </style>

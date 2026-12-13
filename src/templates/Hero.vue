@@ -123,9 +123,9 @@ watch(
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #3b82f6 0%, #9333ea 50%, #ec4899 100%);
+  background: linear-gradient(135deg, var(--gradient-blue-start) 0%, var(--gradient-purple-start) 50%, var(--gradient-pink-start) 100%);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: var(--transparent);
   background-clip: text;
 }
 
@@ -133,7 +133,6 @@ watch(
   font-size: 1.25rem;
   line-height: 1.8;
   color: var(--page-txt);
-  opacity: 0.9;
   margin-bottom: 3rem;
   max-width: 800px;
   margin-left: auto;
@@ -157,18 +156,18 @@ watch(
   border-radius: 0.75rem;
   text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 15px -6px var(--shadow-soft);
 }
 
 .cta-primary {
   background-color: var(--gre-dk-1);
-  color: white;
+  color: var(--white);
 }
 
 .cta-primary:hover {
   background-color: var(--gre-dk-2);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 25px -10px var(--shadow-strong);
 }
 
 .cta-secondary {

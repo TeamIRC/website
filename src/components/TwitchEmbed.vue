@@ -88,13 +88,13 @@ onMounted(() => {
     width: 16px;
     height: 16px;
     padding: 0px;
-	border: 1px solid var(--1-bg);
-	background-color: var(--1-txt);
+	border: 1px solid var(--card-bg);
+	background-color: var(--card-bg-alt);
 	transition: 200ms;
 }
 
 .chat-buttons > button:hover {
-	background-color: var(--2-bg);
+	background-color: var(--page-txt);
 }
 
 .chat-buttons > button > svg {
@@ -103,12 +103,12 @@ onMounted(() => {
 }
 
 .chat-buttons > button svg path {
-    color: var(--2-bg);
+    color: var(--page-txt);
 	transition: 200ms;
 }
 
 .chat-buttons > button:hover svg path{
-    color: var(--1-txt);
+    color: var(--card-bg-alt);
 }
 
 .twitch-chat > iframe {

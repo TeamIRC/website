@@ -202,6 +202,7 @@ function addTip(item: VerticalTabsItem) {
 
 <style scoped>
 .vertical-tabs {
+  --tabs-blue: var(--page-accent);
   --tabs-bg: var(--card-bg-alt);
   --tabs-bg-alt: var(--card-bg-alt2);
   --tabs-text: var(--page-txt);
@@ -235,28 +236,28 @@ function addTip(item: VerticalTabsItem) {
 .vertical-tabs-panel { grid-area: 1 / 1; min-width: 0; min-height: 440px; padding: clamp(1.25rem, 3vw, 2rem); outline: 1px solid var(--tabs-border); border-radius: 0 16px 16px 16px; background: var(--tabs-bg); }
 .vertical-tabs-panel[inert] { visibility: hidden; }
 .vertical-tabs-panel-heading { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.2rem; }
-.vertical-tabs-detail-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: var(--tabs-blue-soft); color: var(--tabs-blue); font-size: 1.4rem; }
-.vertical-tabs-counter { color: var(--tabs-secondary); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.vertical-tabs-detail-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: var(--page-bg); color: var(--tabs-blue); font-size: 1.4rem; }
+.vertical-tabs-counter { color: var(--tabs-text); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
 .vertical-tabs-panel h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); line-height: 1.3; }
-.vertical-tabs-description { margin-top: 1rem; max-width: 75ch; color: var(--tabs-secondary); line-height: 1.7; }
+.vertical-tabs-description { margin-top: 1rem; max-width: 75ch; color: var(--tabs-text); line-height: 1.7; }
 .vertical-tabs-description :deep(ul), .vertical-tabs-description :deep(ol) { padding-left: 1.4rem; }
 .vertical-tabs-description :deep(a) { color: var(--tabs-blue); }
 .vertical-tabs-panel-with-image { position: relative; isolation: isolate; display: flex; align-items: flex-end; justify-content: flex-end; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; padding: 1.5rem; }
 .vertical-tabs-backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
-.vertical-tabs-caption { max-width: min(32rem, 100%); padding: 1rem 1.25rem; border: 1px solid rgb(255 255 255 / 20%); border-radius: 12px; background: rgb(12 28 42 / 90%); color: #fff; }
+.vertical-tabs-caption { max-width: min(32rem, 100%); padding: 1rem 1.25rem; border: 1px solid var(--br1-dk-1); border-radius: 12px; background: var(--tabs-caption-bg); color: var(--white); }
 .vertical-tabs-caption .vertical-tabs-description { margin-top: 0; max-width: none; color: inherit; }
 .vertical-tabs-caption .vertical-tabs-description :deep(a) { color: inherit; text-decoration: underline; }
-.vertical-tabs-caption .vertical-tabs-tips { border-color: rgb(255 255 255 / 25%); }
+.vertical-tabs-caption .vertical-tabs-tips { border-color: var(--br1-lt-4); }
 .vertical-tabs-caption .vertical-tabs-tips h4 { color: inherit; }
 .vertical-tabs-caption .vertical-tabs-tips li::marker { color: inherit; }
 .vertical-tabs-tips { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--tabs-border); }
 .vertical-tabs-tips h4 { display: flex; align-items: center; gap: .6rem; margin-bottom: .8rem; color: var(--tabs-green); }
 .vertical-tabs-tips ul { display: grid; gap: .7rem; padding-left: 1.2rem; max-width: 75ch; line-height: 1.6; }
 .vertical-tabs-tips li::marker { color: var(--tabs-green); }
-.vertical-tabs-empty { padding: 1rem 0; color: var(--tabs-secondary); }
+.vertical-tabs-empty { padding: 1rem 0; color: var(--tabs-text); }
 .vertical-tabs-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
 .vertical-tabs label { display: flex; flex-direction: column; gap: .4rem; min-width: 0; line-height: 1.5; }
-.vertical-tabs-field-hint { font-size: .85rem; color: var(--tabs-secondary); }
+.vertical-tabs-field-hint { font-size: .85rem; color: var(--tabs-text); }
 .vertical-tabs input, .vertical-tabs textarea { width: 100%; min-width: 0; padding: .7rem; border: 1px solid var(--tabs-border); border-radius: 8px; background: var(--tabs-bg); color: var(--tabs-text); font: inherit; font-size: 1rem; }
 .vertical-tabs textarea { resize: vertical; }
 .vertical-tabs-editor { min-width: 0; padding: 1.25rem; margin: 1.5rem 0; border: 1px solid var(--tabs-border); border-radius: 12px; }
@@ -267,8 +268,8 @@ function addTip(item: VerticalTabsItem) {
 .vertical-tabs button:not(.vertical-tabs-tab) { padding: .65rem .8rem; min-height: 44px; border: 1px solid var(--tabs-border); border-radius: 8px; background: var(--tabs-bg); color: var(--tabs-blue); font: inherit; cursor: pointer; }
 .vertical-tabs button.vertical-tabs-remove { color: var(--red-dk-2); }
 :global(html.dark .vertical-tabs button.vertical-tabs-remove) { color: var(--red-lt-3); }
-.vertical-tabs button:disabled { opacity: .4; cursor: default; }
-.vertical-tabs button:focus-visible, .vertical-tabs-panel:focus-visible { outline: 3px solid var(--tabs-blue, var(--page-txt)); outline-offset: 3px; }
+.vertical-tabs button:disabled { background: var(--page-bg); color: var(--page-title); border-style: dashed; cursor: not-allowed; }
+.vertical-tabs button:focus-visible, .vertical-tabs-panel:focus-visible { outline: 3px solid var(--tabs-blue); outline-offset: 3px; }
 
 @media (max-width: 720px) {
   .vertical-tabs { width: calc(100% - 1rem); }

@@ -87,10 +87,10 @@ onBeforeUnmount(() => editor.value?.destroy())
 
 <template>
     <div id="editor-menu" v-if="editor">
-        <button @click="editor.chain().focus().undo().run()" :disabled="!editor.can().chain().focus().undo().run()" style="--clr:#FF44CC">
+        <button @click="editor.chain().focus().undo().run()" :disabled="!editor.can().chain().focus().undo().run()" style="--clr:var(--editor-undo)">
             <SVGIcon name="arrow-go-back-line" alt="undo" /><span></span>
         </button>
-        <button @click="editor.chain().focus().redo().run()" :disabled="!editor.can().chain().focus().redo().run()" style="--clr:#39FF14">
+        <button @click="editor.chain().focus().redo().run()" :disabled="!editor.can().chain().focus().redo().run()" style="--clr:var(--editor-redo)">
             <SVGIcon name="arrow-go-forward-line" alt="redo" /><span></span>
         </button>
         <BubbleMenu :editor="editor" :tippyOptions="{ duration: 100 }">
@@ -188,7 +188,7 @@ onBeforeUnmount(() => editor.value?.destroy())
 
 [id^="tippy-"] button:disabled,
 #editor-menu button:disabled {
-	background-color: var(--2-txt);
+	background-color: var(--page-bg);
 }
 
 [id^="tippy-"] button:disabled span,
@@ -199,42 +199,42 @@ onBeforeUnmount(() => editor.value?.destroy())
 [id^="tippy-"] button,
 #editor-menu button {
 	position: relative;
-	border: 1px solid var(--1-bg);
-	background-color: var(--1-txt);
+	border: 1px solid var(--card-bg);
+	background-color: var(--card-bg-alt);
 	padding: 3px;
 	transition: 200ms;
 }
 
 [id^="tippy-"] button svg path,
 #editor-menu button svg path {
-    color: var(--2-bg);
+    fill: var(--clr, var(--page-txt));
 }
 
 [id^="tippy-"] button.is-active,
 #editor-menu button.is-active {
-    background-color: var(--2-bg);
+    background-color: var(--page-txt);
 }
 
 [id^="tippy-"] button.is-active svg path,
 #editor-menu button.is-active svg path {
-    color: var(--1-txt);
+    fill: var(--card-bg-alt);
 }
 
 [id^="tippy-"] button.is-active span::before,
 [id^="tippy-"] button.is-active span::after,
 #editor-menu button.is-active span::before,
 #editor-menu button.is-active span::after {
-	border: 2px solid var(--1-txt);
+	border: 2px solid var(--card-bg-alt);
 }
 
 [id^="tippy-"] button:not(:disabled):hover,
 #editor-menu button:not(:disabled):hover {
-	background-color: var(--2-bg);
+	background-color: var(--clr, var(--page-txt));
 }
 
 [id^="tippy-"] button:not(:disabled):hover svg path,
-#editor-menu button:not(:disabled):hover svg path{
-    color: var(--1-txt);
+#editor-menu button:not(:disabled):hover svg path {
+    fill: var(--card-bg-alt);
 }
 
 [id^="tippy-"] button span,
@@ -250,7 +250,7 @@ onBeforeUnmount(() => editor.value?.destroy())
 #editor-menu button span::after {
 	content: "";
 	position: absolute;
-	border: 2px solid var(--2-bg);
+	border: 2px solid var(--clr, var(--page-txt));
     width: 0px;
     transition: 200ms cubic-bezier(0.0, 0.8, 0.8, 1.0);
 }
@@ -259,7 +259,7 @@ onBeforeUnmount(() => editor.value?.destroy())
 [id^="tippy-"] button:not(:disabled):hover span::after,
 #editor-menu button:not(:disabled):hover span::before,
 #editor-menu button:not(:disabled):hover span::after {
-	border: 2px solid var(--1-txt);
+	border: 2px solid var(--card-bg-alt);
 	width: calc(100% - 2px)
 }
 

@@ -29,6 +29,16 @@
   --red-dk-3: #6B3142;
   --red-dk-4: #4B2530;
   --red-dk-5: #2E191E;
+  --yel-lt-1: #FFFFE4;
+  --yel-lt-2: #E0E010;
+  --yel-lt-3: #C1C018;
+  --yel-lt-4: #A2A11B;
+  --yel-lt-5: #8B8A1B;
+  --yel-dk-1: #74721B;
+  --yel-dk-2: #5D5B19;
+  --yel-dk-3: #474516;
+  --yel-dk-4: #333213;
+  --yel-dk-5: #211F0E;
   --gre-lt-1: #F7FFF9;
   --gre-lt-2: #07F88D;
   --gre-lt-3: #1BD47A;
@@ -79,12 +89,38 @@
   --br3-dk-3: #1D4669;
   --br3-dk-4: #1A324A;
   --br3-dk-5: #14202C;
+
+  /* Couleurs neutres */
+  --transparent: transparent;
+  --white: var(--br2-lt-1);
+
+  /* Dégradés des cartes et du bandeau */
+  --gradient-blue-start: #3b82f6;
+  --gradient-blue-end: #2563eb;
+  --gradient-purple-start: #9333ea;
+  --gradient-purple-end: #7c3aed;
+  --gradient-green-start: #10b981;
+  --gradient-green-end: #059669;
+  --gradient-orange-start: #f97316;
+  --gradient-orange-end: #ea580c;
+  --gradient-red-start: #ef4444;
+  --gradient-red-end: #dc2626;
+  --gradient-pink-start: #ec4899;
+  --gradient-pink-end: #db2777;
+  --gradient-gray-start: #6b7280;
+  --gradient-gray-end: #4b5563;
+
+  /* Navigation et images */
+  --carousel-button-bg: var(--br1-dk-2);
+  --carousel-button-hover: var(--br1-dk-5);
+  --tabs-caption-bg: var(--br2-dk-5);
 }
 
 /* Theme Light */
 :root {
   /* Navigation */
   --nav-bg: var(--br2-lt-1);
+  --nav-mobile-bg: var(--br2-lt-1);
   --nav-box: var(--br2-dk-2);
   --nav-item: var(--br2-dk-3);
   --nav-item-hover: var(--br2-lt-3);
@@ -102,11 +138,32 @@
   --page-bg-alt: var(--br2-lt-4);
   --page-title: var(--br2-dk-2);
   --page-txt: var(--br2-dk-5);
+  --page-accent: var(--br3-dk-3);
+  --page-link: var(--br3-dk-2);
+  --page-meta: var(--br2-dk-4);
 
   /* Cards */
   --card-bg: var(--br2-dk-2);
   --card-bg-alt: var(--br2-lt-1);
   --card-bg-alt2: var(--br2-lt-5);
+  --card-hover: var(--br2-lt-3);
+  --card-text: var(--br2-lt-1);
+
+  /* Ombres */
+  --shadow-soft: var(--br1-lt-3);
+  --shadow-strong: var(--br1-lt-4);
+
+  /* Éditeur */
+  --editor-undo: var(--red-dk-2);
+  --editor-redo: var(--gre-dk-2);
+
+  /* Messages */
+  --error-bg: var(--red-lt-2);
+  --error-border: var(--red-dk-1);
+  --error-text: var(--red-dk-3);
+  --warning-bg: var(--yel-lt-1);
+  --warning-border: var(--yel-dk-1);
+  --warning-text: var(--yel-dk-3);
 
   /* Footer */
   --foot-bg: var(--br2-lt-3);
@@ -122,9 +179,11 @@
 }
 
 /* Theme Dark */
-:root[class~="dark"] {
+:root[class~="dark"],
+:root[data-theme="dark"] {
   /* Navigation */
   --nav-bg: var(--br2-dk-3);
+  --nav-mobile-bg: var(--br2-dk-5);
   --nav-box: var(--br2-lt-3);
   --nav-item: var(--br2-lt-3);
   --nav-item-hover: var(--br2-dk-3);
@@ -141,11 +200,32 @@
   --page-bg-alt: var(--br2-dk-2);
   --page-title: var(--br2-lt-4);
   --page-txt: var(--br2-lt-2);
+  --page-accent: var(--br3-lt-2);
+  --page-link: var(--br3-lt-3);
+  --page-meta: var(--br2-lt-2);
 
   /* Cards */
   --card-bg: var(--br2-lt-4);
   --card-bg-alt: var(--br2-dk-3);
   --card-bg-alt2: var(--br2-dk-1);
+  --card-hover: var(--br2-dk-5);
+  --card-text: var(--br2-dk-5);
+
+  /* Ombres */
+  --shadow-soft: var(--br3-dk-5);
+  --shadow-strong: var(--br1-dk-5);
+
+  /* Éditeur */
+  --editor-undo: var(--red-lt-3);
+  --editor-redo: var(--gre-lt-3);
+
+  /* Messages */
+  --error-bg: var(--red-dk-5);
+  --error-border: var(--red-lt-5);
+  --error-text: var(--red-lt-2);
+  --warning-bg: var(--yel-dk-5);
+  --warning-border: var(--yel-lt-4);
+  --warning-text: var(--yel-lt-2);
 
   /* Footer */
   --foot-bg: var(--br2-dk-5);
@@ -158,6 +238,23 @@
   /* Valid */
   --valid-bg: var(--gre-lt-4);
   --valid-text: var(--gre-dk-4);  
+}
+
+/* Les listes du blog, du wiki et les aperçus suivent aussi le thème système. */
+@media (prefers-color-scheme: dark) {
+  .article-theme {
+    --page-bg: var(--br2-dk-4);
+    --page-txt: var(--br2-lt-2);
+    --page-accent: var(--br3-lt-2);
+    --page-link: var(--br3-lt-3);
+    --page-meta: var(--br2-lt-2);
+    --card-bg: var(--br2-lt-4);
+    --card-bg-alt: var(--br2-dk-3);
+    --shadow-soft: var(--br3-dk-5);
+    --shadow-strong: var(--br1-dk-5);
+    --editor-undo: var(--red-lt-3);
+    --editor-redo: var(--gre-lt-3);
+  }
 }
 
 * {

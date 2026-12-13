@@ -212,12 +212,12 @@ onBeforeUnmount(() => clearInterval(interval));
 }
 
 .webtv-error {
-	border: 1px solid var(--secondary-lt-2);
+	border: 1px solid var(--page-meta);
 	border-radius: 8px;
 	margin: 1rem auto;
 	max-width: 720px;
 	padding: 1rem;
-	background-color: var(--secondary-dk-2);
+	background-color: var(--card-bg-alt);
 	font-weight: bold;
 	text-align: center;
 }
@@ -225,10 +225,10 @@ onBeforeUnmount(() => clearInterval(interval));
 .card {
     display: flex;
 	height: calc(100% - 32px);
-	border: 1px solid var(--secondary-lt-2);
+	border: 1px solid var(--page-meta);
 	border-radius: 16px;
     padding: 16px;
-	background-color: var(--secondary-dk-2);
+	background-color: var(--card-bg-alt);
     text-align: center;
 	font-weight: bold;
 }
@@ -248,12 +248,12 @@ onBeforeUnmount(() => clearInterval(interval));
 }
 
 #streams .card:not(.active):hover {
-	background-color: var(--secondary-dk-4);
+	background-color: var(--card-hover);
 	cursor: pointer;
 }
 
 #streams .card.active {
-	background-color: var(--secondary-dk-3);
+	background-color: var(--page-bg);
 }
 
 #streams .card > * {
@@ -266,7 +266,7 @@ onBeforeUnmount(() => clearInterval(interval));
     display: flex;
     position: relative;
     width: 20%;
-	border-right: 1px solid var(--secondary-lt-2);
+	border-right: 1px solid var(--page-meta);
     border-top-left-radius: 16px;
     border-bottom-left-radius: 16px;
 }
@@ -322,8 +322,8 @@ onBeforeUnmount(() => clearInterval(interval));
 }
 
 #streams .card:not(.active) figure::before {
-	background: var(--secondary-dk-5);
-	color: var(--secondary-lt-5);
+	background: var(--br2-dk-5);
+	color: var(--white);
     position: absolute;
     width: 114px;
     height: 64px;
@@ -335,7 +335,7 @@ onBeforeUnmount(() => clearInterval(interval));
 }
 
 #streams .card:not(.active) figure:hover::before {
-    opacity: .8;
+    opacity: 1;
 }
 
 figure > img {

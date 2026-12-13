@@ -134,7 +134,7 @@ const removeFilter = (index: number) => {
 
 .category-btn.active {
   background-color: var(--br3-dk-2);
-  color: white;
+  color: var(--white);
   border-color: var(--br3-dk-2);
 }
 
@@ -149,8 +149,8 @@ const removeFilter = (index: number) => {
 }
 
 .category-btn.active .filter-count {
-  background-color: rgba(255, 255, 255, 0.2);
-  color: white;
+  background-color: var(--br3-dk-4);
+  color: var(--white);
 }
 
 /* Mode édition */
@@ -186,7 +186,7 @@ const removeFilter = (index: number) => {
 
 .remove-btn {
   background-color: var(--red-dk-2);
-  color: white;
+  color: var(--white);
   border: none;
   padding: 0.5rem;
   border-radius: 0.25rem;
@@ -196,7 +196,7 @@ const removeFilter = (index: number) => {
 
 .add-btn {
   background-color: var(--gre-dk-1);
-  color: white;
+  color: var(--white);
   border: none;
   padding: 0.75rem;
   border-radius: 0.5rem;

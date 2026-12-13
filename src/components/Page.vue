@@ -291,7 +291,7 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
   border-radius: 50%;
   background: var(--foot-text);
   color: var(--foot-bg);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  box-shadow: 0 2px 8px -2px var(--shadow-strong);
   cursor: pointer;
 }
 
@@ -307,27 +307,26 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
 
 /* Error and warning message styles */
 .error-message {
-  background-color: rgba(220, 53, 69, 0.1);
-  border: 1px solid rgba(220, 53, 69, 0.3);
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
   border-radius: 8px;
   padding: 1rem;
   margin: 1rem 0;
-  color: #dc3545;
+  color: var(--error-text);
 }
 
 .warning-message {
-  background-color: rgba(255, 193, 7, 0.1);
-  border: 1px solid rgba(255, 193, 7, 0.3);
+  background-color: var(--warning-bg);
+  border: 1px solid var(--warning-border);
   border-radius: 8px;
   padding: 1rem;
   margin: 1rem 0;
-  color: #856404;
+  color: var(--warning-text);
 }
 
 .error-details {
   font-size: 0.9em;
   margin-top: 0.5rem;
-  opacity: 0.8;
 }
 
 /* Responsive design for template arrays */

@@ -149,6 +149,7 @@ function addHighlight() {
 
 <style scoped>
 .impact-cards {
+  --impact-blue: var(--page-accent);
   --impact-bg: var(--card-bg-alt);
   --impact-soft: var(--card-bg-alt);
   --impact-border: var(--card-bg);
@@ -157,30 +158,30 @@ function addHighlight() {
   box-sizing: border-box;
   width: calc(100% - 2rem);
   padding: 0;
-  color: var(--impact-text);
+  color: var(--page-txt);
   text-align: left;
 }
 
 .impact-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 1.5rem; }
 .impact-cards h2 { margin: 0; padding: 0 !important; color: var(--impact-blue); font-family: 'NeuePlak-Bold', sans-serif; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
-.impact-subtitle { margin: .5rem 0 0; color: var(--impact-secondary); }
-.impact-period-choice { display: flex; align-items: center; gap: .75rem; color: var(--impact-secondary); font-size: .875rem; }
+.impact-subtitle { margin: .5rem 0 0; color: var(--page-txt); }
+.impact-period-choice { display: flex; align-items: center; gap: .75rem; color: var(--page-txt); font-size: .875rem; }
 .impact-period-choice select { min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--impact-border); border-radius: 10px; background: var(--impact-bg); color: var(--impact-blue); font: inherit; font-size: 1rem; }
-.impact-single-period { margin: 0; color: var(--impact-secondary); }
+.impact-single-period { margin: 0; color: var(--page-txt); }
 .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: .75rem; margin: 0; }
 .impact-card { position: relative; display: flex; flex-direction: column; padding: 1.25rem 1rem; border-radius: 13px; border: 1px solid var(--impact-border); background: var(--impact-soft); min-width: 0; }
-.impact-card dt { order: 2; font-size: 1rem; color: var(--impact-secondary); overflow-wrap: anywhere; }
+.impact-card dt { order: 2; font-size: 1rem; color: var(--page-txt); overflow-wrap: anywhere; }
 .impact-card dd { margin: .5rem 0 0; color: var(--impact-blue); font-family: 'NeuePlak-Bold', sans-serif; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.15; overflow-wrap: anywhere; }
 .impact-icon { order: -1; color: var(--impact-blue); flex-shrink: 0; }
 .impact-highlight { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; padding: .875rem 1rem; margin-top: 1.25rem; border-radius: 12px; background: var(--impact-green-bg); color: var(--impact-green); }
 .impact-highlight strong { font-size: 1.25rem; font-family: 'NeuePlak-Bold', sans-serif; }
 .impact-status { padding: .15rem .4rem; border: 1px solid currentColor; border-radius: 6px; font-size: .875rem; }
-.impact-empty { color: var(--impact-secondary); }
+.impact-empty { color: var(--page-txt); }
 .impact-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: .875rem; }
 .impact-general { margin-top: 1.25rem; }
 .impact-cards label { min-width: 0; }
 .impact-fields label, .impact-period-editor > label { display: flex; flex-direction: column; gap: .375rem; }
-.impact-fields input, .impact-fields select, .impact-fields textarea, .impact-period-editor > label input { box-sizing: border-box; width: 100%; min-height: 44px; padding: .625rem .75rem; font: inherit; font-size: 1rem; color: var(--impact-text); background: var(--impact-bg); border: 1px solid var(--impact-border); border-radius: 8px; }
+.impact-fields input, .impact-fields select, .impact-fields textarea, .impact-period-editor > label input { box-sizing: border-box; width: 100%; min-height: 44px; padding: .625rem .75rem; font: inherit; font-size: 1rem; color: var(--page-txt); background: var(--impact-bg); border: 1px solid var(--impact-border); border-radius: 8px; }
 .impact-fields textarea { resize: vertical; }
 .impact-period-editor { min-width: 0; margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--impact-border); border-radius: 12px; }
 .impact-period-editor legend { padding: 0 .375rem; font-family: 'NeuePlak-Bold', sans-serif; }
@@ -188,8 +189,8 @@ function addHighlight() {
 .impact-metric-editor button, .impact-period-editor > button { margin-top: .75rem; }
 .impact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
 .impact-cards button { padding: .625rem .875rem; min-height: 44px; border: 1px solid var(--impact-border); border-radius: 8px; color: var(--impact-blue); background: var(--impact-soft); font: inherit; cursor: pointer; }
-.impact-cards button:hover { background: var(--impact-border); }
-.impact-cards .impact-remove { color: var(--impact-secondary); background: var(--impact-bg); }
+.impact-cards button:hover { background: var(--impact-border); color: var(--card-text); }
+.impact-cards .impact-remove { color: var(--page-txt); background: var(--impact-bg); }
 
 @media (max-width: 520px) {
   .impact-grid { grid-template-columns: 1fr; }

@@ -215,7 +215,7 @@ const renderContent = computed(() => {
 	text-align: right;
 	font-style: italic;
 	margin-bottom: 40px;
-	color: var(--secondary-lt-2);
+	color: var(--page-meta);
 }
 
 article {
@@ -227,13 +227,11 @@ article {
 
 /* --- LIENS INTERNES WIKI (HAUTE VISIBILITÉ) --- */
 :deep(.wiki-link) {
-    /* Couleur très claire et vibrante */
-	color: var(--primary-lt-3); 
+	color: var(--page-accent);
 	text-decoration: none;
 	font-weight: 700;
-    /* Effet "surligneur" : fond très léger pour détacher le lien du texte */
-    background-color: rgba(74, 158, 255, 0.1); 
-	border-bottom: 2px solid var(--primary-lt-3);
+    background-color: var(--card-bg-alt);
+	border-bottom: 2px solid var(--page-accent);
 	padding: 2px 8px;
     margin: 0 2px;
 	border-radius: 4px;
@@ -244,49 +242,48 @@ article {
 
 :deep(.wiki-link:hover) {
     /* Inversion de contraste au survol pour une clarté totale */
-	background-color: var(--primary-lt-3);
-	color: var(--secondary-dk-3);
+	background-color: var(--page-accent);
+	color: var(--page-bg);
 	transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+    box-shadow: 0 4px 12px -5px var(--shadow-strong);
 }
 
 /* Liens cassés : clairement identifiables comme inaccessibles */
 :deep(.wiki-broken-link) {
-	color: #ff6b6b;
+	color: var(--error-text);
 	text-decoration: line-through;
-	border-bottom: 2px dashed #ff6b6b;
-    background-color: rgba(255, 107, 107, 0.05);
+	border-bottom: 2px dashed var(--error-text);
+    background-color: var(--error-bg);
 	padding: 2px 6px;
     border-radius: 4px;
-    opacity: 0.8;
 }
 
 /* --- INFOBULLE SYNTAXE ÉDITEUR --- */
 .wiki-syntax-help {
-	background: linear-gradient(145deg, var(--secondary-dk-3), var(--secondary-dk-2));
-	border-left: 6px solid var(--primary-lt-3);
+	background: linear-gradient(145deg, var(--page-bg), var(--card-bg-alt));
+	border-left: 6px solid var(--page-accent);
 	border-radius: 12px;
 	padding: 24px;
 	margin-bottom: 32px;
 	font-size: 0.95em;
-	color: var(--secondary-lt-3);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+	color: var(--page-txt);
+    box-shadow: 0 4px 15px -6px var(--shadow-soft);
 }
 
 /* --- ÉDITEUR TEXTAREA --- */
 textarea {
 	width: 100%;
 	padding: 24px;
-	background-color: var(--secondary-dk-3);
-	border: 2px solid var(--secondary-lt-1);
+	background-color: var(--page-bg);
+	border: 2px solid var(--card-bg);
 	border-radius: 12px;
-	color: #e0e0e0;
+	color: var(--page-txt);
 	font-family: 'Fira Code', 'Courier New', monospace;
 	font-size: 15px;
 	line-height: 1.6;
     min-height: 500px;
 }
 
-:deep(h2) { color: var(--primary-lt-3); margin-top: 2.5em; }
+:deep(h2) { color: var(--page-accent); margin-top: 2.5em; }
 :deep(p) { margin-bottom: 1.6em; }
 </style>

@@ -83,7 +83,7 @@ watch(
   height: 364px;
   background-color: var(--card-bg);
   border: 1px var(--card-bg) solid;
-  box-shadow: 0 0 #0000, 0 0 #0000, 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+  box-shadow: 0 8px 15px -7px var(--shadow-soft);
 }
 
 .card-image {

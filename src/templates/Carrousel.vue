@@ -105,8 +105,8 @@ button.next {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgba(50, 50, 50, 0.5);
-  color: #fff;
+  background-color: var(--carousel-button-bg);
+  color: var(--white);
   border: none;
   padding: 0.5rem 1rem;
   cursor: pointer;
@@ -120,7 +120,7 @@ button.next { right: 1rem; }
 
 button.prev:hover,
 button.next:hover {
-  background-color: rgba(50, 50, 50, 0.8);
+  background-color: var(--carousel-button-hover);
 }
 
 @media (max-width: 768px) {

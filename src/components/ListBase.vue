@@ -87,7 +87,7 @@ const onDrag = (dropzone: Element, el: Element) => {
 	flex-grow: 1;
 	border-width: 0px 1px;
 	border-style: solid;
-	border-color: var(--1-txt);
+	border-color: var(--card-bg-alt);
 }
 
 .item-form {
@@ -99,7 +99,7 @@ const onDrag = (dropzone: Element, el: Element) => {
 .item-move {
 	position: relative;
 	width: 32px;
-	border-right: 1px solid var(--1-txt);
+	border-right: 1px solid var(--card-bg-alt);
 	-webkit-user-drag: element;
 	cursor: move;
 }
@@ -109,8 +109,8 @@ const onDrag = (dropzone: Element, el: Element) => {
 }
 
 .dragover:not(.dragged) {
-	background-color: var(--1-txt);
-	color: var(--2-bg);
+	background-color: var(--card-bg-alt);
+	color: var(--page-txt);
 }
 
 [draggable] {
