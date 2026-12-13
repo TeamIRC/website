@@ -7,6 +7,7 @@ import {
   FaHeart, FaLeaf, FaLock, FaFileAlt, FaUsers,
 } from 'oh-vue-icons/icons';
 import type { VerticalTabsContent, VerticalTabsItem } from '../types';
+import { responsiveImage } from '../images';
 
 addIcons(
   FaBriefcase, FaCheckDouble, FaChevronRight, FaCopyright, FaEye,
@@ -24,6 +25,8 @@ const selectedIndex = ref(0);
 const layout = ref<HTMLElement | null>(null);
 const tabButtons = ref<HTMLButtonElement[]>([]);
 const compact = useMediaQuery('(max-width: 720px)');
+// At 440px minimum height a 16:10 backdrop needs 704px even on narrow tablets.
+const panelSizes = '(max-width: 720px) calc(100vw - 46px), (max-width: 946px) 704px, (min-width: 1280px) 1038px, calc(100vw - 242px)';
 const hasMouse = useMediaQuery('(hover: hover) and (pointer: fine)');
 const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 const hovered = useElementHover(layout);
@@ -177,7 +180,10 @@ function addTip(item: VerticalTabsItem) {
           <article v-for="(item, index) in draft.items" :key="index" class="vertical-tabs-panel"
             :class="{ 'vertical-tabs-panel-with-image': item.image }" role="tabpanel" :id="panelId(index)"
             :aria-labelledby="tabId(index)" :inert="selectedIndex !== index" :tabindex="selectedIndex === index ? 0 : -1">
-            <img v-if="item.image && selectedIndex === index" :src="item.image" alt="" class="vertical-tabs-backdrop" />
+            <img v-if="item.image && selectedIndex === index"
+              :loading="compact ? 'lazy' : 'eager'"
+              v-bind="responsiveImage(item.image, panelSizes, 1038, 649)"
+              alt="" class="vertical-tabs-backdrop" />
             <h3 v-if="!item.image">{{ item.title }}</h3>
             <div v-if="item.description || item.tips?.length" :class="{ 'vertical-tabs-caption': item.image }">
               <div v-if="item.description" class="vertical-tabs-description" v-html="item.description"></div>

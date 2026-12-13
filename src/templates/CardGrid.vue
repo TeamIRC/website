@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, computed, onMounted, onUnmounted } from 'vue';
+import { responsiveImage } from '../images';
 
 const props = defineProps<{
   content: {
@@ -162,7 +163,9 @@ const removeItem = (index: number) => {
           </div>
           
           <!-- Image optionnelle -->
-          <img v-if="item.image" :src="item.image" :alt="item.title" class="card-image" />
+          <img v-if="item.image" :loading="index === 0 ? 'eager' : 'lazy'"
+            v-bind="responsiveImage(item.image, index === 0 ? '100vw' : 'auto, 100vw', 379, 200)"
+            :alt="item.title" class="card-image" />
           
           <!-- Description -->
           <p class="card-description">{{ item.description }}</p>

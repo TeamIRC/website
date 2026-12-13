@@ -4,6 +4,7 @@ import { ref, watch } from 'vue';
 import { Content, ListContent } from '../types';
 import Editor from '../components/Editor.vue';
 import ListBase from '../components/ListBase.vue';
+import { responsiveImage } from '../images';
 
 const props = defineProps<{
 	content: ListContent<Content>,
@@ -37,10 +38,11 @@ watch(
 		<template #item="{ item, index }">
 			<div class="item-container" :class="item.class" v-element-visibility="(state: boolean) => onElementVisibility(state, index)">
 				<div class="image-container">
-					<img :src="item.image" />
+					<img v-if="item.image" :loading="index === 0 ? 'eager' : 'lazy'"
+						v-bind="responsiveImage(item.image, '344px', 344, 344)" alt="" />
 				</div>
 				<Teleport v-if="index == current" to="#main-logo">
-					<img class="image-ext" :src="item.image" />
+					<img v-if="item.image" class="image-ext" v-bind="responsiveImage(item.image, '344px', 344, 344)" alt="" />
 				</Teleport>
 				<div class="item">
 					<h2>{{ item.title }}</h2>
@@ -75,7 +77,9 @@ watch(
 img {
 	max-width: 344px;
 	max-height: 344px;
+	width: auto;
 	height: auto;
+	object-fit: contain;
 }
 
 .item {

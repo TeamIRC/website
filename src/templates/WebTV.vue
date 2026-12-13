@@ -19,6 +19,9 @@ const currentChannels = ref<string[]>([]);
 const cardsMap = new Map<string, HTMLDivElement>();
 const elapsedMap = new Map<HTMLParagraphElement, number>();
 let interval : number | undefined;
+function streamThumbnail(url: string, scale: number) {
+    return url.replace('{width}', String(114 * scale)).replace('{height}', String(64 * scale));
+}
 function refCardsChannels(channel: string, e: HTMLDivElement) {
     cardsMap.set(channel, e);
 }
@@ -125,14 +128,16 @@ onBeforeUnmount(() => clearInterval(interval));
 								:class="{ 'active': currentChannels.some((v) => v == user.login) }"
 								@click="(e) => selectStream(e.target as HTMLElement, user.login)">
 								<div class="user">
-									<img :src='user.profile_image_url' />
+									<img loading="lazy" width="64" height="64" :src="user.profile_image_url" alt="" />
 									<h3>{{ user.display_name }}</h3>
 									<SVGIcon name="question-line" width="32" height="64" />
 									<p>{{ user.description }}</p>
 								</div>
 								<div class="stream">
 									<figure class="thumbnail">
-										<img :src='stream.thumbnail_url.replace("{width}", "1920").replace("{height}", "1080")' />
+										<img loading="lazy" width="114" height="64" alt=""
+											:srcset="`${streamThumbnail(stream.thumbnail_url, 2)} 2x`"
+											:src="streamThumbnail(stream.thumbnail_url, 1)" />
 									</figure>
 									<h4>{{ stream.title }}</h4>
 									<table class="description">
@@ -169,7 +174,7 @@ onBeforeUnmount(() => clearInterval(interval));
 							<template v-if="!stream">
 								<div class="card">
 									<div class="user">
-										<img :src='user.profile_image_url' />
+										<img loading="lazy" width="300" height="300" :src="user.profile_image_url" alt="" />
 										<h3>{{ user.display_name }}</h3>
 										<p>{{ user.description }}</p>
 									</div>
@@ -235,6 +240,7 @@ onBeforeUnmount(() => clearInterval(interval));
 .user > img {
 	border-radius: 50%;
     width: 100%;
+    height: auto;
 }
 
 #streams .card {

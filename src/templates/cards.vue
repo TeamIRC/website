@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { ref, watch } from "vue";
+import { responsiveImage } from '../images';
 import Editor from '../components/Editor.vue';
 import ListBase from '../components/ListBase.vue';
 import { Card, ListContent } from "../types";
@@ -9,12 +10,12 @@ const props = defineProps<{
 }>();
 const emits = defineEmits<{ (event: "modified", template: string, content: ListContent<Card>): void }>();
 const list = ref(structuredClone(props.content));
-const getImageUrl = computed(() => {
-  return (imagePath: string | undefined) => {
-    if (!imagePath) return undefined;
-    return new URL(imagePath, import.meta.url).href;
-  };
-});
+// With object-fit: cover, the fixed card height sets the minimum photo width.
+const cardSizes = '(max-width: 768px) 456px, (min-width: 1280px) 610px, max(554px, 50vw - 30px)';
+function cardImage(path: string) {
+  const src = path.startsWith('/') ? path : new URL(path, import.meta.url).href;
+  return responsiveImage(src, cardSizes, 610, 346);
+}
 watch(
     () => props.edit,
     () => {
@@ -37,12 +38,14 @@ watch(
         <input type="checkbox" v-model="list.items[index].isBlue" />
         <Editor v-model="list.items[index].content" />
       </template>
-      <template #item="{ item }">
+      <template #item="{ item, index }">
         <div class="card" :class="{ 'blue-card': item.isBlue }">
           <h2 v-if="item.title" class="card-title">{{ item.title }}</h2>
           <img
             v-if="item.image"
-            :src="getImageUrl(item.image)"
+            :loading="index === 0 ? 'eager' : 'lazy'"
+            :fetchpriority="index === 0 ? 'high' : undefined"
+            v-bind="cardImage(item.image)"
             class="card-image"
             alt="Image illustration"
           />

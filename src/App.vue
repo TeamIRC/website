@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import Footer2 from "./components/Footer2.vue";
 import Navigation from "./components/Navigation.vue";
+
+// Keep the partner logos out of the viewport until the first page has its layout.
+const pageReady = ref(false);
 </script>
 
 <template>
@@ -8,7 +12,7 @@ import Navigation from "./components/Navigation.vue";
   <router-view v-slot="{ Component }">
     <template v-if="Component">
         <KeepAlive>
-            <Suspense>
+            <Suspense @resolve="pageReady = true">
                 <component :is="Component" :key="$route.path" />
                 <template #fallback>
                     Chargement...
@@ -17,5 +21,5 @@ import Navigation from "./components/Navigation.vue";
         </KeepAlive>
     </template>
   </router-view>
-  <Footer2 />
+  <Footer2 v-if="pageReady" />
 </template>

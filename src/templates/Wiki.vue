@@ -43,7 +43,8 @@ watch(
 		</template>
         <template #item="{ item, index }">
             <router-link class="item-container card v-center" :to="'/wiki/' + index">
-                <img :src="`/contents/${ item.thumbnail }`" :alt="item.title">
+                <img v-if="item.thumbnail" :loading="index === 0 ? 'eager' : 'lazy'"
+                    width="156" height="156" :src="`/contents/${item.thumbnail}`" :alt="item.title">
                 <div class="description">
 				    <h2>{{ item.title }}</h2>
                     <div class="meta">

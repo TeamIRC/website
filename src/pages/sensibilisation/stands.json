@@ -95,35 +95,35 @@
             "icon": "❓",
             "title": "Quiz des écrans",
             "label": "Quiz des écrans",
-            "image": "/contents/quiz_des_ecrans.JPG",
+            "image": "/contents/quiz_des_ecrans.webp",
             "description": "Un quiz pour ouvrir la discussion sur les usages et les habitudes numériques."
           },
           {
             "icon": "🎨",
             "title": "Game designer",
             "label": "Game designer",
-            "image": "/contents/game_design.JPG",
+            "image": "/contents/game_design.webp",
             "description": "Une initiation à la conception de jeux et aux mécaniques qui les rendent engageants."
           },
           {
             "icon": "✨",
             "title": "Storyboard assisté par IA",
             "label": "Storyboard assisté par IA",
-            "image": "/contents/storyboard.jpg",
+            "image": "/contents/storyboard.webp",
             "description": "Imaginer une histoire et expérimenter la création d'un storyboard avec une IA."
           },
           {
             "icon": "🎙️",
             "title": "Apprenti-streamer",
             "label": "Apprenti-streamer",
-            "image": "/contents/apprenti_streamer.jpg",
+            "image": "/contents/apprenti_streamer.webp",
             "description": "Découvrir les rôles, les outils et les bonnes pratiques d'une émission en ligne."
           },
           {
             "icon": "🤝",
             "title": "Collaboration et citoyenneté",
             "label": "Collaboration et citoyenneté",
-            "image": "/contents/citoyennete.jpg",
+            "image": "/contents/citoyennete.webp",
             "description": "Apprendre à coopérer et à prendre sa place dans un projet numérique collectif."
           }
         ]

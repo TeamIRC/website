@@ -63,7 +63,7 @@ onUnmounted(() => {
   >
     <!-- Logo -->
     <a href="/" class="logo">
-      <img src="/LPDNLogo.svg" alt="Logo" />
+      <img src="/LPDNLogo.svg" width="48" height="48" alt="Les Parrains du Numérique" />
     </a>
 
     <!-- Desktop Menu -->

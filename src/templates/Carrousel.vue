@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
 import type { Content } from '../types';
+import { responsiveImage } from '../images';
 
 const props = defineProps<{
   content: {
@@ -41,7 +42,9 @@ onUnmounted(() => {
         class="carousel-item"
         :class="{ active: index === current }"
       >
-        <img v-if="item.image" :src="item.image" :alt="item.title || ''" />
+        <img v-if="item.image" :loading="index === current ? 'eager' : 'lazy'"
+          v-bind="responsiveImage(item.image, '(min-width: 1200px) 1168px, calc(100vw - 32px)', 344, 344)"
+          :alt="item.title || ''" />
         <h3 v-if="item.title">{{ item.title }}</h3>
         <div v-html="item.description"></div>
       </div>
@@ -81,6 +84,8 @@ onUnmounted(() => {
 
 .carousel-item img {
   max-width: 100%;
+  width: auto;
+  height: auto;
   border-radius: 1rem;
   margin-bottom: 1rem;
 }
