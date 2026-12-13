@@ -58,7 +58,6 @@
           },
           {
             "title": "Summer 2022",
-            "featured": true,
             "period": "27 juin – 27 août 2022",
             "game": "Rainbow Six Siege · Xbox",
             "description": "L’émission du 25 juin ouvre cette édition sous licence officielle Ubisoft. Après neuf semaines de compétition, FDA Esports remporte la division compétitive et Clyver la division académique.",
@@ -111,6 +110,7 @@
           },
           {
             "title": "SAFE × Rigel · Summer 2025",
+            "featured": true,
             "period": "30 août 2025",
             "game": "Rocket League · LAN à Nice",
             "description": "La Maison de l’Étudiant de Nice accueille les huit équipes pour un tournoi de Rocket League en LAN. La Ville de Nice, ALT+F4 et Monte-Carlo Service soutiennent cette édition.",
