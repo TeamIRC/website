@@ -319,6 +319,7 @@ export interface VerticalTabsContent {
 export interface TournamentMedia {
   title: string;
   image: string;
+  thumbnail?: string;
   video?: string;
   youtube?: string;
 }

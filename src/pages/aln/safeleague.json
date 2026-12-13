@@ -4,7 +4,7 @@
       "id": "safeleague-editions",
       "template": "TournamentTimeline",
       "content": {
-        "intro": "Avec la SAFE League, les jeunes organisent des tournois en ligne, commentent les matchs et présentent leurs projets sur notre WebTV. Chaque édition associe un partenaire à l’une de nos actions de sensibilisation.",
+        "intro": "Avec la SAFE League, les jeunes organisent des tournois en ligne et en LAN, commentent les matchs et présentent leurs projets sur notre WebTV. Chaque édition associe un partenaire à l’une de nos actions de sensibilisation.",
         "items": [
           {
             "title": "1st Edition",
@@ -78,13 +78,51 @@
             ]
           },
           {
-            "title": "SAFE League × Rigel",
-            "period": "Décembre 2022",
+            "title": "SAFE × Rigel · Winter 2022",
+            "period": "17 décembre 2022",
             "game": "Rocket League",
-            "description": "Le week-end du 17 décembre, Rigel Esport et Team IRC organisent une journée de compétition avec le soutien d’Esports Village. Les trois casters commentent tous les matchs en direct sur la chaîne Team IRC.",
-            "stats": ["16 équipes", "48 joueurs", "3 casters"],
+            "description": "Rigel Esport et Team IRC réunissent huit équipes de trois joueurs avec le soutien d’Esports Village. Trois casters commentent les matchs en direct sur la chaîne Team IRC.",
+            "stats": ["24 joueurs", "8 équipes", "3v3 format"],
             "media": [
+              { "image": "/contents/safe-league/rigel-winter22-poster.webp", "title": "L’affiche annonçait 16 équipes. Huit ont participé au tournoi." },
+              { "image": "/contents/safe-league/rigel-winter22-invitations.webp", "title": "Appel à inscriptions pour les dernières places" },
               { "image": "/contents/SAFE_League_RL_alpha.webp", "title": "Logo de la SAFE League sur Rocket League" }
+            ]
+          },
+          {
+            "title": "SAFE × Rigel · Summer 2023",
+            "period": "21 – 27 août 2023",
+            "game": "Rocket League",
+            "description": "Pour cette édition estivale, les seize participants jouent en solo. Pendant une semaine, ils s’affrontent en duel sur Rocket League.",
+            "stats": ["16 joueurs", "1v1 format"],
+            "media": [
+              { "image": "/contents/safe-league/rigel-summer23-poster.webp", "title": "Affiche du tournoi individuel de Rocket League" }
+            ]
+          },
+          {
+            "title": "SAFE × Rigel · Summer 2024",
+            "period": "Juillet 2024",
+            "game": "Valorant",
+            "description": "La SAFE League et Rigel Esport changent de jeu pour l’été 2024. Quatre équipes de cinq joueurs se rencontrent sur Valorant.",
+            "stats": ["20 joueurs", "4 équipes", "5v5 format"],
+            "media": [
+              { "image": "/contents/safe-league/rigel-summer24-poster.webp", "title": "L’affiche indique du 14 au 21 avril. Le tournoi a eu lieu en juillet." }
+            ]
+          },
+          {
+            "title": "SAFE × Rigel · Summer 2025",
+            "period": "30 août 2025",
+            "game": "Rocket League · LAN à Nice",
+            "description": "La Maison de l’Étudiant de Nice accueille les huit équipes pour un tournoi de Rocket League en LAN. La Ville de Nice, ALT+F4 et Monte-Carlo Service soutiennent cette édition.",
+            "stats": ["24 joueurs", "8 équipes", "3v3 format"],
+            "media": [
+              { "image": "/contents/safe-league/rigel-summer25-stage.webp", "title": "Sur scène à la Maison de l’Étudiant de Nice" },
+              { "image": "/contents/safe-league/rigel-summer25-poster.webp", "thumbnail": "/contents/safe-league/rigel-summer25-poster-thumb.webp", "title": "Affiche de la LAN du 30 août à Nice" },
+              { "image": "/contents/safe-league/rigel-summer25-teams.webp", "thumbnail": "/contents/safe-league/rigel-summer25-teams-thumb.webp", "title": "Les huit équipes participantes" },
+              { "image": "/contents/safe-league/rigel-summer25-group.webp", "thumbnail": "/contents/safe-league/rigel-summer25-group-thumb.webp", "title": "Photo de groupe dans la cour de la Maison de l’Étudiant" },
+              { "image": "/contents/safe-league/rigel-summer25-public.webp", "thumbnail": "/contents/safe-league/rigel-summer25-public-thumb.webp", "title": "Le public dans les gradins" },
+              { "image": "/contents/safe-league/rigel-summer25-players.webp", "thumbnail": "/contents/safe-league/rigel-summer25-players-thumb.webp", "title": "Les joueurs de Rocket League en plein match" },
+              { "image": "/contents/safe-league/rigel-summer25-screen.webp", "thumbnail": "/contents/safe-league/rigel-summer25-screen-thumb.webp", "title": "La finale du tableau de repêchage sur grand écran" }
             ]
           }
         ]

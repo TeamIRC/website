@@ -97,6 +97,7 @@ function featureEdition() {
         <div v-for="(media, i) in edition.media" :key="i">
           <input v-model="media.title" aria-label="Légende" placeholder="Légende" />
           <input v-model="media.image" aria-label="Adresse de l’image" placeholder="Image ou miniature" />
+          <input v-model="media.thumbnail" aria-label="Adresse de la miniature" placeholder="Miniature facultative" />
           <input v-model="media.video" aria-label="Adresse de la vidéo" placeholder="Vidéo MP4" />
           <input v-model="media.youtube" aria-label="Identifiant YouTube" placeholder="Identifiant YouTube" />
           <button v-if="i" @click="edition.media.unshift(...edition.media.splice(i, 1))">Mettre en couverture</button>
@@ -130,7 +131,7 @@ function featureEdition() {
         <button v-for="(media, i) in edition.media.slice(1)" :key="media.image"
           :title="media.title" :aria-label="(isVideo(media) ? 'Lire la vidéo ' : 'Agrandir l’image ') + media.title"
           @click="openMedia(i + 1)">
-          <img :src="media.image" alt="" loading="lazy" />
+          <img :src="media.thumbnail || media.image" :class="{ preview: media.thumbnail }" alt="" loading="lazy" />
           <OhVueIcon v-if="isVideo(media)" name="fa-play" />
           <span v-if="edition.media.length <= 4">{{ media.title }}</span>
         </button>
@@ -187,11 +188,12 @@ button {
 button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 strong, .game, h2, .cover span, .toolbar { font-family: NeuePlak-Bold, sans-serif; }
 .editions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-  margin: 2rem auto 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: .85rem;
+  margin: 1.5rem auto;
 }
-.editions button { display: grid; grid-template-rows: 1fr auto; position: relative; }
+.editions button { display: grid; grid-template-rows: 1fr auto; flex: 1 1 20%; text-wrap: balance; }
 .editions span { align-self: end; font-size: .92rem; padding: 0 .25rem .75rem; }
 .editions strong {
   display: block;
@@ -251,6 +253,7 @@ strong, .game, h2, .cover span, .toolbar { font-family: NeuePlak-Bold, sans-seri
 }
 .timeline .stage h2 {
   padding: .45rem 0 .3rem;
+  text-wrap: balance;
   color: inherit;
   font-size: clamp(2rem, 4vw, 3.4rem);
   line-height: 1.08;
@@ -275,6 +278,7 @@ strong, .game, h2, .cover span, .toolbar { font-family: NeuePlak-Bold, sans-seri
 }
 .cover:hover, .strip button:hover { box-shadow: 0 0 0 2px var(--mint); }
 .cover img, .strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.cover img { aspect-ratio: auto 16 / 9; max-height: 25rem; }
 .cover span {
   display: flex;
   gap: .85rem;
@@ -294,6 +298,7 @@ strong, .game, h2, .cover span, .toolbar { font-family: NeuePlak-Bold, sans-seri
 .strip { display: flex; flex-wrap: wrap; gap: .7rem; }
 .strip button { flex: 1 1 8.5%; max-width: 12rem; }
 .strip img { object-fit: cover; }
+.strip:not(.captioned) img.preview { aspect-ratio: 1; object-fit: contain; }
 .strip.captioned button {
   display: flex;
   align-items: center;
@@ -369,8 +374,11 @@ dialog::backdrop { background: #020912e8; }
 .editor button { background: var(--card-bg); color: var(--card-text); }
 .editor button:disabled { opacity: .6; }
 @media (max-width: 1080px) {
-  .editions { grid-template-columns: repeat(3, 1fr); row-gap: 1rem; }
+  .editions button { flex-basis: 33.33%; }
   .strip button { flex-basis: 16%; max-width: 22%; }
+}
+@media (min-width: 581px) and (max-width: 1080px) {
+  .strip:has(> :nth-child(6):last-child) button { flex-basis: 30%; max-width: none; }
 }
 @media (max-width: 850px) {
   .stage { grid-template-columns: minmax(0, 1fr); }
@@ -380,8 +388,9 @@ dialog::backdrop { background: #020912e8; }
 }
 @media (max-width: 580px) {
   .intro { font-size: 1rem; text-align: left; text-wrap: pretty; }
-  .editions { grid-template-columns: repeat(2, 1fr); margin: 1.4rem 0 1rem; gap: .4rem; }
+  .editions { margin: 1.4rem 0 1rem; gap: .4rem; }
   .editions button {
+    flex-basis: 46%;
     background: var(--card-bg-alt);
     border-radius: .4rem;
     padding: .55rem .2rem;
