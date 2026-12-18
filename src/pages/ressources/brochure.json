@@ -4,13 +4,59 @@
       "id": "brochure-card",
       "template": "CardGrid",
       "content": {
-        "columns": 1,
+        "theme": "brochures",
+        "catalogUrl": "/contents/brochures/lpdn-catalogue.pdf",
+        "catalogInfo": "15 pages · 3,7 Mo",
+        "columns": 3,
         "items": [
           {
-            "icon": "📄",
-            "title": "Document de présentation",
-            "description": "Consulter le document de présentation partagé par l'association.",
-            "url": "https://drive.google.com/file/d/17p0LRq7rZAFKAyt1P-ofy8tOqn_KEFfK/view?usp=sharing"
+            "title": "Ateliers parents-enfants",
+            "topic": "PDF · 2 pages · 375 Ko",
+            "description": "Quelle place les écrans prennent-ils à la maison ? Un quiz et des jeux invitent les familles à discuter des réseaux sociaux, des jeux vidéo et des images en ligne.",
+            "image": "/contents/brochures/lpdn-parents-enfants.webp",
+            "url": "/contents/brochures/lpdn-parents-enfants.pdf"
+          },
+          {
+            "title": "Éducation aux médias et à l’information",
+            "topic": "PDF · 2 pages · 335 Ko",
+            "description": "Comment vérifier une image ou réagir au cyberharcèlement ? À partir de cas concrets, les jeunes explorent les réseaux sociaux, les jeux vidéo et les médias.",
+            "image": "/contents/brochures/lpdn-emi.webp",
+            "url": "/contents/brochures/lpdn-emi.pdf"
+          },
+          {
+            "title": "Game Designer",
+            "topic": "PDF · 2 pages · 1,9 Mo",
+            "description": "Comment retrouver les sensations d’un jeu vidéo autour d’une table ? Les jeunes inventent un jeu de société et en ajustent les règles à l’aide de cartes, de dés et de pions.",
+            "image": "/contents/brochures/lpdn-game-designer.webp",
+            "url": "/contents/brochures/lpdn-game-designer.pdf"
+          },
+          {
+            "title": "Collaboration et citoyenneté",
+            "topic": "PDF · 2 pages · 536 Ko",
+            "description": "Les jeunes bâtissent ensemble une ville virtuelle. Ils se répartissent les rôles, partagent les ressources et élisent toutes les vingt minutes la personne qui coordonne le groupe.",
+            "image": "/contents/brochures/lpdn-collaboration-citoyennete.webp",
+            "url": "/contents/brochures/lpdn-collaboration-citoyennete.pdf"
+          },
+          {
+            "title": "Apprenti streamer",
+            "topic": "PDF · 2 pages · 125 Ko",
+            "description": "Du logo au premier direct, les jeunes préparent leur émission. Ils apprennent à passer d’une scène à l’autre dans OBS Studio et à prendre la parole devant la caméra.",
+            "image": "/contents/brochures/lpdn-apprenti-streamer.webp",
+            "url": "/contents/brochures/lpdn-apprenti-streamer.pdf"
+          },
+          {
+            "title": "Métiers du numérique",
+            "topic": "PDF · 2 pages · 321 Ko",
+            "description": "Qui crée les visuels et monte les vidéos d’une WebTV ? Les jeunes s’essaient à l’infographie et au montage, puis découvrent les formations qui mènent à ces métiers.",
+            "image": "/contents/brochures/lpdn-metiers-numerique.webp",
+            "url": "/contents/brochures/lpdn-metiers-numerique.pdf"
+          },
+          {
+            "title": "Introduction à l’IA générative",
+            "topic": "PDF · 2 pages · 297 Ko",
+            "description": "Les participants découvrent comment fonctionne l’IA générative et testent des outils de recherche documentaire. En petits groupes, ils créent ensuite un projet mêlant texte, image et son.",
+            "image": "/contents/brochures/lpdn-ia-generative.webp",
+            "url": "/contents/brochures/lpdn-ia-generative.pdf"
           }
         ]
       }

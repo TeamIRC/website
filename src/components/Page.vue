@@ -236,7 +236,7 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
     0 0 10px var(--page-title);
 }
 
-.page:has(.projects-theme, .template-ResearchArticle) #title::after {
+.page:has(.projects-theme, .brochures-theme, .template-ResearchArticle) #title::after {
   bottom: 1em;
 }
 

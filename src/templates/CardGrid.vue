@@ -30,6 +30,8 @@ const themeClasses = computed(() => {
       return 'info-theme';
     case 'projects':
       return 'projects-theme';
+    case 'brochures':
+      return 'brochures-theme';
     default:
       return '';
   }
@@ -90,8 +92,13 @@ const removeItem = (index: number) => {
         <option value="success">Succès</option>
         <option value="info">Info</option>
         <option value="projects">Projets</option>
+        <option value="brochures">Brochures PDF</option>
       </select>
       <input type="number" v-model="grid.columns" min="1" max="6" placeholder="Colonnes" />
+      <template v-if="grid.theme === 'brochures'">
+        <input v-model="grid.catalogUrl" placeholder="URL du catalogue complet" />
+        <input v-model="grid.catalogInfo" placeholder="Format, nombre de pages et taille du catalogue" />
+      </template>
       
       <div v-for="(item, index) in grid.items" :key="index" class="item-edit">
         <input v-model="item.icon" placeholder="Icone" />
@@ -124,14 +131,34 @@ const removeItem = (index: number) => {
         <p v-if="grid.subtitle" class="section-subtitle" v-html="grid.subtitle"></p>
       </div>
       
+      <div v-if="grid.theme === 'brochures' && grid.catalogUrl" class="catalog">
+        <div class="catalog-actions">
+          <a :href="grid.catalogUrl" target="_blank" rel="noopener"
+            :aria-label="`Lire les ${grid.items.length} brochures (nouvel onglet)`">
+            Lire les {{ grid.items.length }} brochures <span aria-hidden="true">↗</span>
+          </a>
+          <a :href="grid.catalogUrl" download>
+            <v-icon name="fa-download" aria-hidden="true" />
+            Télécharger les {{ grid.items.length }} brochures
+          </a>
+        </div>
+        <p v-if="grid.catalogInfo">{{ grid.catalogInfo }}</p>
+      </div>
+
       <div :class="['grid', gridClasses]">
         <div
           v-for="(item, index) in filteredItems"
           :key="index"
           class="card"
         >
+          <!-- Aperçu de la brochure -->
+          <div v-if="grid.theme === 'brochures'" class="brochure-header">
+            <img v-if="item.image" :src="item.image" width="460" height="650" alt="" />
+            <h2 class="card-title">{{ item.title }}</h2>
+            <p class="card-topic">{{ item.topic }}</p>
+          </div>
           <!-- En-tête de carte avec couleur -->
-          <div v-if="item.color" :class="['color-header', `gradient-${item.color}`]">
+          <div v-else-if="item.color" :class="['color-header', `gradient-${item.color}`]">
             <div class="tool-meta">
               <div class="tool-name-wrapper">
                 <span v-if="item.icon" class="tool-icon">{{ item.icon }}</span>
@@ -159,7 +186,7 @@ const removeItem = (index: number) => {
           </div>
           
           <!-- Image optionnelle -->
-          <img v-if="item.image" :loading="index === 0 ? 'eager' : 'lazy'"
+          <img v-if="item.image && grid.theme !== 'brochures'" :loading="index === 0 ? 'eager' : 'lazy'"
             v-bind="responsiveImage(item.image, index === 0 ? '100vw' : 'auto, 100vw', 379, 200)"
             :alt="item.title" class="card-image" />
           
@@ -211,7 +238,16 @@ const removeItem = (index: number) => {
           </div>
           
           <!-- Lien -->
-          <div v-if="item.links?.length" class="card-links">
+          <div v-if="grid.theme === 'brochures' && item.url" class="brochure-actions">
+            <a :href="item.url" target="_blank" rel="noopener"
+              :aria-label="`Lire le PDF – ${item.title} (nouvel onglet)`">
+              Lire le PDF <span aria-hidden="true">↗</span>
+            </a>
+            <a :href="item.url" download :aria-label="`Télécharger – ${item.title}`">
+              Télécharger <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div v-else-if="item.links?.length" class="card-links">
             <RouterLink v-for="link in item.links" :key="link.url" :to="link.url">
               {{ link.label }} <span aria-hidden="true">→</span>
             </RouterLink>
@@ -412,6 +448,103 @@ const removeItem = (index: number) => {
   margin-bottom: 1.5rem;
   color: var(--page-txt);
   flex-grow: 1;
+}
+
+.catalog {
+  margin-bottom: 2rem;
+  font-size: .95rem;
+  color: var(--page-meta);
+  text-wrap: balance;
+}
+
+.catalog-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: .6rem;
+}
+
+.catalog-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: .9rem 1rem;
+  border-radius: .75rem;
+  background: var(--page-link);
+  color: var(--card-bg-alt);
+  font-size: 1.1rem;
+}
+
+.catalog-actions a[download] {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+}
+
+@media (max-width: 560px) {
+  .catalog-actions a {
+    width: min(100%, 20rem);
+  }
+}
+
+.brochures-theme .grid {
+  --grid-gap: 1.5rem;
+  padding-inline: clamp(0rem, 5vw - 1.5rem, 1rem);
+}
+
+.brochures-theme .card {
+  flex: 1 1 19rem;
+  max-width: 26rem;
+}
+
+.brochure-header img {
+  display: block;
+  width: auto;
+  height: clamp(12rem, 26vh, 16rem);
+  margin: 1.5rem auto;
+  box-shadow: 0 5px 14px -4px var(--shadow-strong);
+}
+
+.brochure-header .card-title {
+  padding: 0 1rem;
+  margin-bottom: .5rem;
+  color: var(--page-accent);
+  text-wrap: balance;
+}
+
+@media (min-width: 700px) {
+  .brochure-header .card-title {
+    display: grid;
+    align-items: center;
+    min-height: 2lh;
+  }
+}
+
+.brochures-theme .card-description {
+  margin-top: .5rem;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.brochure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.brochure-actions a {
+  flex: 1 0 auto;
+  padding: .8rem .6rem;
+  border: 1px solid var(--page-link);
+  border-radius: .5rem;
+  color: var(--page-link);
+}
+
+.brochure-actions a:first-child {
+  background: var(--page-link);
+  color: var(--card-bg-alt);
 }
 
 /* Fonctionnalités */

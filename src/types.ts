@@ -213,6 +213,8 @@ export interface HeroContent {
 export interface CardGridContent {
   title?: string;
   subtitle?: string;
+  catalogUrl?: string;
+  catalogInfo?: string;
   items: Array<{
     icon?: string;
     logo?: string;
@@ -233,7 +235,7 @@ export interface CardGridContent {
     isBlue?: boolean;
   }>;
   columns?: number;
-  theme?: 'default' | 'warning' | 'success' | 'info' | 'projects';
+  theme?: 'default' | 'warning' | 'success' | 'info' | 'projects' | 'brochures';
 }
 
 export interface CarouselContent {
