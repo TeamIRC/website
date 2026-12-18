@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, computed, onMounted, onUnmounted } from 'vue';
 import { responsiveImage } from '../images';
+import GameCover from '../components/GameCover.vue';
 import type { CardGridContent } from '../types';
 
 const props = defineProps<{
@@ -32,6 +33,8 @@ const themeClasses = computed(() => {
       return 'projects-theme';
     case 'brochures':
       return 'brochures-theme';
+    case 'games':
+      return 'games-theme';
     default:
       return '';
   }
@@ -93,6 +96,7 @@ const removeItem = (index: number) => {
         <option value="info">Info</option>
         <option value="projects">Projets</option>
         <option value="brochures">Brochures PDF</option>
+        <option value="games">Jeux</option>
       </select>
       <input type="number" v-model="grid.columns" min="1" max="6" placeholder="Colonnes" />
       <template v-if="grid.theme === 'brochures'">
@@ -106,7 +110,8 @@ const removeItem = (index: number) => {
         <input v-model="item.topic" placeholder="Thème" />
         <input v-model="item.title" placeholder="Titre" />
         <textarea v-model="item.description" placeholder="Description" />
-        <input v-model="item.image" placeholder="URL de l'image" />
+        <input v-model="item.image" :placeholder="grid.theme === 'games' ? 'URL du bandeau' : 'URL de l’image'" />
+        <input v-if="grid.theme === 'games'" v-model="item.cover" placeholder="URL de la jaquette" />
         <input v-model="item.color" placeholder="Couleur" />
         <template v-if="grid.theme === 'projects'">
           <fieldset v-for="(link, i) in item.links" :key="i">
@@ -157,6 +162,11 @@ const removeItem = (index: number) => {
             <h2 class="card-title">{{ item.title }}</h2>
             <p class="card-topic">{{ item.topic }}</p>
           </div>
+          <template v-else-if="grid.theme === 'games'">
+            <GameCover v-if="item.image" :title="item.title" :banner="item.image"
+              :logo="item.logo" :cover="item.cover" :lazy="index >= 2" />
+            <h2 class="card-title">{{ item.title }}</h2>
+          </template>
           <!-- En-tête de carte avec couleur -->
           <div v-else-if="item.color" :class="['color-header', `gradient-${item.color}`]">
             <div class="tool-meta">
@@ -186,7 +196,7 @@ const removeItem = (index: number) => {
           </div>
           
           <!-- Image optionnelle -->
-          <img v-if="item.image && grid.theme !== 'brochures'" :loading="index === 0 ? 'eager' : 'lazy'"
+          <img v-if="item.image && grid.theme !== 'brochures' && grid.theme !== 'games'" :loading="index === 0 ? 'eager' : 'lazy'"
             v-bind="responsiveImage(item.image, index === 0 ? '100vw' : 'auto, 100vw', 379, 200)"
             :alt="item.title" class="card-image" />
           
@@ -195,7 +205,8 @@ const removeItem = (index: number) => {
           
           <!-- Fonctionnalités -->
           <div v-if="item.features" class="tool-features">
-            <h4>Fonctionnalités :</h4>
+            <h3 v-if="grid.theme === 'games'">Thèmes abordés</h3>
+            <h4 v-else>Fonctionnalités :</h4>
             <div class="feature-tags">
               <span v-for="(feature, fIndex) in item.features" :key="fIndex" class="feature-tag">
                 {{ feature }}
@@ -547,12 +558,23 @@ const removeItem = (index: number) => {
   color: var(--card-bg-alt);
 }
 
+.games-theme {
+  padding-inline: clamp(0rem, 5vw - 1.5rem, 1rem);
+  text-align: left;
+}
+
+.games-theme .card-title {
+  padding: 1.25rem 1.5rem 0;
+  margin-bottom: .5rem;
+}
+
 /* Fonctionnalités */
 .tool-features {
   padding: 0 1.5rem;
   margin-bottom: 1.5rem;
 }
 
+.tool-features h3,
 .tool-features h4 {
   font-weight: 600;
   margin-bottom: 0.75rem;

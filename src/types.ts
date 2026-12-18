@@ -218,6 +218,7 @@ export interface CardGridContent {
   items: Array<{
     icon?: string;
     logo?: string;
+    cover?: string;
     topic?: string;
     title: string;
     description: string;
@@ -235,7 +236,7 @@ export interface CardGridContent {
     isBlue?: boolean;
   }>;
   columns?: number;
-  theme?: 'default' | 'warning' | 'success' | 'info' | 'projects' | 'brochures';
+  theme?: 'default' | 'warning' | 'success' | 'info' | 'projects' | 'brochures' | 'games';
 }
 
 export interface CarouselContent {
