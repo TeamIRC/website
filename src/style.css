@@ -148,6 +148,7 @@
   --card-bg-alt2: var(--br2-lt-5);
   --card-hover: var(--br2-lt-3);
   --card-text: var(--br2-lt-1);
+  --feature-tag-text: var(--page-txt);
 
   /* Ombres */
   --shadow-soft: var(--br1-lt-3);
@@ -210,6 +211,7 @@
   --card-bg-alt2: var(--br2-dk-1);
   --card-hover: var(--br2-dk-5);
   --card-text: var(--br2-dk-5);
+  --feature-tag-text: var(--br2-dk-2);
 
   /* Ombres */
   --shadow-soft: var(--br3-dk-5);

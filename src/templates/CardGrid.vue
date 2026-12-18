@@ -435,7 +435,7 @@ const removeItem = (index: number) => {
 
 .feature-tag {
   background-color: var(--br2-lt-2);
-  color: var(--page-txt);
+  color: var(--feature-tag-text);
   padding: 0.4rem 0.75rem;
   border-radius: 0.5rem;
   font-size: 0.85rem;

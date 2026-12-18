@@ -7,6 +7,46 @@
         "title": "Quelques chiffres",
         "periods": [
           {
+            "label": "2023/2024",
+            "items": [
+              {
+                "value": 26,
+                "label": "bénévoles en formation continue à l’IA générative",
+                "icon": "fa-users"
+              },
+              {
+                "value": 12,
+                "label": "modules BAFA",
+                "icon": "fa-comments"
+              },
+              {
+                "value": 141,
+                "label": "animateurs formés au BAFA",
+                "icon": "fa-users"
+              },
+              {
+                "value": 8,
+                "label": "modules BAFD",
+                "icon": "fa-comments"
+              },
+              {
+                "value": 93,
+                "label": "directeurs formés au BAFD",
+                "icon": "fa-user-tie"
+              }
+            ]
+          },
+          {
+            "label": "2024/2025",
+            "items": [
+              {
+                "value": 28,
+                "label": "bénévoles en formation continue à l’IA générative",
+                "icon": "fa-users"
+              }
+            ]
+          },
+          {
             "label": "2025/2026",
             "items": [
               {
@@ -23,6 +63,11 @@
                 "value": 23,
                 "label": "professionnels formés",
                 "icon": "fa-user-tie"
+              },
+              {
+                "value": 1,
+                "label": "module d’initiation à l’IA générative pour 9 professionnels",
+                "icon": "fa-graduation-cap"
               }
             ]
           }
@@ -39,30 +84,17 @@
           {
             "icon": "✨",
             "title": "Initiation à l'IA générative",
-            "description": "Découvrir les usages et les implications de l'intelligence artificielle générative, entre théorie, exercices pratiques, création et réflexion sur l'éthique, la transparence et la responsabilité.",
-            "features": [
-              "2023/2024 : formation continue pour 26 bénévoles",
-              "2024/2025 : formation continue pour 28 bénévoles",
-              "2025/2026 : 1 module animé pour 9 professionnels"
-            ]
+            "description": "Découvrir les usages et les implications de l'intelligence artificielle générative, entre théorie, exercices pratiques, création et réflexion sur l'éthique, la transparence et la responsabilité."
           },
           {
             "icon": "🧑‍🏫",
             "title": "Animation d'Accueil Collectif de Mineurs",
-            "description": "Dans le cadre de la formation BAFA, apprendre à désamorcer les conflits liés aux smartphones, à accompagner l'exposition de la vie privée sur les réseaux et à réagir face au cyber-harcèlement. Les jeux et mises en situation permettent de trouver une posture adaptée aux besoins des jeunes.",
-            "features": [
-              "2023/2024 : 12 modules",
-              "141 animateurs formés"
-            ]
+            "description": "Dans le cadre de la formation BAFA, apprendre à désamorcer les conflits liés aux smartphones, à accompagner l'exposition de la vie privée sur les réseaux et à réagir face au cyber-harcèlement. Les jeux et mises en situation permettent de trouver une posture adaptée aux besoins des jeunes."
           },
           {
             "icon": "🧭",
             "title": "Direction d'Accueil Collectif de Mineurs",
-            "description": "Dans le cadre de la formation BAFD, distinguer les problèmes relevant des animateurs et ceux relevant de la direction, repérer les signes de danger et guider les équipes pour garantir la sécurité affective des jeunes et rassurer les parents.",
-            "features": [
-              "2023/2024 : 8 modules",
-              "93 directeurs formés"
-            ]
+            "description": "Dans le cadre de la formation BAFD, distinguer les problèmes relevant des animateurs et ceux relevant de la direction, repérer les signes de danger et guider les équipes pour garantir la sécurité affective des jeunes et rassurer les parents."
           }
         ]
       }
