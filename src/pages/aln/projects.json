@@ -9,26 +9,19 @@
           {
             "label": "2023/2024",
             "items": [
-              {
-                "value": 2,
-                "label": "projets accompagnés",
-                "icon": "fa-flag"
-              },
-              {
-                "value": 61,
-                "label": "contenus live",
-                "icon": "fa-video"
-              },
-              {
-                "value": 531,
-                "label": "spectateurs",
-                "icon": "fa-eye"
-              },
-              {
-                "value": 35,
-                "label": "invités",
-                "icon": "fa-microphone"
-              }
+              { "value": 6, "label": "projets accompagnés", "icon": "fa-flag" },
+              { "value": 27, "label": "joueurs accompagnés chez Rigel Esport", "icon": "fa-users" },
+              { "value": 61, "label": "émissions de Rigel Esport", "icon": "fa-video" },
+              { "value": 531, "label": "spectateurs de Rigel Esport sur Twitch", "icon": "fa-eye" }
+            ]
+          },
+          {
+            "label": "2024/2025",
+            "items": [
+              { "value": 12, "label": "bénévoles chez Rigel Esport", "icon": "fa-users" },
+              { "value": 50, "label": "joueurs accompagnés chez Rigel Esport", "icon": "fa-users" },
+              { "value": 7, "label": "bénévoles chez Friendly Fire United", "icon": "fa-users" },
+              { "value": 20, "label": "joueurs accompagnés chez Friendly Fire United", "icon": "fa-users" }
             ]
           }
         ],
@@ -46,20 +39,56 @@
       "id": "projects-cards",
       "template": "CardGrid",
       "content": {
-        "subtitle": "Nous proposons un soutien personnalisé aux jeunes porteurs d'initiative pour structurer, communiquer et pérenniser leurs projets. En facilitant l'accès aux outils de gestion de projet et en apportant des conseils stratégiques, cet accompagnement renforce leur autonomie et leur crédibilité dans le secteur numérique.",
+        "title": "Projets en cours",
+        "theme": "projects",
+        "subtitle": "Les jeunes pilotent leur projet. Nous les aidons à planifier le travail, à trouver des partenaires et à partager leurs découvertes en atelier ou sur notre WebTV.",
         "columns": 2,
         "items": [
           {
-            "icon": "🎨",
+            "logo": "/assets/img/lavastudios.webp",
+            "topic": "Minecraft et citoyenneté",
             "title": "Lava Studio",
-            "description": "Accompagnement en cours en 2025/2026 autour d'un projet de création visuelle.",
-            "features": ["Structuration", "Communication", "Pérennisation"]
+            "description": "Depuis fin 2022, Lava Studio développe le mod Minecraft utilisé dans notre atelier « Collaboration et Citoyenneté ». Les jeunes y débattent des règles, négocient entre groupes et décident ensemble comment répartir les ressources.\n\nNous aidons l’équipe à concevoir et à documenter de nouvelles fonctionnalités. Après la partie, les jeunes reviennent sur leurs choix et sur la façon dont ils ont réglé leurs désaccords.",
+            "links": [
+              { "url": "/sensibilisation/emi", "label": "Découvrir nos ateliers d’éducation aux médias" }
+            ]
           },
           {
-            "icon": "🎮",
+            "topic": "Jeu vidéo et intelligence artificielle",
             "title": "Super Games",
-            "description": "Accompagnement en cours en 2025/2026 autour d'un projet vidéoludique et communautaire.",
-            "features": ["Conseil stratégique", "Outils de projet", "Mise en réseau"]
+            "description": "Comment transformer une consigne en actions dans un jeu vidéo ? Le créateur de Super Games développe un prototype dans lequel l’intelligence artificielle décompose la demande du joueur en étapes pour modifier le monde du jeu.\n\nNous l’aidons à documenter ses essais et à en débattre avec le public. Quelle quantité d’eau et d’énergie ces outils consomment-ils ? Comment protéger les données des joueurs ?",
+            "links": [
+              { "url": "/ressources/ia-ethics", "label": "Explorer les enjeux éthiques de l’IA" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "projects-past",
+      "template": "CardGrid",
+      "content": {
+        "title": "Anciens projets accompagnés",
+        "theme": "projects",
+        "columns": 3,
+        "items": [
+          {
+            "logo": "/assets/img/rigel-esport.webp",
+            "title": "Rigel Esport",
+            "description": "Au printemps 2022, nous avons commencé à accompagner Rigel Esport dans l’encadrement des joueurs et l’organisation de tournois. En août 2025, huit équipes ont disputé le tournoi Rocket League de la SAFE League à Nice.",
+            "links": [
+              { "url": "/aln/safeleague", "label": "Revoir les éditions de la SAFE League" }
+            ]
+          },
+          {
+            "logo": "/assets/img/zonedelta.webp",
+            "title": "Zone-Delta",
+            "description": "Pendant deux ans, nous avons accompagné le collectif qui a créé et animé un serveur de jeu de rôle sur Minecraft. En 2023, 623 joueurs ont participé au test public de l’été et 382 à l’événement d’Halloween."
+          },
+          {
+            "logo": "/assets/img/ffu.webp",
+            "title": "Friendly Fire United",
+            "description": "Nous avons aidé Friendly Fire United à lancer sa WebTV. Le collectif a produit cinq émissions en direct à partir de 2024. Il a aussi lancé un projet pour réunir des joueurs autour du jeu de football Rematch."
           }
         ]
       }

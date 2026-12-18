@@ -215,11 +215,14 @@ export interface CardGridContent {
   subtitle?: string;
   items: Array<{
     icon?: string;
+    logo?: string;
+    topic?: string;
     title: string;
     description: string;
     image?: string;
     color?: string;
     url?: string;
+    links?: Array<{ url: string; label: string }>;
     features?: string[];
     ageRange?: string;
     safety?: string;
@@ -230,7 +233,7 @@ export interface CardGridContent {
     isBlue?: boolean;
   }>;
   columns?: number;
-  theme?: 'default' | 'warning' | 'success' | 'info';
+  theme?: 'default' | 'warning' | 'success' | 'info' | 'projects';
 }
 
 export interface CarouselContent {

@@ -1,30 +1,10 @@
 <script setup lang="ts">
 import { ref, watch, computed, onMounted, onUnmounted } from 'vue';
 import { responsiveImage } from '../images';
+import type { CardGridContent } from '../types';
 
 const props = defineProps<{
-  content: {
-    title?: string;
-    subtitle?: string;
-    items: Array<{
-      icon?: string;
-      title: string;
-      description: string;
-      image?: string;
-      color?: string;
-      url?: string;
-      features?: string[];
-      ageRange?: string;
-      safety?: string;
-      categories?: string[];
-      tips?: string[];
-      actions?: string[];
-      recommendations?: string[];
-      isBlue?: boolean;
-    }>;
-    columns?: number;
-    theme?: 'default' | 'warning' | 'success' | 'info';
-  };
+  content: CardGridContent;
   edit: boolean;
 }>();
 
@@ -48,6 +28,8 @@ const themeClasses = computed(() => {
       return 'success-theme';
     case 'info':
       return 'info-theme';
+    case 'projects':
+      return 'projects-theme';
     default:
       return '';
   }
@@ -107,16 +89,28 @@ const removeItem = (index: number) => {
         <option value="warning">Avertissement</option>
         <option value="success">Succès</option>
         <option value="info">Info</option>
+        <option value="projects">Projets</option>
       </select>
       <input type="number" v-model="grid.columns" min="1" max="6" placeholder="Colonnes" />
       
       <div v-for="(item, index) in grid.items" :key="index" class="item-edit">
         <input v-model="item.icon" placeholder="Icone" />
+        <input v-model="item.logo" placeholder="URL du logo" />
+        <input v-model="item.topic" placeholder="Thème" />
         <input v-model="item.title" placeholder="Titre" />
         <textarea v-model="item.description" placeholder="Description" />
         <input v-model="item.image" placeholder="URL de l'image" />
         <input v-model="item.color" placeholder="Couleur" />
-        <input v-model="item.url" placeholder="URL" />
+        <template v-if="grid.theme === 'projects'">
+          <fieldset v-for="(link, i) in item.links" :key="i">
+            <legend>Lien {{ i + 1 }}</legend>
+            <input v-model="link.label" placeholder="Libellé du lien" />
+            <input v-model="link.url" placeholder="Chemin de la page" />
+            <button type="button" @click="item.links?.splice(i, 1)">Supprimer ce lien</button>
+          </fieldset>
+          <button type="button" @click="(item.links ??= []).push({ label: '', url: '' })">Ajouter un lien</button>
+        </template>
+        <input v-else v-model="item.url" placeholder="URL" />
         <input v-model="item.ageRange" placeholder="Tranche d'âge" />
         <input v-model="item.safety" placeholder="Sécurité" />
         <button @click="removeItem(index)" class="remove-btn">Supprimer</button>
@@ -158,7 +152,9 @@ const removeItem = (index: number) => {
           
           <!-- En-tête simple pour les cartes sans couleur -->
           <div v-else class="simple-header">
-            <div v-if="item.icon" class="card-icon">{{ item.icon }}</div>
+            <img v-if="item.logo" :src="item.logo" class="card-logo" alt="" loading="lazy" />
+            <div v-else-if="item.icon" class="card-icon">{{ item.icon }}</div>
+            <div v-if="item.topic" class="card-topic">{{ item.topic }}</div>
             <h3 class="card-title">{{ item.title }}</h3>
           </div>
           
@@ -215,7 +211,12 @@ const removeItem = (index: number) => {
           </div>
           
           <!-- Lien -->
-          <a v-if="item.url" :href="item.url" target="_blank" class="tool-link">
+          <div v-if="item.links?.length" class="card-links">
+            <RouterLink v-for="link in item.links" :key="link.url" :to="link.url">
+              {{ link.label }} <span aria-hidden="true">→</span>
+            </RouterLink>
+          </div>
+          <a v-else-if="item.url" :href="item.url" target="_blank" class="tool-link">
             Découvrir →
           </a>
         </div>
@@ -345,6 +346,50 @@ const removeItem = (index: number) => {
   font-size: 2.5rem;
   margin-bottom: 1rem;
 }
+
+.card-logo {
+  display: block;
+  height: 3.5rem;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: .5rem;
+  margin: 0 auto 1rem;
+}
+
+.card-topic {
+  color: var(--page-accent);
+  font: .9rem 'NeuePlak-Bold', sans-serif;
+  margin-bottom: .5rem;
+}
+
+.card-links {
+  display: grid;
+  gap: .75rem;
+  margin: 0 1.5rem 1.5rem;
+}
+
+.card-links a { color: var(--page-link); }
+
+.projects-theme {
+  padding-inline: clamp(0rem, 5vw - 1.5rem, 1rem);
+}
+
+.projects-theme .section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--page-accent);
+  padding-bottom: 0;
+  text-wrap: balance;
+}
+
+.projects-theme .section-header { margin-bottom: 2rem; }
+.projects-theme .section-subtitle { line-height: 1.5; text-wrap: pretty; }
+.projects-theme .card-description { white-space: pre-line; text-align: left; }
+.projects-theme .card:has(.card-topic) { text-align: left; }
+.projects-theme .simple-header:has(.card-topic) .card-logo {
+  float: right;
+  margin: 0 0 .5rem 1rem;
+}
+.projects-theme .card-topic + .card-title { font-size: 2rem; }
 
 .card-title {
   font-family: 'NeuePlak-Bold', sans-serif;

@@ -236,6 +236,10 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
     0 0 10px var(--page-title);
 }
 
+.page:has(.projects-theme, .template-ResearchArticle) #title::after {
+  bottom: 1em;
+}
+
 /* Enhanced styles for template arrays */
 .template-container {
   display: flex;
@@ -269,7 +273,7 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
   margin: auto;
 }
 
-.template-item :deep(h2) {
+.template-item:where(:not(.template-ResearchArticle)) :deep(h2) {
   padding-bottom: 2rem;
 }
 
@@ -331,6 +335,10 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
 
 /* Responsive design for template arrays */
 @media (max-width: 768px) {
+  .page:has(.template-ResearchArticle) #title {
+    font-size: clamp(.85rem, 4.5vw, 1.3rem);
+  }
+
   .page:has(.template-TournamentTimeline) #title {
     font-size: clamp(.9rem, 3.95vw, 1.3rem);
   }

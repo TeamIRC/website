@@ -17,6 +17,7 @@ import WikiPost from "./WikiPost.vue";
 import ImpactCards from "./ImpactCards.vue";
 import VerticalTabs from "./VerticalTabs.vue";
 import TournamentTimeline from "./TournamentTimeline.vue";
+import ResearchArticle from "./ResearchArticle.vue";
 
 
 export { Base };
@@ -39,5 +40,6 @@ export default {
     ImpactCards,
     VerticalTabs,
     TournamentTimeline,
+    ResearchArticle,
     
 } as Record<string, Component>
