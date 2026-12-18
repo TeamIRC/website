@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, computed, watch, h } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { ref, computed, watch, h, type VNodeChild } from 'vue';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import WikiLinkPreview from '../components/WikiLinkPreview.vue';
 import { Route, WikiPostContent } from '../types';
 
@@ -22,177 +22,45 @@ watch(
 	}
 );
 
-/**
- * Parse le contenu HTML pour détecter les liens internes
- * Format: [[chemin/vers/page|Texte du lien]] ou [[chemin/vers/page]]
- */
-const parseInternalLinks = (html: string) => {
-	const linkPattern = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
-	let parsedHtml = html;
-	const matches = Array.from(html.matchAll(linkPattern));
-	
-	matches.forEach(match => {
-		const fullMatch = match[0];
-		const path = match[1].trim();
-		const text = match[2]?.trim() || path.split('/').pop() || path;
-		
-		const pageInfo = findPageInSitemap(path);
-		
-		if (pageInfo) {
-			const placeholder = `___WIKI_LINK_${Math.random().toString(36).substr(2, 9)}___`;
-			parsedHtml = parsedHtml.replace(fullMatch, placeholder);
-			parsedHtml = parsedHtml.replace(
-				placeholder,
-				`<span class="wiki-internal-link" data-path="${path}" data-title="${pageInfo.title}" data-description="${pageInfo.description || ''}">${text}</span>`
-			);
-		} else {
-			parsedHtml = parsedHtml.replace(
-				fullMatch,
-				`<span class="wiki-broken-link" title="Page non trouvée: ${path}">${text}</span>`
-			);
-		}
-	});
-	
-	return parsedHtml;
-};
+// Resolve old page links to their chapter, including links inside lists.
+function renderLink(path: string, text: string) {
+  const redirect = router.resolve('/' + path).matched[0]?.redirect;
+  const fullPath = typeof redirect === 'string' ? redirect : '/' + path;
+  const parts = fullPath.split('#')[0].slice(1).split('/');
+  const root = sitemapData.$r.find(item => item.path === parts[0]);
+  const page = parts.length === 1 ? root : parts.length === 2
+    ? root?.children?.find(item => item.path === parts[1]) : undefined;
+  if (!page) return h('span', { class: 'wiki-broken-link', title: 'Page introuvable' }, text);
 
-/**
- * Cherche une page dans le sitemap
- */
-const findPageInSitemap = (path: string): { title: string, description?: string, fullPath: string } | null => {
-	if (!sitemapData?.$r) return null;
-	
-	const parts = path.split('/');
-	
-	for (const route of sitemapData.$r) {
-		if (parts.length === 1 && route.path === parts[0]) {
-			return {
-				title: route.title,
-				description: route.description,
-				fullPath: `/${route.path}`
-			};
-		}
-		
-		if (parts.length === 2 && route.path === parts[0] && route.children) {
-			const child = route.children.find((c: any) => c.path === parts[1]);
-			if (child) {
-				return {
-					title: child.title,
-					description: child.description,
-					fullPath: `/${route.path}/${child.path}`
-				};
-			}
-		}
-	}
-	
-	return null;
-};
+  return h(WikiLinkPreview, { path: fullPath, title: page.title, description: page.description }, {
+    default: () => h(RouterLink, { to: fullPath, class: 'wiki-link' }, () => text),
+  });
+}
 
-/**
- * Rend le HTML avec les composants Vue pour les liens internes
- */
+function renderNode(node: Node): VNodeChild {
+  if (node.nodeType === Node.TEXT_NODE) {
+    const text = node.textContent ?? '';
+    const children: VNodeChild[] = [];
+    let start = 0;
+    for (const match of text.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)) {
+      const path = match[1].trim();
+      children.push(text.slice(start, match.index), renderLink(path, match[2]?.trim() || path.split('/').pop() || path));
+      start = match.index! + match[0].length;
+    }
+    return [...children, text.slice(start)];
+  }
+
+  if (!(node instanceof HTMLElement) || node.matches('script, style')) return null;
+  const attrs = Object.fromEntries(Array.from(node.attributes)
+    .filter(attr => !attr.name.startsWith('on'))
+    .map(attr => [attr.name, attr.value]));
+  return h(node.localName, attrs, Array.from(node.childNodes, renderNode));
+}
+
 const renderContent = computed(() => {
-	if (props.edit) return null;
-	
-	const parsedHtml = parseInternalLinks(mutable.value.article);
-	const temp = document.createElement('div');
-	temp.innerHTML = parsedHtml;
-	
-	const internalLinks = temp.querySelectorAll('.wiki-internal-link');
-	
-	if (internalLinks.length === 0) {
-		return h('article', { innerHTML: parsedHtml });
-	}
-	
-	const children: any[] = [];
-	let currentHtml = '';
-	
-	const processNode = (node: Node) => {
-		if (node.nodeType === Node.TEXT_NODE) {
-			currentHtml += node.textContent;
-		} else if (node.nodeType === Node.ELEMENT_NODE) {
-			const element = node as HTMLElement;
-			
-			if (element.classList.contains('wiki-internal-link')) {
-				if (currentHtml) {
-					children.push(h('span', { innerHTML: currentHtml }));
-					currentHtml = '';
-				}
-				
-				const path = element.dataset.path || '';
-				const title = element.dataset.title || '';
-				const description = element.dataset.description || '';
-				const text = element.textContent || '';
-				const fullPath = findPageInSitemap(path)?.fullPath || `/${path}`;
-				
-				children.push(
-					h(WikiLinkPreview, {
-						path: fullPath,
-						title: title,
-						description: description
-					}, {
-						default: () => h('a', {
-							href: fullPath,
-							class: 'wiki-link',
-							onClick: (e: Event) => {
-								e.preventDefault();
-								router.push(fullPath);
-							}
-						}, text)
-					})
-				);
-			} else if (element.classList.contains('wiki-broken-link')) {
-				if (currentHtml) {
-					children.push(h('span', { innerHTML: currentHtml }));
-					currentHtml = '';
-				}
-				
-				children.push(
-					h('span', {
-						class: 'wiki-broken-link',
-						title: element.title
-					}, element.textContent ?? '')
-				);
-			} else {
-				const attrs: any = {};
-				
-				Array.from(element.attributes).forEach(attr => {
-					attrs[attr.name] = attr.value;
-				});
-				
-				const childNodes: any[] = [];
-				element.childNodes.forEach(child => {
-					if (child.nodeType === Node.TEXT_NODE) {
-						childNodes.push(child.textContent);
-					} else if (child.nodeType === Node.ELEMENT_NODE) {
-						const childElement = child as HTMLElement;
-						if (childElement.classList.contains('wiki-internal-link') || 
-						    childElement.classList.contains('wiki-broken-link')) {
-							if (currentHtml) {
-								children.push(h('span', { innerHTML: currentHtml }));
-								currentHtml = '';
-							}
-							processNode(child);
-						} else {
-							childNodes.push(child);
-						}
-					}
-				});
-				
-				if (childNodes.length > 0) {
-					currentHtml += element.outerHTML;
-				}
-			}
-		}
-	};
-	
-	temp.childNodes.forEach(processNode);
-	
-	if (currentHtml) {
-		children.push(h('span', { innerHTML: currentHtml }));
-	}
-	
-	return h('article', {}, children);
+  const template = document.createElement('template');
+  template.innerHTML = mutable.value.article;
+  return h('article', {}, Array.from(template.content.childNodes, renderNode));
 });
 </script>
 

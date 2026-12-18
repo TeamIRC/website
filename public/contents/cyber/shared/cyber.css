@@ -1,0 +1,174 @@
+/* =========================================================
+   Cybervigilance — styles partagés
+   ========================================================= */
+
+/* INTRO VIDEO */
+.intro-video-overlay{
+  position:fixed;inset:0;z-index:9999;background:#000;
+  display:flex;align-items:center;justify-content:center;
+  animation:introFadeIn .35s ease both;
+}
+.intro-video-overlay.exit{animation:introFadeOut .35s ease forwards}
+@keyframes introFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes introFadeOut{from{opacity:1}to{opacity:0}}
+.intro-video{
+  width:100%;height:100%;object-fit:contain;
+  background:#000
+}
+.intro-skip{
+  position:absolute;bottom:30px;right:30px;
+  background:rgba(0,0,0,.7);color:#fff;border:1px solid rgba(255,255,255,.3);
+  padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;transition:.2s;
+  backdrop-filter:blur(8px)
+}
+.intro-skip:hover{background:rgba(255,255,255,.15);border-color:#fff;transform:translateY(-1px)}
+
+.intro-volume{
+  position:absolute;bottom:30px;left:30px;
+  background:rgba(0,0,0,.7);color:#fff;border:1px solid rgba(255,255,255,.3);
+  padding:8px 14px;border-radius:99px;font-size:13px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  backdrop-filter:blur(8px)
+}
+.intro-volume input[type=range]{width:120px;cursor:pointer;accent-color:#22d3ee}
+.intro-volume span[data-cyber-vol-val]{font-family:Consolas,monospace;font-size:11px;color:rgba(255,255,255,.7);min-width:30px;text-align:right}
+
+/* WIDGET VOLUME (utilisable dans n'importe quel HUD/page) */
+.cyber-volume{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);
+  padding:5px 12px;border-radius:99px;font-size:13px;
+  font-family:inherit
+}
+.cyber-volume-icon{font-size:13px;line-height:1}
+.cyber-volume input[type=range]{
+  -webkit-appearance:none;appearance:none;
+  width:100px;height:6px;cursor:pointer;background:transparent;
+  margin:0
+}
+.cyber-volume input[type=range]::-webkit-slider-runnable-track{
+  height:4px;background:rgba(255,255,255,.15);border-radius:99px
+}
+.cyber-volume input[type=range]::-moz-range-track{
+  height:4px;background:rgba(255,255,255,.15);border-radius:99px
+}
+.cyber-volume input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:14px;height:14px;border-radius:50%;background:#22d3ee;
+  margin-top:-5px;cursor:pointer;
+  box-shadow:0 0 8px rgba(34,211,238,.5)
+}
+.cyber-volume input[type=range]::-moz-range-thumb{
+  width:14px;height:14px;border-radius:50%;background:#22d3ee;border:0;cursor:pointer;
+  box-shadow:0 0 8px rgba(34,211,238,.5)
+}
+.cyber-volume-val{
+  font-family:Consolas,'Fira Code',monospace;font-size:11px;
+  color:rgba(255,255,255,.7);min-width:32px;text-align:right
+}
+
+.embedded #btnHome{display:none}
+.embedded .hud-back:disabled{opacity:.6;color:#acbdd6;border-color:#53617b}
+.embedded #exitModal{z-index:10001}
+.embedded .exit-modal-card{max-height:100%;overflow:auto}
+.embedded #screen-home.active{padding-top:32px;padding-bottom:32px}
+.intro-play{
+  position:absolute;border:1px solid #fff;background:#000b;color:#fff;
+  padding:12px 22px;border-radius:30px;font:600 16px 'Segoe UI',sans-serif;cursor:pointer
+}
+
+/* MODAL DE LECTURE — historique des étapes passées */
+.cyber-review-modal{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  animation:cyberFadeIn .2s
+}
+@keyframes cyberFadeIn{from{opacity:0}to{opacity:1}}
+.cyber-review-modal.hidden{display:none}
+.cyber-review-card{
+  max-width:920px;width:100%;max-height:90vh;display:flex;flex-direction:column;
+  background:#15182a;border:2px solid #22d3ee;border-radius:18px;padding:18px 22px;
+  color:#e6e7f5;box-shadow:0 30px 80px -10px rgba(34,211,238,.25);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif
+}
+.cyber-review-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #2a3050
+}
+.cyber-review-tag{
+  background:linear-gradient(135deg,#22d3ee,#7b5cff);color:#0a0e1a;
+  padding:4px 14px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:1px
+}
+.cyber-review-close{
+  background:transparent;border:0;color:#9aa3b6;font-size:22px;cursor:pointer;
+  width:36px;height:36px;border-radius:50%;transition:.2s
+}
+.cyber-review-close:hover{background:#2a3050;color:#fff}
+.cyber-review-label{
+  color:#22d3ee;font-size:14px;margin-bottom:14px;font-weight:700;text-align:center
+}
+.cyber-review-body{
+  flex:1;overflow-y:auto;
+  background:rgba(0,0,0,.3);border-radius:14px;padding:18px;
+  filter:saturate(.85);opacity:.95;border:2px dashed #2a3050;
+  color:#e6e7f5
+}
+.cyber-review-body *{animation:none !important;cursor:default !important}
+.cyber-review-body .screen.active{padding:0;min-height:auto}
+.cyber-review-body .screen.active > *{max-width:100%}
+.cyber-review-body button,.cyber-review-body input{pointer-events:none}
+.cyber-review-nav{
+  display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap
+}
+.cyber-review-nav button{
+  background:#2a3050;color:#e6e7f5;border:0;padding:10px 18px;border-radius:10px;
+  font-weight:700;cursor:pointer;font-size:14px;transition:.2s;font-family:inherit
+}
+.cyber-review-nav button:hover:not(:disabled){background:#3a4070;transform:translateY(-1px)}
+.cyber-review-nav button:disabled{opacity:.35;cursor:default}
+.cyber-review-nav #cyberReviewReturn{
+  background:linear-gradient(135deg,#22d3ee,#10b981);color:#0a0e1a;font-weight:800
+}
+
+/* Le lecteur affiche déjà le titre et la sortie au-dessus du jeu. */
+@media (max-width:900px){
+  .embedded #hud{padding:0 10px;gap:10px}
+  .embedded .hud-left{display:none}
+  .embedded .hud-center{margin:0;gap:8px;justify-content:space-between}
+  .embedded .hud-right{align-items:center;gap:6px}
+  .embedded .hud-back,.embedded .score-pill{white-space:nowrap}
+  .embedded .stars-progress{font-size:14px}
+}
+@media (max-width:680px){
+  .embedded .stars-progress{display:none}
+  .embedded .hud-back,.embedded .score-pill{padding:6px;font-size:11px}
+  .embedded #progressLabel{font-size:11px}
+  .cyber-volume input[type=range]{width:70px}
+  .cyber-volume-val{display:none}
+  .intro-skip{bottom:18px;right:18px;padding:8px 14px;font-size:13px}
+  .intro-volume{bottom:18px;left:18px;padding:6px 10px;font-size:12px}
+  .intro-volume input[type=range]{width:80px}
+  .intro-volume span[data-cyber-vol-val]{display:none}
+}
+@media (max-width:450px){
+  .embedded #hud{gap:6px;padding:0 6px}
+  .embedded .hud-right{gap:3px}
+  .embedded .hud-center{gap:4px;justify-content:space-around}
+  .embedded .progress-wrap,.embedded .cyber-volume-icon{display:none}
+  .embedded .cyber-volume{padding:10px 6px}
+  .embedded .cyber-volume input[type=range]{width:clamp(44px, 16vw, 70px)}
+  .embedded .hud-back,.embedded .score-pill{padding-inline:4px;letter-spacing:0}
+  .intro-volume{left:8px}
+  .intro-skip{right:8px}
+  .cyber-review-modal{padding:8px}
+  .cyber-review-card{padding:10px}
+  .cyber-review-body{padding:8px;overflow:auto}
+  .cyber-review-nav{gap:5px}
+  .cyber-review-nav button{padding:8px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+}

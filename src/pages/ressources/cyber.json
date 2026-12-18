@@ -1,4 +1,47 @@
 {
-    "template": "Base",
-    "content": "<p>Mentions Légales</p>"
+  "template": "CyberGuide",
+  "content": {
+    "title": "Cyber-",
+    "accent": "vigilance",
+    "intro": "Moi, c’est CyVi ! Un message suspect, un compte piraté, une offre trop belle pour être vraie… À toi de déjouer les pièges du web, en solo ou en famille.",
+    "missions": [
+      {
+        "id": "cyber-boy",
+        "title": "Le Cyber-Boy",
+        "audience": "6–11 ans",
+        "duration": "10 min",
+        "image": "cyber-boy/cyberboy.webp",
+        "description": "Dans six mini-jeux, démasque les faux amis et repère les arnaques avec Cyber-Boy."
+      },
+      {
+        "id": "prima-trix",
+        "title": "Prima-Trix",
+        "audience": "12–17 ans",
+        "duration": "25 min",
+        "image": "matrix/MorphChoice.jpg",
+        "description": "Pilule rouge ou bleue ? Repère les failles d’un site de jeux fictif ou apprends à les corriger."
+      },
+      {
+        "id": "forensic",
+        "title": "Da Forensic Code",
+        "audience": "17–28 ans",
+        "duration": "25 min",
+        "image": "forensic.webp",
+        "description": "Qui a piraté ton compte ? Avec Léa, suis les indices dans un terminal simulé."
+      },
+      {
+        "id": "connectes",
+        "title": "NéoFeatFamilly",
+        "audience": "En famille",
+        "duration": "30 min",
+        "image": "famille.webp",
+        "description": "Parent et enfant, jouez à deux pour créer votre charte numérique au fil d’une journée."
+      }
+    ],
+    "secret": {
+      "id": "cicada",
+      "title": "Cicada",
+      "description": "Dix énigmes à résoudre. Le premier indice se cache dans les quatre titres."
+    }
   }
+}

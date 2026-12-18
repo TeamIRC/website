@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cyber-boy – Petit cyber-agent</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="../shared/cyber.css" />
+</head>
+<body>
+
+<header id="hud" class="hidden">
+  <div class="hud-left">
+    <span class="hud-logo">🦸 Cyber-boy</span>
+  </div>
+  <div class="hud-center">
+    <button id="btnBack" class="hud-back" title="Revoir une question passée" disabled>← Voir avant</button>
+    <div class="stars-progress" id="starsProgress" aria-label="Progression"></div>
+    <span id="progressLabel">Mini-jeu 0 / 6</span>
+  </div>
+  <div class="hud-right">
+    <button id="btnHome" class="hud-home" title="Retour à l'accueil Cyber">🏠 Accueil Cyber</button>
+    <div id="volumeSlot"></div>
+    <span class="score-pill">⭐ <span id="scoreValue">0</span></span>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen active">
+    <div class="home-card">
+      <div class="cb-avatar big" id="avatarHome"></div>
+      <h1>Cyber-boy</h1>
+      <p class="home-sub">— Le super-héros du web —</p>
+      <p class="speech">
+        « Salut, futur petit Cyber-Agent ! Je suis <strong>Cyber-boy</strong>.<br/>
+        Sur Internet, il y a des trucs supers cool… mais aussi des <strong>pièges</strong>.
+        On va apprendre à les repérer ensemble, avec 6 mini-jeux ! »
+      </p>
+      <button class="btn-kid pulse" id="btnStart">▶ Commencer ma mission !</button>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section id="screen-intro" class="screen">
+    <div class="cb-stage">
+      <div class="cb-bubble">
+        <div class="cb-avatar pensive"></div>
+        <div class="cb-text">
+          <p>« Avant de commencer, voici la <strong>règle d'or</strong> :<br/>
+          si quelque chose te semble <em>bizarre</em> sur Internet,
+          <strong>parle-en à un adulte</strong>. 🦸 Toujours. »</p>
+          <p>« Tu vas gagner une ⭐ par défi réussi. Prêt(e) ? »</p>
+        </div>
+      </div>
+      <button class="btn-kid" id="btnGo">🚀 C'est parti !</button>
+    </div>
+  </section>
+
+  <!-- MINI-JEU 1 : LE BON LIEN -->
+  <section id="screen-mg1" class="screen">
+    <div class="mg-stage">
+      <div class="cb-character">
+        <div class="cb-avatar pensive xl"></div>
+      </div>
+      <div class="mg-content">
+        <div class="cb-bubble comic">
+          <div class="cb-text" id="mg1Lea"></div>
+        </div>
+        <h3 class="mg-title">🔗 Choisis le bon lien à cliquer</h3>
+        <div class="links-row" id="mg1Links"></div>
+        <p class="mg-progress">Round <span id="mg1Round">1</span> / 3</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI-JEU 2 : POP-UPS -->
+  <section id="screen-mg2" class="screen">
+    <div class="mg-stage">
+      <div class="cb-character">
+        <div class="cb-avatar pensive xl"></div>
+      </div>
+      <div class="mg-content">
+        <div class="cb-bubble comic">
+          <div class="cb-text">
+            <p>« Des pop-ups apparaissent quand tu joues. Certains sont <strong>gentils</strong>,
+              d'autres sont des <strong>pièges</strong>. À toi de jouer ! »</p>
+          </div>
+        </div>
+        <h3 class="mg-title">💬 Gentil ou méchant pop-up ?</h3>
+        <div class="popup-stage" id="mg2Stage"></div>
+        <p class="mg-progress">Pop-up <span id="mg2Round">1</span> / 6</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI-JEU 3 : VRAI POTE -->
+  <section id="screen-mg3" class="screen">
+    <div class="mg-stage">
+      <div class="cb-character">
+        <div class="cb-avatar pensive xl"></div>
+      </div>
+      <div class="mg-content">
+        <div class="cb-bubble comic">
+          <div class="cb-text">
+            <p>« Quelqu'un veut être ton ami sur un jeu. C'est un <strong>vrai pote</strong>
+              ou un <strong>inconnu</strong> ? »</p>
+          </div>
+        </div>
+        <h3 class="mg-title">👥 Vrai pote ou inconnu ?</h3>
+        <div class="friend-stage" id="mg3Stage"></div>
+        <p class="mg-progress">Personne <span id="mg3Round">1</span> / 6</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI-JEU 4 : COFFRE-FORT -->
+  <section id="screen-mg4" class="screen">
+    <div class="mg-stage">
+      <div class="cb-character">
+        <div class="cb-avatar pensive xl"></div>
+      </div>
+      <div class="mg-content">
+        <div class="cb-bubble comic">
+          <div class="cb-text">
+            <p>« Voici ton coffre-fort 🔐. Range tes <strong>secrets</strong> dedans.
+              Et garde dehors ce qui n'est pas grave à partager. »</p>
+          </div>
+        </div>
+        <h3 class="mg-title">🔐 Le coffre-fort de tes secrets</h3>
+        <div class="vault-stage" id="mg4Stage"></div>
+        <p class="mg-progress">Info <span id="mg4Round">1</span> / 8</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI-JEU 5 : CHAT BIZARRE -->
+  <section id="screen-mg5" class="screen">
+    <div class="mg-stage">
+      <div class="cb-character">
+        <div class="cb-avatar pensive xl"></div>
+      </div>
+      <div class="mg-content">
+        <div class="cb-bubble comic">
+          <div class="cb-text">
+            <p>« Sur les jeux, les gens écrivent dans le <strong>chat</strong>.
+              Parfois ils disent des choses <strong>bizarres</strong>.
+              À chaque message, choisis la bonne réaction ! »</p>
+          </div>
+        </div>
+        <h3 class="mg-title">💭 Le copain qui dit n'importe quoi</h3>
+        <div class="chat-stage" id="mg5Stage"></div>
+        <p class="mg-progress">Message <span id="mg5Round">1</span> / 4</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI-JEU 6 : MOT DE PASSE -->
+  <section id="screen-mg6" class="screen">
+    <div class="mg-stage">
+      <div class="cb-character">
+        <div class="cb-avatar pensive xl"></div>
+      </div>
+      <div class="mg-content">
+        <div class="cb-bubble comic">
+          <div class="cb-text">
+            <p>« 🐉 Le <strong>Dragon-Pirate</strong> essaie de deviner <strong>mon mot de passe</strong> !
+              Aide-moi à choisir le plus <strong>fort</strong> pour qu'il abandonne ! »</p>
+          </div>
+        </div>
+        <h3 class="mg-title">🐉 Bats le Dragon-Pirate</h3>
+        <div class="pwd-stage" id="mg6Stage"></div>
+        <p class="mg-progress">Round <span id="mg6Round">1</span> / 3</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK ENTRE LES MINI-JEUX -->
+  <section id="screen-debrief" class="screen">
+    <div class="debrief-card">
+      <div class="cb-avatar big bounce happy"></div>
+      <h2 id="debriefTitle">🎉 Bravo !</h2>
+      <p class="debrief-text" id="debriefText"></p>
+      <div class="debrief-stars" id="debriefStars"></div>
+      <button class="btn-kid" id="btnDebriefNext">➜ Mini-jeu suivant</button>
+    </div>
+  </section>
+
+  <!-- DIPLÔME FINAL -->
+  <section id="screen-end" class="screen">
+    <div class="diploma">
+      <div class="cb-avatar big"></div>
+      <h2>🎖️ Diplôme officiel</h2>
+      <p class="diploma-sub">décerné par <strong>Cyber-boy</strong></p>
+      <h1 id="diplomaName">Petit Cyber-Agent</h1>
+      <p class="diploma-text">a terminé toute la formation et appris à<br/>
+        repérer les pièges sur Internet ! 🚀</p>
+      <div class="diploma-stars" id="finalStars"></div>
+      <p id="finalScoreLine"><strong><span id="finalScore">0</span> / 30</strong> étoiles gagnées</p>
+      <p class="diploma-rank" id="finalRank">—</p>
+      <p class="diploma-date" id="diplomaDate"></p>
+      <div class="diploma-actions">
+        <button class="btn-kid" id="btnReplay">🔁 Rejouer</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- Modal de sortie -->
+<div id="exitModal" class="exit-modal hidden">
+  <div class="exit-modal-card">
+    <div class="exit-icon"><img src="../assets/cyber-boy/cyberboypensif.webp" alt="Cyber-boy pensif" /></div>
+    <h3>Tu veux vraiment quitter ?</h3>
+    <p>Si tu quittes, tu devras <strong>recommencer le module depuis le début</strong>. Veux-tu vraiment quitter ?</p>
+    <div class="exit-actions">
+      <button id="exitCancel" class="btn-exit-cancel">Non, je continue</button>
+      <button id="exitConfirm" class="btn-exit-confirm">Oui, retour au menu</button>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/cyber.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

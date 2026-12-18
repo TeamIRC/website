@@ -1,271 +1,611 @@
 {
-  "templates": [
+  "reviewedOn": "2026-12-18",
+  "items": [
     {
-      "id": "hero-tools",
-      "template": "Hero",
-      "content": {
-        "badge": "🛠️ Outils recommandés",
-        "title": "Découvre les outils d'IA",
-        "description": "Une sélection d'outils d'intelligence artificielle adaptés aux enfants et approuvés par des experts en éducation."
-      }
+      "name": "ChatGPT",
+      "icon": "chatgpt.webp",
+      "url": "https://chatgpt.com/",
+      "description": "L’assistant d’OpenAI peut expliquer une notion, proposer un plan de rédaction ou illustrer une histoire.",
+      "minimumAge": 13,
+      "ageDetails": "OpenAI fixe un minimum de 13 ans, ou plus si le pays l’exige. Avant 18 ans, il faut l’accord d’un parent ou d’un tuteur et lire les conditions avec lui.",
+      "language": "Français",
+      "languageDetails": "Oui. La langue des menus se règle dans les paramètres, sur le web et sur mobile.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "L’offre gratuite limite le nombre d’images que tu peux créer et de fichiers que tu peux joindre.",
+      "features": [
+        "Conversation et recherche sur le web",
+        "Création d’images et aide à la programmation"
+      ],
+      "safety": "Comparez une réponse avec le manuel scolaire ou une autre source fiable.",
+      "sources": [
+        {
+          "label": "Conditions en Europe",
+          "url": "https://openai.com/fr-FR/policies/eu-terms-of-use/"
+        }
+      ],
+      "categories": [
+        "Conversation",
+        "Créativité",
+        "Écriture",
+        "Images",
+        "Programmation",
+        "Recherche"
+      ]
     },
     {
-      "id": "tools-filters",
-      "template": "Filters",
-      "content": {
-        "title": "Filtres par catégorie",
-        "selected": "Tous",
-        "filters": [
-          {
-            "value": "Tous",
-            "label": "Tous",
-            "count": 14
-          },
-          {
-            "value": "Conversation",
-            "label": "Conversation",
-            "count": 5
-          },
-          {
-            "value": "Créativité",
-            "label": "Créativité",
-            "count": 8
-          },
-          {
-            "value": "Éducation",
-            "label": "Éducation",
-            "count": 5
-          },
-          {
-            "value": "Programmation",
-            "label": "Programmation",
-            "count": 4
-          },
-          {
-            "value": "Musique",
-            "label": "Musique",
-            "count": 2
-          },
-          {
-            "value": "Vidéo",
-            "label": "Vidéo",
-            "count": 4
-          },
-          {
-            "value": "Images",
-            "label": "Images",
-            "count": 3
-          },
-          {
-            "value": "Recherche",
-            "label": "Recherche",
-            "count": 4
-          }
-        ]
-      }
+      "name": "Google Gemini",
+      "icon": "gemini.webp",
+      "url": "https://gemini.google.com/",
+      "description": "L’assistant de Google aide à explorer un sujet et à préparer des questions de révision.",
+      "minimumAge": 15,
+      "ageDetails": "En France, il faut avoir 15 ans pour gérer soi-même son compte Google. Gemini est indisponible pour les comptes supervisés par Family Link dans l’Espace économique européen.",
+      "language": "Français",
+      "languageDetails": "Oui. L’application web est disponible en français en France.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "L’accès à certains modèles et fonctions est limité dans l’offre sans frais.",
+      "features": [
+        "Explications et résumés",
+        "Aide à l’écriture et à la programmation"
+      ],
+      "safety": "Vérifiez ensemble les réglages de confidentialité du compte.",
+      "sources": [
+        {
+          "label": "Âge en France",
+          "url": "https://support.google.com/accounts/answer/1350409?hl=fr"
+        },
+        {
+          "label": "Âge requis pour Gemini",
+          "url": "https://support.google.com/gemini/answer/13278668?hl=fr"
+        },
+        {
+          "label": "Comptes supervisés",
+          "url": "https://support.google.com/families/answer/16109150?hl=fr-FR"
+        }
+      ],
+      "categories": [
+        "Conversation",
+        "Créativité",
+        "Écriture",
+        "Images",
+        "Programmation",
+        "Recherche"
+      ]
     },
     {
-      "id": "tools-grid",
-      "template": "CardGrid",
-      "content": {
-        "items": [
-          {
-            "icon": "💬",
-            "name": "ChatGPT",
-            "title": "ChatGPT",
-            "description": "Un assistant d'OpenAI pour poser des questions, obtenir des explications, avoir des conversations et créer des images.",
-            "ageRange": "13+ ans",
-            "features": ["Chat", "Création d'images", "Code"],
-            "safety": "Supervision parentale recommandée",
-            "color": "blue",
-            "categories": ["Conversation", "Créativité", "Écriture", "Images", "Programmation", "Recherche"],
-            "url": "https://chat.openai.com"
-          },
-          {
-            "icon": "✨",
-            "name": "Google Gemini",
-            "title": "Google Gemini",
-            "description": "Assistant IA de Google pour répondre aux questions, aider aux devoirs et explorer des sujets éducatifs.",
-            "ageRange": "13+ ans",
-            "features": ["Questions-réponses", "Recherche d'informations", "Explications détaillées"],
-            "safety": "Contrôles parentaux disponibles",
-            "color": "blue",
-            "categories": ["Conversation", "Créativité", "Écriture", "Images", "Programmation", "Recherche"],
-            "url": "https://gemini.google.com"
-          },
-          {
-            "icon": "🧠",
-            "name": "Claude",
-            "title": "Claude",
-            "description": "Assistant IA d'Anthropic conçu pour être utile, inoffensif et honnête dans les interactions éducatives.",
-            "ageRange": "13+ ans",
-            "features": ["Conversations éducatives", "Aide à l'écriture", "Analyse de texte", "Explications claires"],
-            "safety": "Conçu avec des principes de sécurité IA",
-            "color": "orange",
-            "categories": ["Conversation", "Écriture", "Programmation", "Recherche"],
-            "url": "https://claude.ai"
-          },
-          {
-            "icon": "🔍",
-            "name": "Perplexity",
-            "title": "Perplexity",
-            "description": "Moteur de recherche IA qui fournit des réponses précises avec des sources vérifiées pour l'apprentissage.",
-            "ageRange": "13+ ans",
-            "features": ["Recherche avec sources", "Réponses documentées", "Exploration de sujets", "Vérification des faits"],
-            "safety": "Utilisation responsable recommandée",
-            "color": "purple",
-            "categories": ["Conversation", "Éducation", "Recherche"],
-            "url": "https://www.perplexity.ai"
-          },
-          {
-            "icon": "📊",
-            "name": "Gamma",
-            "title": "Gamma",
-            "description": "Créer des présentations interactives et éducatives avec des modèles IA.",
-            "ageRange": "8+ ans",
-            "features": ["Création de présentations"],
-            "safety": "Environnement sécurisé",
-            "color": "blue",
-            "categories": ["Éducation", "Présentation"],
-            "url": "https://gamma.app"
-          },
-          {
-            "icon": "📝",
-            "name": "Napkin",
-            "title": "Napkin",
-            "description": "Créer des présentations texte en intégrant des visuels automatiquement.",
-            "ageRange": "8+ ans",
-            "features": ["Création de présentations"],
-            "safety": "Environnement sécurisé",
-            "color": "pink",
-            "categories": ["Éducation", "Présentation"],
-            "url": "https://napkin.ai"
-          },
-          {
-            "icon": "🐱",
-            "name": "Scratch",
-            "title": "Scratch",
-            "description": "Apprendre la programmation et l'IA avec des blocs visuels adaptés aux enfants.",
-            "ageRange": "8+ ans",
-            "features": ["Programmation visuelle", "Projets IA", "Apprentissage ludique"],
-            "safety": "Environnement sécurisé",
-            "color": "orange",
-            "categories": ["Éducation", "Programmation"],
-            "url": "https://scratch.mit.edu"
-          },
-          {
-            "icon": "🤖",
-            "name": "Vittascience",
-            "title": "Vittascience",
-            "description": "Plateforme éducative française pour apprendre la programmation, la robotique et l'IA de manière ludique.",
-            "ageRange": "8+ ans",
-            "features": ["Programmation par blocs", "Robotique éducative", "Projets IA", "Interface adaptée aux enfants"],
-            "safety": "Conçu spécifiquement pour l'éducation",
-            "color": "green",
-            "categories": ["Éducation", "Programmation", "Robotique"],
-            "url": "https://www.vittascience.com"
-          },
-          {
-            "icon": "🎵",
-            "name": "Suno AI",
-            "title": "Suno AI",
-            "description": "Composer de la musique et des chansons avec l'aide de l'intelligence artificielle.",
-            "ageRange": "8+ ans",
-            "features": ["Composition musicale", "Paroles", "Différents styles"],
-            "safety": "À superviser",
-            "color": "purple",
-            "categories": ["Créativité", "Musique"],
-            "url": "https://suno.com"
-          },
-          {
-            "icon": "🎤",
-            "name": "Udio",
-            "title": "Udio",
-            "description": "Générateur de musique IA pour composer des chansons et explorer la créativité musicale.",
-            "ageRange": "13+ ans",
-            "features": ["Génération musicale", "Composition de chansons", "Styles variés", "Créativité sonore"],
-            "safety": "À superviser",
-            "color": "orange",
-            "categories": ["Créativité", "Musique"],
-            "url": "https://www.udio.com"
-          },
-          {
-            "icon": "🎬",
-            "name": "Pixverse",
-            "title": "Pixverse",
-            "description": "Plateforme de génération de vidéos IA accessible pour créer des contenus visuels créatifs.",
-            "ageRange": "13+ ans",
-            "features": ["Génération de vidéos", "Créativité visuelle", "Partage de contenus"],
-            "safety": "À superviser",
-            "color": "blue",
-            "categories": ["Créativité", "Vidéo"],
-            "url": "https://pixverse.ai"
-          },
-          {
-            "icon": "🎨",
-            "name": "Midjourney",
-            "title": "Midjourney",
-            "description": "Générateur d'images IA avancé pour créer des œuvres d'art et illustrations créatives.",
-            "ageRange": "13+ ans",
-            "features": ["Génération d'images", "Art numérique", "Styles artistiques", "Créativité illimitée"],
-            "safety": "À superviser",
-            "color": "pink",
-            "categories": ["Créativité", "Images"],
-            "url": "https://www.midjourney.com"
-          },
-          {
-            "icon": "🎥",
-            "name": "Runway ML",
-            "title": "Runway ML",
-            "description": "Créer et éditer des vidéos avec des effets d'intelligence artificielle.",
-            "ageRange": "13+ ans",
-            "features": ["Édition vidéo", "Effets spéciaux", "Animation"],
-            "safety": "À superviser",
-            "color": "red",
-            "categories": ["Créativité", "Vidéo"],
-            "url": "https://runwayml.com"
-          },
-          {
-            "icon": "🎞️",
-            "name": "Sora",
-            "title": "Sora",
-            "description": "Générateur de vidéos IA d'OpenAI pour créer des contenus visuels créatifs et éducatifs.",
-            "ageRange": "13+ ans",
-            "features": ["Génération de vidéos", "Création visuelle", "Storytelling", "Effets cinématographiques"],
-            "safety": "Filtres de sécurité intégrés",
-            "color": "blue",
-            "categories": ["Créativité", "Vidéo"],
-            "url": "https://sora.com"
-          }
-        ],
-        "columns": 3
-      }
+      "name": "Vibe de Mistral",
+      "icon": "vibe.webp",
+      "url": "https://chat.mistral.ai/",
+      "description": "Vibe, anciennement Le Chat, peut t’aider à inventer une histoire, à l’illustrer ou à chercher des informations pour un exposé.",
+      "minimumAge": 13,
+      "ageDetails": "Mistral demande d’avoir au moins 13 ans. Avant 18 ans, il faut l’autorisation d’un parent ou d’un représentant légal.",
+      "language": "Français",
+      "languageDetails": "Oui. Le français fait partie des langues de l’interface sur iPhone et iPad.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "La formule gratuite limite le nombre de messages, de recherches sur le web et de sessions de programmation.",
+      "features": [
+        "Recherche sur le web et aide à la rédaction",
+        "Création d’images et aide à la programmation"
+      ],
+      "safety": "Essayez de retrouver une information dans une source citée par Vibe. Confirme-t-elle ce que dit l’assistant ?",
+      "sources": [
+        {
+          "label": "Autorisation parentale",
+          "url": "https://help.mistral.ai/fr/articles/347631-les-enfants-peuvent-ils-utiliser-les-produits-et-services-de-mistral"
+        },
+        {
+          "label": "Conditions en Europe",
+          "url": "https://legal.mistral.ai/terms/eu-consumers-terms-of-service/"
+        }
+      ],
+      "categories": [
+        "Conversation",
+        "Créativité",
+        "Écriture",
+        "Images",
+        "Programmation",
+        "Recherche"
+      ]
     },
     {
-      "id": "safety-guidelines",
-      "template": "CardGrid",
-      "content": {
-        "title": "🛡️ Conseils de sécurité",
-        "items": [
-          {
-            "icon": "👨‍👩‍👧‍👦",
-            "title": "Supervision parentale",
-            "description": "Utilise toujours ces outils avec un adulte à proximité"
-          },
-          {
-            "icon": "🔒",
-            "title": "Données privées",
-            "description": "Ne partage jamais d'informations personnelles"
-          },
-          {
-            "icon": "⏰",
-            "title": "Temps d'écran",
-            "description": "Utilise ces outils avec modération"
-          }
-        ],
-        "theme": "info",
-        "columns": 3
-      }
+      "name": "Perplexity",
+      "icon": "perplexity.png",
+      "url": "https://www.perplexity.ai/",
+      "description": "Ce moteur de recherche propose une réponse et indique les pages sur lesquelles il s’appuie.",
+      "minimumAge": 13,
+      "ageDetails": "De 13 à 17 ans, un parent ou un tuteur doit accepter les conditions au nom de l’ado. Le 1er janvier 2027, l’âge minimum passera à 18 ans.",
+      "ageChange": {
+        "from": "2027-01-01",
+        "minimumAge": 18,
+        "ageDetails": "Depuis le 1er janvier 2027, il faut avoir au moins 18 ans et être majeur dans son pays pour utiliser Perplexity."
+      },
+      "language": "Français",
+      "languageDetails": "Oui. Le français figure notamment parmi les langues de l’application pour iPhone et iPad.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "Le forfait gratuit limite l’accès aux recherches et aux modèles avancés.",
+      "features": [
+        "Recherche avec citations",
+        "Questions complémentaires sur un même sujet"
+      ],
+      "safety": "Ouvrez les sources citées pour vérifier qu’elles confirment la réponse.",
+      "sources": [
+        {
+          "label": "Conditions de 2026",
+          "url": "https://www.perplexity.ai/fr/hub/legal/terms-of-service-prior-2026-01-23"
+        },
+        {
+          "label": "Conditions de 2027",
+          "url": "https://www.perplexity.ai/fr/hub/legal/terms-of-service"
+        }
+      ],
+      "categories": [
+        "Conversation",
+        "Éducation",
+        "Recherche"
+      ]
+    },
+    {
+      "name": "Compar:IA",
+      "icon": "comparia.png",
+      "url": "https://arene.comparia.beta.gouv.fr/",
+      "description": "Pose une question à deux IA sans voir leur nom. Compare leurs réponses et choisis celle qui te semble la plus utile avant de découvrir les modèles.",
+      "schoolLevels": [
+        {
+          "level": "Collège",
+          "classes": "4e et 3e",
+          "ages": "13 à 15 ans",
+          "activity": "Demande aux deux IA pourquoi le ciel est bleu. Laquelle explique le mieux ce phénomène ?"
+        },
+        {
+          "level": "Lycée",
+          "classes": "Seconde à terminale",
+          "ages": "15 à 18 ans",
+          "activity": "Vérifie une affirmation de chaque réponse et regarde si cela change ton vote."
+        }
+      ],
+      "ageDetails": "Les conditions ne fixent pas d’âge minimum. Ces niveaux sont des repères pour la classe. Un parent ou tuteur doit accompagner le mineur si la situation ou la compréhension des règles l’exige.",
+      "language": "Français",
+      "languageDetails": "Oui. Les consignes, les boutons de vote et les résultats sont en français.",
+      "offer": "Gratuit",
+      "offerDetails": "Ce service public est gratuit. On peut comparer des réponses sans compte. Un compte sert à retrouver son classement personnel.",
+      "features": [
+        "Comparaison à l’aveugle de deux réponses",
+        "Vote et découverte des modèles"
+      ],
+      "safety": "Les échanges peuvent servir à créer des jeux de données publics. Utilisez des exemples fictifs, sans nom, adresse ni détail permettant d’identifier un enfant.",
+      "sources": [
+        {
+          "label": "Conditions et mineurs",
+          "url": "https://arene.comparia.beta.gouv.fr/terms"
+        },
+        {
+          "label": "Repères pour la classe",
+          "url": "https://eduscol.education.gouv.fr/6702/les-intelligences-artificielles-et-leurs-usages-en-education"
+        }
+      ],
+      "categories": [
+        "Conversation",
+        "Éducation",
+        "Recherche"
+      ]
+    },
+    {
+      "name": "Gemini Notebook",
+      "icon": "gemini-notebook.webp",
+      "url": "https://notebook.google.com/?hl=fr",
+      "description": "Gemini Notebook, anciennement NotebookLM, transforme tes notes de cours en supports de révision. Tu peux lui poser une question et retrouver le passage qui justifie sa réponse.",
+      "minimumAge": 15,
+      "ageDetails": "En France, il faut avoir 15 ans pour gérer soi-même son compte Google. Gemini Notebook peut demander de confirmer son âge. Certaines fonctions sont réservées aux 18 ans et plus.",
+      "language": "Français",
+      "languageDetails": "Oui. L’interface de Gemini Notebook est disponible en français sur le web et sur iOS.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "Un compte Google personnel donne accès à la version gratuite. Le nombre de sources et de résumés audio est limité.",
+      "features": [
+        "Questions sur les documents avec renvoi aux sources",
+        "Cartes mentales et résumés audio pour réviser"
+      ],
+      "safety": "Avant d’ajouter des notes, retirez les noms et les coordonnées. Comparez ensuite le résumé avec le cours.",
+      "sources": [
+        {
+          "label": "Accès des mineurs",
+          "url": "https://support.google.com/gemininotebook/answer/16164461?hl=fr"
+        },
+        {
+          "label": "Âge en France",
+          "url": "https://support.google.com/accounts/answer/1350409/?hl=fr"
+        }
+      ],
+      "categories": [
+        "Éducation",
+        "Recherche",
+        "Écriture"
+      ]
+    },
+    {
+      "name": "Gamma",
+      "icon": "gamma.webp",
+      "url": "https://gamma.app/fr",
+      "description": "Gamma transforme un plan ou des notes en diaporama, en document ou en page web.",
+      "minimumAge": 16,
+      "ageDetails": "Gamma exige au moins 16 ans et la capacité de conclure un contrat. Les conditions ne précisent pas si un accord parental suffit pour un mineur.",
+      "language": "Français",
+      "languageDetails": "Oui sur le web, dans les paramètres du compte. L’application iOS est annoncée en anglais.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "L’offre gratuite limite la taille des présentations générées en une fois et les crédits d’IA.",
+      "features": [
+        "Mise en page de diapositives",
+        "Import et export de présentations"
+      ],
+      "safety": "En cas de doute, l’adulte peut préparer le diaporama. Gardez les documents personnels hors du site.",
+      "sources": [
+        {
+          "label": "Conditions d’inscription",
+          "url": "https://gamma.app/terms"
+        }
+      ],
+      "categories": [
+        "Éducation",
+        "Présentation"
+      ]
+    },
+    {
+      "name": "Napkin AI",
+      "icon": "napkin.png",
+      "url": "https://www.napkin.ai/fr/",
+      "description": "Napkin AI transforme quelques phrases en schéma pour montrer les étapes d’une recette ou les liens entre des idées.",
+      "minimumAge": 13,
+      "ageDetails": "Napkin exige au moins 13 ans et la capacité de conclure un contrat. Aucun document trouvé ne confirme qu’un accord parental suffit pour un mineur.",
+      "language": "Français",
+      "languageDetails": "Oui. Le menu de langue permet de passer l’interface en français sans changer le texte du document.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "Le compte gratuit reçoit chaque semaine des crédits pour créer des visuels et des diapositives.",
+      "features": [
+        "Schémas et cartes mentales",
+        "Création de diapositives"
+      ],
+      "safety": "Pour découvrir les schémas en famille, un adulte peut faire la démonstration.",
+      "sources": [
+        {
+          "label": "Conditions d’inscription",
+          "url": "https://www.napkin.ai/terms-conditions/"
+        }
+      ],
+      "categories": [
+        "Éducation",
+        "Présentation"
+      ]
+    },
+    {
+      "name": "Canva",
+      "icon": "canva.webp",
+      "url": "https://www.canva.com/fr_fr/generateur-image-ia/",
+      "description": "Décris une scène à l’IA de Canva, puis intègre l’image à une affiche, une invitation ou un diaporama. Tu peux modifier les couleurs et ajouter ton propre texte.",
+      "minimumAge": 15,
+      "ageDetails": "Pour un compte personnel, Canva exige au moins 13 ans et l’âge du consentement numérique, soit 15 ans en France. Il faut aussi pouvoir conclure un contrat. Canva ne précise pas si l’accord parental suffit.",
+      "language": "Français",
+      "languageDetails": "Oui. Le générateur d’images et les outils de mise en page sont disponibles en français.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "Un compte personnel Canva gratuit permet de créer un nombre limité d’images avec l’IA. Certains modèles et éléments graphiques sont payants.",
+      "features": [
+        "Création d’images à partir de quelques mots",
+        "Mise en page d’affiches et de présentations"
+      ],
+      "safety": "Pour une invitation, inventez un lieu et une date pendant la création. Ajoutez les vraies informations uniquement sur la version privée.",
+      "sources": [
+        {
+          "label": "Conditions du compte",
+          "url": "https://www.canva.com/fr_fr/conditions-generales-utilisation/terms-of-use/"
+        },
+        {
+          "label": "Âge pour l’IA",
+          "url": "https://www.canva.com/fr_fr/conditions-generales-utilisation/ai-safety/"
+        },
+        {
+          "label": "Consentement en France",
+          "url": "https://www.cnil.fr/fr/recommandation-4-rechercher-le-consentement-dun-parent-pour-les-mineurs-de-moins-de-15-ans"
+        }
+      ],
+      "categories": [
+        "Créativité",
+        "Images",
+        "Présentation"
+      ]
+    },
+    {
+      "name": "Seek",
+      "icon": "seek.webp",
+      "url": "https://www.inaturalist.org/pages/seek_app",
+      "description": "Pendant une balade, pointe la caméra du téléphone vers une plante, un insecte ou un oiseau. Seek utilise la reconnaissance d’images pour te proposer un nom.",
+      "schoolLevels": [
+        {
+          "level": "Primaire",
+          "classes": "CP à CM2",
+          "ages": "6 à 11 ans",
+          "activity": "Avec un adulte, trouve trois feuilles différentes et compare leurs formes."
+        },
+        {
+          "level": "Collège",
+          "classes": "6e à 3e",
+          "ages": "11 à 15 ans",
+          "activity": "Observe la même plante de près puis de loin. Seek propose-t-il le même nom ?"
+        },
+        {
+          "level": "Lycée",
+          "classes": "Seconde à terminale",
+          "ages": "15 à 18 ans",
+          "activity": "Vérifie une identification dans un guide naturaliste et relève les indices qui permettent de trancher."
+        }
+      ],
+      "ageDetails": "Sans compte, Seek s’adresse à tous les âges. Pour publier ses observations sur iNaturalist, il faut avoir au moins 13 ans ou l’autorisation d’un parent.",
+      "language": "Français",
+      "languageDetails": "Oui. L’application Seek propose une interface en français.",
+      "offer": "Gratuit",
+      "offerDetails": "L’identification des espèces et les défis sont gratuits, sans inscription.",
+      "features": [
+        "Identification de plantes et d’animaux",
+        "Défis d’observation et badges à collectionner"
+      ],
+      "safety": "Gardez vos observations privées. Même si Seek propose un nom, ne goûtez jamais une plante ou un champignon sur cette seule indication.",
+      "sources": [
+        {
+          "label": "Âge et autorisation parentale",
+          "url": "https://help.inaturalist.org/en/support/solutions/articles/151000169914-what-is-the-difference-between-inaturalist-and-seek-by-inaturalist-"
+        }
+      ],
+      "categories": [
+        "Éducation",
+        "Images"
+      ]
+    },
+    {
+      "name": "Scratch",
+      "icon": "scratch.svg",
+      "url": "https://scratch.mit.edu/projects/editor/",
+      "description": "Avec Scratch, les enfants assemblent des blocs de code pour créer un jeu ou une histoire animée. C’est une façon de découvrir la programmation avant d’aborder l’IA.",
+      "schoolLevels": [
+        {
+          "level": "Primaire",
+          "classes": "CE2 à CM2",
+          "ages": "8 à 11 ans",
+          "activity": "Anime un personnage avec des blocs de déplacement."
+        },
+        {
+          "level": "Collège",
+          "classes": "6e à 3e",
+          "ages": "11 à 15 ans",
+          "activity": "Crée un quiz qui compte les bonnes réponses."
+        },
+        {
+          "level": "Début du lycée",
+          "classes": "Seconde",
+          "ages": "15 à 16 ans",
+          "activity": "Simule un lancer de dés et compare les résultats de plusieurs séries."
+        }
+      ],
+      "ageDetails": "Un parent ou un tuteur doit accepter les conditions et superviser l’utilisation avant 18 ans. Avant 16 ans, son adresse e-mail est demandée pour vérifier un nouveau compte.",
+      "language": "Français",
+      "languageDetails": "Oui. Choisissez « Français » dans le menu des langues de l’éditeur.",
+      "offer": "Gratuit",
+      "offerDetails": "L’éditeur et la communauté sont gratuits. On peut créer un projet sans compte.",
+      "features": [
+        "Programmation par blocs",
+        "Jeux et animations interactives"
+      ],
+      "safety": "Utilisez un pseudonyme et vérifiez le projet ensemble avant de le publier.",
+      "sources": [
+        {
+          "label": "Public visé par Scratch",
+          "url": "https://scratch.mit.edu/help/about/"
+        },
+        {
+          "label": "Conditions d’utilisation",
+          "url": "https://mitscratch.freshdesk.com/en/support/solutions/articles/4000219182-scratch-terms-of-service"
+        },
+        {
+          "label": "Compte avant 16 ans",
+          "url": "https://mitscratch.freshdesk.com/en/support/solutions/articles/4000228296-under-16"
+        }
+      ],
+      "categories": [
+        "Éducation",
+        "Programmation"
+      ]
+    },
+    {
+      "name": "Vittascience",
+      "icon": "vittascience.png",
+      "url": "https://fr.vittascience.com/ia/",
+      "description": "Cette plateforme éducative permet d’entraîner une IA à reconnaître des objets ou des sons, puis de tester ses prédictions.",
+      "schoolLevels": [
+        {
+          "level": "Primaire",
+          "classes": "CM1 et CM2",
+          "ages": "9 à 11 ans",
+          "activity": "Avec un adulte, assemble des blocs pour déplacer un robot virtuel."
+        },
+        {
+          "level": "Collège",
+          "classes": "6e à 3e",
+          "ages": "11 à 15 ans",
+          "activity": "Entraîne un modèle à distinguer des crayons et des gommes sur des photos."
+        },
+        {
+          "level": "Lycée",
+          "classes": "Seconde à terminale",
+          "ages": "15 à 18 ans",
+          "activity": "Passe des blocs au code Python et compare les résultats de deux programmes."
+        }
+      ],
+      "ageDetails": "En famille, un mineur doit avoir l’accord de son représentant légal. En classe, un adulte de l’établissement peut encadrer l’activité.",
+      "language": "Français",
+      "languageDetails": "Oui. Les consignes, les menus et les outils de programmation sont disponibles en français.",
+      "offer": "Gratuit",
+      "offerDetails": "Les interfaces de programmation sont gratuites et accessibles sans compte. Un compte est nécessaire pour sauvegarder en ligne.",
+      "features": [
+        "Reconnaissance d’images et de sons",
+        "Programmation par blocs et robotique"
+      ],
+      "safety": "Pour entraîner le modèle, photographiez des objets. Gardez les visages hors du cadre.",
+      "sources": [
+        {
+          "label": "Niveaux scolaires",
+          "url": "https://fr.vittascience.com/code"
+        },
+        {
+          "label": "Conditions d’utilisation",
+          "url": "https://fr.vittascience.com/cgu"
+        }
+      ],
+      "categories": [
+        "Éducation",
+        "Programmation",
+        "Robotique"
+      ]
+    },
+    {
+      "name": "micro:bit CreateAI",
+      "icon": "createai.svg",
+      "url": "https://microbit.org/fr/createai/",
+      "description": "Avec une carte micro:bit, enregistre des mouvements et entraîne une IA à les reconnaître. Programme ensuite une réaction, comme afficher un cœur quand tu fais un signe de la main.",
+      "schoolLevels": [
+        {
+          "level": "Primaire",
+          "classes": "CE1 à CM2",
+          "ages": "7 à 11 ans",
+          "activity": "Avec un adulte, enregistre deux gestes et teste si l’IA arrive à les distinguer."
+        },
+        {
+          "level": "Collège",
+          "classes": "6e à 3e",
+          "ages": "11 à 15 ans",
+          "activity": "Programme un compteur de sauts avec les blocs de MakeCode."
+        },
+        {
+          "level": "Lycée",
+          "classes": "Seconde à terminale",
+          "ages": "15 à 18 ans",
+          "activity": "Compare les erreurs du modèle avant et après avoir ajouté des gestes à différentes vitesses."
+        }
+      ],
+      "ageDetails": "La fondation micro:bit conseille CreateAI dès 7 ans. Aucun compte n’est nécessaire.",
+      "language": "Français",
+      "languageDetails": "Oui. L’interface de CreateAI, les explications et les projets guidés sont disponibles en français.",
+      "offer": "Gratuit",
+      "offerDetails": "Le logiciel est gratuit. Pour enregistrer tes gestes, il faut une carte micro:bit. La version V2 est nécessaire pour exécuter le programme sur la carte.",
+      "features": [
+        "Reconnaissance de gestes avec un capteur de mouvement",
+        "Programmation par blocs dans MakeCode"
+      ],
+      "safety": "Fixez bien la carte et dégagez un peu d’espace autour de vous avant de tester les mouvements.",
+      "sources": [
+        {
+          "label": "Âge conseillé",
+          "url": "https://microbit.org/fr/createai/"
+        }
+      ],
+      "categories": [
+        "Éducation",
+        "Programmation",
+        "Robotique"
+      ]
+    },
+    {
+      "name": "Suno",
+      "icon": "suno.webp",
+      "url": "https://suno.com/fr",
+      "description": "Suno compose une chanson à partir d’une idée, de paroles ou d’un style musical.",
+      "minimumAge": 15,
+      "ageDetails": "Suno fixe un minimum de 13 ans et exige aussi l’âge du consentement numérique dans l’Union européenne, soit 15 ans en France. Avant 18 ans, l’accord explicite d’un parent ou tuteur est obligatoire.",
+      "language": "Français",
+      "languageDetails": "Oui. Suno propose une interface en français sur le web et sur iOS.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "Les chansons créées avec l’offre gratuite sont réservées à un usage personnel et non commercial.",
+      "features": [
+        "Chansons avec paroles",
+        "Morceaux instrumentaux"
+      ],
+      "safety": "Écrivez vos propres paroles et gardez les enregistrements privés.",
+      "sources": [
+        {
+          "label": "Âge en Europe",
+          "url": "https://help.suno.com/en/articles/9720001"
+        },
+        {
+          "label": "Accord parental",
+          "url": "https://suno.com/terms"
+        }
+      ],
+      "categories": [
+        "Créativité",
+        "Musique"
+      ]
+    },
+    {
+      "name": "Udio",
+      "icon": "udio.webp",
+      "url": "https://www.udio.com/",
+      "description": "Udio crée des extraits de musique à partir d’une description. On peut prolonger un morceau pour lui ajouter un refrain.",
+      "minimumAge": 16,
+      "ageDetails": "Udio interdit l’inscription et l’utilisation avant 16 ans. Ses conditions ne prévoient pas d’exception avec l’accord d’un parent.",
+      "language": "Anglais",
+      "languageDetails": "L’application iOS est en anglais. Aucune option en français n’a pu être confirmée pour les menus du site.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "Le compte gratuit comprend des crédits de création avec des limites par jour et par mois.",
+      "features": [
+        "Création de morceaux",
+        "Prolongement d’un extrait musical"
+      ],
+      "safety": "N’imitez pas la voix d’une personne sans sa permission.",
+      "sources": [
+        {
+          "label": "Conditions d’utilisation",
+          "url": "https://www.udio.com/terms-of-service"
+        }
+      ],
+      "categories": [
+        "Créativité",
+        "Musique"
+      ]
+    },
+    {
+      "name": "Runway",
+      "icon": "runway.png",
+      "url": "https://app.runwayml.com/",
+      "description": "Runway permet de créer des images, d’animer une illustration ou de modifier une vidéo à l’aide de l’IA.",
+      "minimumAge": 13,
+      "ageDetails": "L’inscription exige au moins 13 ans et la capacité de conclure un contrat. Avant 18 ans, l’autorisation d’un parent ou tuteur est obligatoire.",
+      "language": "Anglais",
+      "languageDetails": "Non. Seul l’anglais est proposé pour les menus. On peut toutefois écrire ses instructions en français.",
+      "offer": "Gratuit avec limites",
+      "offerDetails": "Le forfait gratuit inclut un seul lot de crédits. Une fois dépensés, ils ne se renouvellent pas.",
+      "features": [
+        "Animation d’images",
+        "Génération et modification de vidéos"
+      ],
+      "safety": "Utilisez des images que vous avez le droit de modifier.",
+      "sources": [
+        {
+          "label": "Conditions d’utilisation",
+          "url": "https://runway.com/terms-of-use"
+        }
+      ],
+      "categories": [
+        "Créativité",
+        "Vidéo"
+      ]
+    }
+  ],
+  "guidelines": [
+    {
+      "title": "Supervision parentale",
+      "description": "Choisis avec un adulte un outil autorisé pour ton âge"
+    },
+    {
+      "title": "Données privées",
+      "description": "Ne partage jamais d’informations personnelles"
+    },
+    {
+      "title": "Temps d’écran",
+      "description": "Utilise ces outils avec modération"
     }
   ]
 }

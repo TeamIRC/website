@@ -84,18 +84,13 @@
           "path": "brochure",
           "title": "Nos brochures"
         },
-        
         {
           "path": "jeux",
           "title": "Nos jeux"
         },
         {
           "path": "ia",
-          "title": "Intelligence Artificielle"
-        },
-        {
-          "path": "ia-ethics",
-          "title": "Éthique de l'IA"
+          "title": "L’IA en famille"
         },
         {
           "path": "cyber",

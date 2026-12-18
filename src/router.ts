@@ -5,7 +5,15 @@ import sitemap from "./pages/sitemap.json";
 import { h } from "vue";
 import { type Route } from "./types"
 
+// Keep the old chapter URLs usable in bookmarks and in the wiki.
+const guideRedirects = [
+    { path: '/ressources/ia-ethics', redirect: '/ressources/ia#ethique' },
+    { path: '/ressources/ia-tools', redirect: '/ressources/ia#outils' },
+    { path: '/ressources/ia-recommendations', redirect: '/ressources/ia#conseils' },
+];
+
 let routes: RouteRecordRaw[] = [
+    ...guideRedirects,
     { 
         path: '/:pathMatch(.*)',
         component: h("div", "Oups ! Cette page n'existe pas")

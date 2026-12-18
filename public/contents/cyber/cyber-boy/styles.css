@@ -1,0 +1,410 @@
+/* =========================================================
+   Cyber-boy — styles enfantins, doux, lisibles
+   Cible : 6-11 ans
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Comic Sans MS','Segoe UI','Quicksand',Arial,sans-serif;
+  background:#1a1838;
+  background-image:
+    radial-gradient(900px 500px at 10% -10%, #2d4a8a 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, #4a2080 0%, transparent 60%);
+  color:#e6e7f5;min-height:100vh;overflow-x:hidden;font-size:16px
+}
+button{font-family:inherit;cursor:pointer;border:none}
+.hidden{display:none !important}
+.screen{display:none;min-height:100vh;padding:80px 20px 40px;animation:fadeIn .4s ease both}
+.screen.active{display:flex;align-items:center;justify-content:center;flex-direction:column}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* HUD */
+#hud{
+  position:fixed;top:0;left:0;right:0;height:54px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  background:rgba(26,24,56,.92);backdrop-filter:blur(10px);
+  border-bottom:2px solid #4a3aaf;z-index:50
+}
+.hud-logo{font-weight:800;color:#fbbf24;font-size:16px;letter-spacing:.5px}
+.hud-center{display:flex;align-items:center;gap:14px;flex:1;max-width:520px;margin:0 20px;justify-content:center}
+.stars-progress{display:flex;gap:3px;font-size:18px}
+#progressLabel{font-size:13px;color:#a5b4fc;white-space:nowrap}
+.hud-right{display:flex;gap:8px;align-items:center}
+.score-pill{
+  background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a1838;
+  padding:5px 12px;border-radius:99px;font-size:14px;font-weight:800;
+  box-shadow:0 4px 12px -4px #fbbf24
+}
+.hud-home{
+  background:rgba(96,165,250,.15);border:2px solid #60a5fa;color:#60a5fa;
+  padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s
+}
+.hud-home:hover{background:#60a5fa;color:#fff;transform:translateY(-1px)}
+.hud-back{
+  background:rgba(165,180,252,.12);border:2px solid #a5b4fc;color:#a5b4fc;
+  padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;
+  font-family:inherit
+}
+.hud-back:hover:not(:disabled){background:#a5b4fc;color:#1a1838;transform:translateY(-1px)}
+.hud-back:disabled{opacity:.3;cursor:default;border-color:#4a3aaf;color:#4a3aaf}
+
+/* Modal de lecture : géré par shared/cyber.css (.cyber-review-modal) */
+
+/* AVATAR CYBER-BOY */
+.cb-avatar{
+  width:64px;height:64px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle at 30% 30%,#fef3c7,#fbbf24);
+  display:flex;align-items:center;justify-content:center;font-size:38px;
+  box-shadow:0 0 0 4px #1a1838,0 0 0 6px #fbbf24,0 0 30px rgba(251,191,36,.4);
+  position:relative;overflow:hidden
+}
+.cb-avatar.big{width:140px;height:140px;font-size:80px;margin-bottom:14px}
+.cb-avatar.big{box-shadow:0 0 0 6px #1a1838,0 0 0 8px #fbbf24,0 0 50px rgba(251,191,36,.5)}
+.cb-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cb-avatar.bounce{animation:cbBounce 1.2s ease-in-out infinite}
+@keyframes cbBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* Pop quand Cyber-boy passe content (bonne réponse) */
+.cb-pop{animation:cbPop .5s ease-out}
+@keyframes cbPop{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.12) rotate(-3deg)}
+  70%{transform:scale(1.06) rotate(2deg)}
+  100%{transform:scale(1)}
+}
+
+/* Buttons */
+.btn-kid{
+  background:linear-gradient(135deg,#fbbf24,#f472b6);
+  color:#1a1838;border-radius:18px;padding:16px 28px;font-weight:900;font-size:18px;
+  box-shadow:0 8px 20px -6px #f472b6,inset 0 -4px 0 rgba(0,0,0,.15);
+  transition:.2s;letter-spacing:.5px;font-family:'Comic Sans MS','Quicksand',Arial,sans-serif
+}
+.btn-kid:hover{transform:translateY(-3px);box-shadow:0 12px 24px -6px #f472b6,inset 0 -4px 0 rgba(0,0,0,.15)}
+.btn-kid:active{transform:translateY(-1px)}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,114,182,.5)}50%{box-shadow:0 0 0 18px rgba(244,114,182,0)}}
+
+/* HOME */
+.home-card{
+  max-width:680px;width:100%;text-align:center;
+  background:rgba(26,24,56,.85);border:3px solid #fbbf24;border-radius:30px;
+  padding:36px 28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)
+}
+.home-card h1{
+  font-size:56px;margin:8px 0 0;
+  background:linear-gradient(135deg,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 30px rgba(251,191,36,.3)
+}
+.home-sub{color:#a5b4fc;margin:0;font-size:16px;font-style:italic}
+.speech{
+  background:#fef9c3;color:#1a1838;border-radius:20px 20px 20px 4px;
+  padding:18px 22px;margin:24px 0;line-height:1.6;font-size:16px;
+  position:relative;text-align:left;border:2px solid #fbbf24
+}
+
+/* INTRO STAGE (intro garde l'ancien layout horizontal) */
+.cb-stage{max-width:720px;width:100%;text-align:center}
+.cb-stage .cb-bubble{
+  display:flex;gap:14px;align-items:flex-start;
+  background:rgba(26,24,56,.85);border:2px solid #4a3aaf;border-radius:18px;
+  padding:16px 18px;margin-bottom:22px;text-align:left
+}
+
+/* MG-STAGE : layout 2 colonnes (Cyber-boy à gauche, contenu à droite) */
+.mg-stage{
+  display:grid;grid-template-columns:minmax(380px,1fr) minmax(0,1.2fr);gap:40px;
+  max-width:1280px;width:100%;align-items:center;text-align:center
+}
+.cb-character{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  position:sticky;top:70px
+}
+.cb-avatar.xl{
+  width:100%;max-width:460px;height:auto;aspect-ratio:3/4;font-size:200px;
+  background:transparent;
+  border-radius:0;overflow:visible;
+  box-shadow:none;
+  filter:drop-shadow(0 0 40px rgba(251,191,36,.55)) drop-shadow(0 16px 30px rgba(0,0,0,.5));
+  animation:cbFloat 3s ease-in-out infinite;
+  display:flex;align-items:center;justify-content:center
+}
+.cb-avatar.xl img{
+  width:100%;height:100%;
+  object-fit:contain;
+  border-radius:0;background:transparent
+}
+@keyframes cbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mg-content{display:flex;flex-direction:column;align-items:center;text-align:center}
+
+/* BULLE BD (parle Cyber-boy) */
+.cb-bubble.comic{
+  position:relative;display:block;
+  background:#fff;color:#1a1838;
+  border:4px solid #1a1838;border-radius:18px;
+  padding:18px 24px;margin-bottom:22px;text-align:left;
+  width:100%;
+  box-shadow:0 8px 0 #1a1838, 0 12px 30px -8px rgba(0,0,0,.4)
+}
+/* Queue (triangle) qui pointe vers Cyber-boy à gauche */
+.cb-bubble.comic::before{
+  content:'';position:absolute;
+  left:-22px;top:36px;
+  width:0;height:0;
+  border-top:14px solid transparent;
+  border-bottom:14px solid transparent;
+  border-right:22px solid #1a1838
+}
+.cb-bubble.comic::after{
+  content:'';position:absolute;
+  left:-14px;top:39px;
+  width:0;height:0;
+  border-top:11px solid transparent;
+  border-bottom:11px solid transparent;
+  border-right:18px solid #fff
+}
+.cb-bubble.comic .cb-text{color:#1a1838;font-size:17px;line-height:1.55;font-weight:500}
+.cb-bubble.comic .cb-text p{margin:4px 0}
+.cb-bubble.comic .cb-text strong{color:#5b3cff;background:#fef9c3;padding:0 4px;border-radius:4px}
+.cb-bubble.comic .cb-text em{color:#ef4444;font-style:normal;font-weight:700}
+
+/* Texte (bulles non-comic, intro et debrief) */
+.cb-text{flex:1;color:#e6e7f5;font-size:15.5px;line-height:1.55}
+.cb-text p{margin:4px 0}
+.cb-text strong{color:#fbbf24}
+.cb-text em{color:#f472b6;font-style:normal;font-weight:600}
+
+.mg-title{
+  margin:10px 0 18px;font-size:22px;color:#fbbf24;
+  background:rgba(26,24,56,.6);padding:10px 20px;border-radius:99px;
+  display:inline-block;border:2px solid #fbbf24
+}
+.mg-progress{color:#a5b4fc;font-size:14px;margin-top:14px}
+
+/* Bouton "Continuer" après feedback */
+.feedback-next{
+  margin-top:18px;animation:fbBtnIn .3s ease-out both
+}
+@keyframes fbBtnIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+
+/* ============== MINI-JEU 1 : LIENS ============== */
+.links-row{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.link-card{
+  background:#fff;color:#1a1838;border:3px solid #c7d2fe;border-radius:14px;
+  padding:14px 18px;cursor:pointer;transition:.2s;text-align:left;
+  display:flex;gap:12px;align-items:center;font-size:16px
+}
+.link-card:hover{border-color:#fbbf24;transform:translateX(4px)}
+.link-card.correct{border-color:#10b981;background:#d1fae5}
+.link-card.wrong{border-color:#ef4444;background:#fee2e2}
+.link-icon{font-size:32px}
+.link-text{flex:1}
+.link-url{display:block;color:#6b7280;font-size:12px;font-family:Consolas,monospace}
+
+/* ============== MINI-JEU 2 : POP-UPS ============== */
+.popup-stage{
+  min-height:280px;display:flex;align-items:center;justify-content:center;
+  background:rgba(26,24,56,.5);border-radius:20px;padding:30px;border:2px dashed #4a3aaf;
+  margin:14px 0
+}
+.popup-card{
+  background:#fff;color:#1a1838;padding:20px 24px;border-radius:14px;
+  max-width:400px;text-align:center;animation:popupIn .35s ease both;
+  box-shadow:0 20px 40px -10px rgba(0,0,0,.4)
+}
+@keyframes popupIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.popup-card.bad{border:3px solid #ef4444}
+.popup-card.good{border:3px solid #10b981}
+.popup-card h4{margin:0 0 10px;font-size:18px}
+.popup-card p{margin:0 0 14px;font-size:14px;color:#374151}
+.popup-actions{display:flex;gap:10px;justify-content:center}
+.popup-btn{
+  padding:12px 22px;border-radius:12px;font-weight:800;font-size:16px;
+  cursor:pointer;transition:.2s;border:0
+}
+.popup-btn.ok{background:#10b981;color:#fff}
+.popup-btn.no{background:#ef4444;color:#fff}
+.popup-btn:hover{transform:translateY(-2px)}
+
+/* ============== MINI-JEU 3 : VRAI POTE ============== */
+.friend-stage{
+  background:rgba(26,24,56,.5);border-radius:20px;padding:24px;border:2px dashed #4a3aaf;
+  min-height:280px;display:flex;align-items:center;justify-content:center;margin:14px 0
+}
+.friend-card{
+  background:#fff;color:#1a1838;padding:20px 22px;border-radius:14px;
+  max-width:380px;text-align:center;animation:popupIn .35s ease both;
+  box-shadow:0 20px 40px -10px rgba(0,0,0,.4)
+}
+.friend-avatar{font-size:60px;margin-bottom:8px}
+.friend-name{font-size:20px;font-weight:800;margin:0 0 6px}
+.friend-context{color:#6b7280;font-size:14px;margin:0 0 14px;font-style:italic}
+.friend-actions{display:flex;gap:10px;justify-content:center}
+.friend-btn{
+  padding:12px 18px;border-radius:12px;font-weight:800;font-size:14px;
+  cursor:pointer;transition:.2s;border:0
+}
+.friend-btn.yes{background:#10b981;color:#fff}
+.friend-btn.no{background:#ef4444;color:#fff}
+.friend-btn:hover{transform:translateY(-2px)}
+
+/* ============== MINI-JEU 4 : COFFRE-FORT ============== */
+.vault-stage{
+  background:rgba(26,24,56,.5);border-radius:20px;padding:24px;border:2px dashed #4a3aaf;
+  min-height:260px;display:flex;align-items:center;justify-content:center;margin:14px 0;
+  flex-direction:column;gap:18px
+}
+.vault-info{
+  background:#fff;color:#1a1838;padding:18px 22px;border-radius:14px;
+  font-size:18px;font-weight:700;animation:popupIn .35s ease both;
+  display:flex;gap:12px;align-items:center;
+  box-shadow:0 20px 40px -10px rgba(0,0,0,.4)
+}
+.vault-info .v-icon{font-size:38px}
+.vault-actions{display:flex;gap:14px}
+.vault-btn{
+  padding:14px 22px;border-radius:14px;font-weight:800;font-size:15px;
+  cursor:pointer;transition:.2s;border:0;display:flex;flex-direction:column;align-items:center;gap:4px
+}
+.vault-btn .icon{font-size:24px}
+.vault-btn.secret{background:#ef4444;color:#fff}
+.vault-btn.share{background:#10b981;color:#fff}
+.vault-btn:hover{transform:translateY(-2px)}
+
+/* ============== MINI-JEU 5 : CHAT ============== */
+.chat-stage{
+  background:rgba(26,24,56,.5);border-radius:20px;padding:20px;border:2px dashed #4a3aaf;
+  min-height:280px;margin:14px 0
+}
+.chat-bubble{
+  background:#fff;color:#1a1838;padding:16px 20px;border-radius:18px 18px 18px 4px;
+  max-width:80%;margin-bottom:14px;animation:popupIn .35s ease both;font-size:16px
+}
+.chat-author{font-weight:800;font-size:13px;color:#5b3cff;margin-bottom:4px}
+.chat-actions{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.chat-btn{
+  background:#fff;color:#1a1838;border:3px solid #c7d2fe;
+  padding:12px 16px;border-radius:12px;font-weight:700;font-size:15px;
+  cursor:pointer;transition:.2s;text-align:left
+}
+.chat-btn:hover{border-color:#fbbf24;transform:translateX(4px)}
+.chat-btn.correct{border-color:#10b981;background:#d1fae5}
+.chat-btn.wrong{border-color:#ef4444;background:#fee2e2}
+
+/* ============== MINI-JEU 6 : MOT DE PASSE ============== */
+.pwd-stage{
+  background:rgba(26,24,56,.5);border-radius:20px;padding:24px;border:2px dashed #4a3aaf;
+  min-height:280px;margin:14px 0
+}
+.dragon-area{
+  background:linear-gradient(135deg,#7c2d12,#991b1b);
+  border-radius:14px;padding:20px;color:#fef3c7;text-align:center;margin-bottom:18px
+}
+.dragon-icon{font-size:60px;display:block;margin-bottom:6px;animation:dragonFloat 2s ease-in-out infinite}
+@keyframes dragonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dragon-text{font-size:15px;color:#fef9c3;font-style:italic}
+.pwd-choices{display:flex;flex-direction:column;gap:10px}
+.pwd-card{
+  background:#fff;color:#1a1838;padding:14px 18px;border-radius:14px;border:3px solid #c7d2fe;
+  cursor:pointer;transition:.2s;font-family:Consolas,monospace;font-size:18px;font-weight:800;text-align:center
+}
+.pwd-card:hover{border-color:#fbbf24;transform:scale(1.02)}
+.pwd-card.correct{border-color:#10b981;background:#d1fae5}
+.pwd-card.wrong{border-color:#ef4444;background:#fee2e2}
+.pwd-meter{font-size:13px;color:#6b7280;margin-top:4px;font-family:'Comic Sans MS',sans-serif;font-weight:400}
+
+/* ============== DEBRIEF ============== */
+.debrief-card{
+  max-width:560px;width:100%;background:rgba(26,24,56,.9);border:3px solid #fbbf24;
+  border-radius:24px;padding:36px 28px;text-align:center;
+  animation:fadeIn .4s ease both;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)
+}
+.debrief-card h2{font-size:32px;margin:0 0 12px;color:#fbbf24}
+.debrief-text{color:#e6e7f5;line-height:1.7;font-size:16px;margin:0 0 20px}
+.debrief-stars{font-size:36px;letter-spacing:6px;margin:14px 0 22px;animation:starsPop .6s ease both}
+@keyframes starsPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+
+/* ============== DIPLÔME ============== */
+.diploma{
+  max-width:680px;width:100%;background:linear-gradient(135deg,#fef3c7,#ffe8d1);color:#3a2a10;
+  border:8px double #b58c3f;border-radius:24px;padding:40px 32px;text-align:center;
+  box-shadow:0 30px 80px -10px rgba(0,0,0,.5);animation:diplomaIn .8s ease both
+}
+@keyframes diplomaIn{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.diploma h2{margin:0;font-family:Georgia,serif;font-size:24px;color:#7a5a20;letter-spacing:1.5px;text-transform:uppercase}
+.diploma-sub{color:#6b4c1e;font-size:14px}
+.diploma h1{font-family:Georgia,serif;font-size:38px;margin:14px 0;color:#3a2a10}
+.diploma-text{font-size:16px;line-height:1.7;color:#3a2a10}
+.diploma-stars{
+  font-size:32px;margin:18px 0;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+  max-width:100%;line-height:1.2
+}
+#finalScoreLine{font-size:18px;color:#3a2a10}
+.diploma-rank{font-size:22px;color:#b58c3f;font-weight:800;margin:10px 0;font-family:Georgia,serif}
+.diploma-date{font-style:italic;color:#6b4c1e;margin:10px 0;font-size:13px}
+.diploma-actions{margin-top:18px}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#fbbf24;color:#1a1838;padding:14px 22px;border-radius:99px;
+  font-size:15px;font-weight:800;max-width:90vw;z-index:100;opacity:0;transition:.3s;
+  box-shadow:0 20px 40px -10px rgba(0,0,0,.4)
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:#10b981;color:#fff}
+.toast.ko{background:#ef4444;color:#fff}
+
+/* EXIT MODAL */
+.exit-modal{
+  position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);
+  display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s
+}
+.exit-modal-card{
+  max-width:480px;width:100%;background:#fef3c7;color:#3a2a10;
+  border:4px solid #fbbf24;border-radius:24px;padding:30px 28px;text-align:center
+}
+.exit-icon{font-size:54px}
+.exit-icon img{width:180px;height:200px;object-fit:contain;display:block;margin:0 auto -10px;filter:drop-shadow(0 6px 20px rgba(251,191,36,.4))}
+.exit-modal-card h3{margin:8px 0 12px;color:#b58c3f;font-size:22px}
+.exit-modal-card p{margin:0 0 22px;line-height:1.6;font-size:15px;color:#3a2a10}
+.exit-modal-card em{color:#ef4444;font-weight:700}
+.exit-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-exit-cancel{
+  background:#fff;color:#3a2a10;border:3px solid #fbbf24;
+  padding:11px 20px;border-radius:14px;font-weight:800;font-size:14px;cursor:pointer
+}
+.btn-exit-cancel:hover{background:#fef9c3}
+.btn-exit-confirm{
+  background:#ef4444;color:#fff;
+  padding:11px 20px;border-radius:14px;font-weight:800;font-size:14px;cursor:pointer;border:0
+}
+.btn-exit-confirm:hover{background:#dc2626}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .mg-stage{grid-template-columns:1fr;gap:18px}
+  .cb-character{position:static;flex-direction:row;justify-content:center}
+  .cb-avatar.xl{width:160px;max-width:160px;height:200px;font-size:90px;aspect-ratio:auto}
+  /* Queue de la bulle pointe vers le HAUT en mode mobile */
+  .cb-bubble.comic::before{
+    left:50px;top:-22px;
+    border:none;border-left:14px solid transparent;border-right:14px solid transparent;
+    border-bottom:22px solid #1a1838
+  }
+  .cb-bubble.comic::after{
+    left:54px;top:-16px;
+    border:none;border-left:11px solid transparent;border-right:11px solid transparent;
+    border-bottom:18px solid #fff
+  }
+}
+@media (max-width:680px){
+  .home-card h1{font-size:38px}
+  .cb-avatar.big{width:100px;height:100px;font-size:60px}
+  .cb-avatar.xl{width:120px;max-width:120px;height:160px;font-size:64px;aspect-ratio:auto}
+  .mg-title{font-size:18px}
+  .friend-actions,.popup-actions{flex-direction:column;width:100%}
+  .vault-actions{flex-direction:column;width:100%}
+  .cb-bubble.comic{padding:14px 18px}
+  .cb-bubble.comic .cb-text{font-size:15px}
+}

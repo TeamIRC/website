@@ -1,8 +1,14 @@
+<script lang="ts">
+// Both guides can be cached by KeepAlive. Capture the site's title only once.
+const siteTitle = document.title;
+</script>
+
 <script setup lang="ts">
-import { ref, shallowRef, computed } from "vue";
+import { ref, shallowRef, computed, onActivated, onDeactivated, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import { usePreferredReducedMotion, useWindowScroll } from "@vueuse/core";
 import { Base, default as templates } from "../templates";
+import { savePage } from "../savePage";
 import type { PageData, TemplateItem } from "../types";
 
 const route = useRoute();
@@ -11,14 +17,25 @@ const pageData = shallowRef((await import(`../pages/${root}/${page}.json`)).defa
 const edit = ref(false);
 localStorage.setItem('origin', route.fullPath);
 const login = localStorage.getItem('login');
+const isGuide = pageData.value.template === 'AiGuide' || pageData.value.template === 'CyberGuide';
 
-const pageTitle = ref<HTMLHeadingElement | null>(null);
+if (isGuide) {
+  const guideTitle = title + ' – ' + siteTitle;
+  const setTitle = () => { document.title = guideTitle; };
+  onMounted(setTitle);
+  onActivated(setTitle);
+  onDeactivated(() => {
+    if (document.title === guideTitle) document.title = siteTitle;
+  });
+}
+
+const pageElement = ref<HTMLElement>();
 const { y: scrollY } = useWindowScroll();
 const showBackToTop = computed(() => scrollY.value > 400);
 const reducedMotion = usePreferredReducedMotion();
 
 const scrollToTop = () => {
-  pageTitle.value?.focus({ preventScroll: true });
+  pageElement.value?.querySelector('h1')?.focus({ preventScroll: true });
   window.scrollTo({
     top: 0,
     behavior: reducedMotion.value === "reduce" ? "auto" : "smooth",
@@ -104,25 +121,7 @@ const persistModification = async (templateName: string, c: any, templateId?: st
 			};
 		}
 
-		const response = await fetch(
-			window.location.origin + '/api/github/updateFile',
-			{
-				method: "PUT",
-				headers: {
-					"Content-Type": "application/json"
-				},
-				body: JSON.stringify({
-					root,
-					page,
-					content: JSON.stringify(updatedPage)
-				})
-			}
-		);
-
-		if (!response.ok) {
-			throw new Error(`Failed to update file: ${response.status} ${response.statusText}`);
-		}
-
+		await savePage(String(root), String(page), updatedPage);
 		pageData.value = JSON.parse(JSON.stringify(updatedPage));
 		console.log('Template updated successfully');
 	} catch (error) {
@@ -141,9 +140,9 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
 </script>
 
 <template>
-  <div class="page">
-    <div id="title">
-      <h1 ref="pageTitle" tabindex="-1">{{ title }}</h1>
+  <div ref="pageElement" class="page" :class="{ 'guide-page': isGuide }">
+    <div v-if="!isGuide || login" id="title">
+      <h1 v-if="!isGuide" tabindex="-1">{{ title }}</h1>
       <button v-if="login"
         @click="edit = !edit">
         {{ edit ? "Mettre-à-jour" : "Editer" }}
@@ -263,8 +262,8 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
   position: relative;
 }
 
-/* Alt background for even-numbered templates */
-.template-item:nth-child(even) {
+/* Include sections rendered inside a composite template. */
+.template-container :deep(.template-item:nth-child(even)) {
   background-color: var(--page-bg-alt);
 }
 
@@ -273,9 +272,13 @@ const onModified = (templateName: string, content: any, templateId?: string) => 
   margin: auto;
 }
 
-.template-item:where(:not(.template-ResearchArticle)) :deep(h2) {
+.template-item:where(:not(.template-ResearchArticle, .template-AiGuide, .template-CyberGuide)) :deep(h2) {
   padding-bottom: 2rem;
 }
+
+.page.guide-page, .guide-page .template-item { padding: 0; }
+.guide-page .template-item > * { max-width: none; }
+.guide-page #title::after { display: none; }
 
 .back-to-top {
   --size: 3rem;

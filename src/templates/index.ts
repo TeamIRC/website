@@ -1,4 +1,4 @@
-import { Component } from "vue";
+import { type Component, defineAsyncComponent } from "vue";
 import Base from "./Base.vue";
 import cards from "./cards.vue";
 import List from "./List.vue";
@@ -41,5 +41,7 @@ export default {
     VerticalTabs,
     TournamentTimeline,
     ResearchArticle,
+    AiGuide: defineAsyncComponent(() => import("./ia/AiGuide.vue")),
+    CyberGuide: defineAsyncComponent(() => import("./cyber/CyberGuide.vue")),
     
 } as Record<string, Component>

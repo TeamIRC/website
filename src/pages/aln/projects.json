@@ -58,7 +58,7 @@
             "title": "Super Games",
             "description": "Comment transformer une consigne en actions dans un jeu vidéo ? Le créateur de Super Games développe un prototype dans lequel l’intelligence artificielle décompose la demande du joueur en étapes pour modifier le monde du jeu.\n\nNous l’aidons à documenter ses essais et à en débattre avec le public. Quelle quantité d’eau et d’énergie ces outils consomment-ils ? Comment protéger les données des joueurs ?",
             "links": [
-              { "url": "/ressources/ia-ethics", "label": "Explorer les enjeux éthiques de l’IA" }
+              { "url": "/ressources/ia#ethique", "label": "Explorer les enjeux éthiques de l’IA" }
             ]
           }
         ]

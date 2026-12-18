@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prima-Trix — Le choix d’IDB</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="redpill/styles.css" />
+<link rel="stylesheet" href="bluepill/styles.css" />
+<link rel="stylesheet" href="shared-typing/typing.css" />
+<link rel="stylesheet" href="../shared/cyber.css" />
+</head>
+<body>
+
+<!-- ============== HUD ============== -->
+<header id="hud" class="hidden">
+  <div class="hud-left">
+    <span class="hud-logo">🔴🔵 <span style="color:#f97316">P</span>rima-Trix</span>
+  </div>
+  <div class="hud-center">
+    <button id="btnBack" class="hud-back" title="Revoir une étape passée" disabled>← Voir avant</button>
+    <div class="progress-wrap">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+    <span id="progressLabel">Indice 0 / 9</span>
+  </div>
+  <div class="hud-right">
+    <button id="btnHome" class="hud-home" title="Retour à l'accueil Cyber">🏠 Accueil Cyber</button>
+    <div id="volumeSlot"></div>
+    <span class="score-pill">⭐ <span id="scoreValue">0</span></span>
+    <span class="score-pill danger">❌ <span id="errorsValue">0</span></span>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============== HOME / BRIEFING ============== -->
+  <section id="screen-home" class="screen active">
+    <div class="home-grid">
+      <div class="home-main">
+        <span class="badge">🕶️ TRANSMISSION CHIFFRÉE</span>
+        <h1 class="glitch" data-text="Prima-Trix"><span style="color:#f97316">P</span>rima-Trix</h1>
+        <p class="home-sub">— Le choix d’IDB —</p>
+        <p class="home-desc">
+          Une voix anonyme prend contact. Pseudo : <strong>IDB</strong>.
+          Il dit qu'il t'a observé. Il pense que tu es prêt à voir la matrice — comprendre comment fonctionne <em>vraiment</em> la cybersécurité.
+        </p>
+        <p class="home-desc">
+          Il te propose un <strong>choix</strong>. Deux pilules. Deux trajectoires.
+          Tu pourras devenir <em>celui qui attaque</em> ou <em>celui qui défend</em>.
+        </p>
+        <div class="home-actions">
+          <button class="btn-primary pulse" id="btnStart">▶ Lancer la transmission</button>
+        </div>
+      </div>
+      <aside class="home-side">
+        <div class="analyst-card">
+          <div class="analyst-avatar">🕶️</div>
+          <div>
+            <div class="analyst-name">IDB</div>
+            <div class="analyst-role">— anonymous —</div>
+          </div>
+        </div>
+        <pre class="terminal">
+> whoami
+unknown_recruit
+> status
+-- TRANSMISSION INCOMING --
+> contact
+from: idb@unknown
+type: choice_proposal
+encrypt: AES-256
+        </pre>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============== INTRO IRC (IDB) ============== -->
+  <section id="screen-intro" class="screen">
+    <div class="irc-stage">
+      <div class="irc-body" id="ircBody"></div>
+      <div class="irc-prompt hidden" id="ircPrompt">
+        <button id="ircYes"><kbd>Y</kbd> Continuer</button>
+        <button id="ircNo"><kbd>N</kbd> Revenir à l’accueil</button>
+        <span class="irc-cursor"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== MORPHCHOICE — Le choix Red/Blue ============== -->
+  <section id="screen-morphchoice" class="screen">
+    <div class="morph-wrap">
+      <img src="../assets/matrix/MorphChoice.jpg" alt="Le choix" class="morph-image" id="morphImg" />
+      <div class="morph-overlay">
+        <p class="morph-quote" id="morphQuote">
+          « Je m'appelle <strong>IDB</strong>.<br/>
+          Aujourd'hui, je t'offre le choix… »
+        </p>
+        <div class="morph-pills">
+          <button class="pill pill-red" id="pillRed">
+            <div class="pill-icon">🔴</div>
+            <div class="pill-name">Red Pill</div>
+            <p class="pill-desc">Tu incarneras un <strong>hacker éthique</strong> qui effectuera des tests d'intrusion sur un site fictif afin d'en trouver les <strong>failles de sécurité</strong>.</p>
+          </button>
+          <button class="pill pill-blue" id="pillBlue">
+            <div class="pill-icon">🔵</div>
+            <div class="pill-name">Blue Pill</div>
+            <p class="pill-desc">Tu seras un <strong>développeur</strong> qui crée un site web et qui doit le <strong>sécuriser le mieux possible</strong> contre les attaques.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== RED PILL — Pentest directGaming.test ============== -->
+  <section id="screen-redpill" class="screen">
+    <div class="rp-stage">
+
+      <!-- Top bar : cible + mini-cours + mission + retour -->
+      <div class="rp-topbar">
+        <div class="rp-target">
+          <span class="rp-target-label">🎯 Cible</span>
+          <code class="rp-target-url">https://directGaming.test/</code>
+          <span class="rp-target-status">● en ligne</span>
+        </div>
+        <button class="rp-primer-btn" id="rpPrimerBtn" title="Mini-cours sur la mission en cours">📚 C'est quoi ?</button>
+        <div class="rp-mission-info">
+          <span>Mission <strong id="rpMissionNum">1</strong>/8 — <span id="rpMissionTitle">Reconnaissance HTML</span></span>
+          <button class="rp-back" id="btnBackToChoice1" title="Revoir le choix">← Retour au choix</button>
+        </div>
+      </div>
+
+      <!-- Modale pédagogique (mini-cours par mission) -->
+      <div id="rpPrimerModal" class="rp-primer-modal hidden">
+        <div class="rp-primer-card">
+          <div class="rp-primer-head">
+            <span class="rp-primer-tag">📚 Mini-cours pour comprendre</span>
+            <button class="rp-primer-close" id="rpPrimerClose" title="Fermer">×</button>
+          </div>
+          <h2 class="rp-primer-title" id="rpPrimerTitle">—</h2>
+          <div class="rp-primer-body" id="rpPrimerBody">—</div>
+          <button class="rp-primer-ok" id="rpPrimerOk">J'ai compris, on y va !</button>
+        </div>
+      </div>
+
+      <!-- Layout 3 colonnes -->
+      <div class="rp-layout" id="rpLayout">
+
+        <!-- Colonne IDB chat -->
+        <aside class="rp-idb-panel">
+          <div class="rp-idb-head">
+            <span class="rp-idb-dot"></span>
+            <span class="rp-idb-handle">@IDB</span>
+            <span class="rp-idb-tag">CHIFFRÉ E2E</span>
+          </div>
+          <div class="rp-idb-msgs" id="rpIdbMsgs"></div>
+          <div class="rp-idb-typing hidden" id="rpIdbTyping">
+            <span></span><span></span><span></span>
+          </div>
+        </aside>
+
+        <!-- Colonne navigateur -->
+        <section class="rp-browser">
+          <div class="rp-browser-bar">
+            <span class="rp-browser-dots">
+              <span class="b-dot red"></span>
+              <span class="b-dot yellow"></span>
+              <span class="b-dot green"></span>
+            </span>
+            <input type="text" class="rp-url-bar" id="rpUrlBar" value="https://directGaming.test/" />
+            <button class="rp-go-btn" id="rpUrlGo" title="Aller">↵</button>
+            <button class="rp-inspect-btn" id="rpInspectBtn" title="Ouvrir l'inspecteur (F12)">{ } Inspect</button>
+          </div>
+          <div class="rp-browser-body" id="rpBrowserBody"></div>
+        </section>
+
+        <!-- Colonne DevTools -->
+        <aside class="rp-devtools hidden" id="rpDevtools">
+          <div class="rp-dev-head">
+            <div class="rp-dev-tabs">
+              <button class="rp-dev-tab active" data-tab="elements">Elements</button>
+              <button class="rp-dev-tab" data-tab="network">Network</button>
+              <button class="rp-dev-tab" data-tab="console">Console</button>
+              <button class="rp-dev-tab" data-tab="application">Application</button>
+            </div>
+            <button class="rp-dev-close" id="rpDevClose" title="Fermer l'inspecteur">×</button>
+          </div>
+          <div class="rp-dev-body">
+            <div class="rp-dev-pane active" data-pane="elements" id="rpDevElements"></div>
+            <div class="rp-dev-pane" data-pane="network" id="rpDevNetwork"><em class="rp-dev-empty">Aucune requête capturée pour le moment.</em></div>
+            <div class="rp-dev-pane" data-pane="console" id="rpDevConsole"><em class="rp-dev-empty">Console vide.</em></div>
+            <div class="rp-dev-pane" data-pane="application" id="rpDevApp"><em class="rp-dev-empty">Aucun cookie / storage.</em></div>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- Objectif courant -->
+      <div class="rp-objective">
+        <strong>🎯 Objectif :</strong> <span id="rpObjective">Lis les instructions de IDB à gauche.</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============== BLUE PILL — Patch directGaming.test ============== -->
+  <section id="screen-bluepill" class="screen">
+    <div class="bp-stage">
+
+      <!-- Top bar -->
+      <div class="bp-topbar">
+        <div class="bp-target">
+          <span class="bp-target-label">🛠️ Repo</span>
+          <code class="bp-target-url">directGaming-server / dev</code>
+          <span class="bp-target-status">● local</span>
+        </div>
+        <button class="bp-primer-btn" id="bpPrimerBtn" title="Mini-cours sur le patch en cours">📚 C'est quoi ?</button>
+        <div class="bp-mission-info">
+          <span>Patch <strong id="bpMissionNum">1</strong>/8 — <span id="bpMissionTitle">—</span></span>
+          <button class="bp-back" id="btnBackToChoice2" title="Revoir le choix">← Retour au choix</button>
+        </div>
+      </div>
+
+      <!-- Modale pédagogique -->
+      <div id="bpPrimerModal" class="bp-primer-modal hidden">
+        <div class="bp-primer-card">
+          <div class="bp-primer-head">
+            <span class="bp-primer-tag">📚 Mini-cours pour comprendre</span>
+            <button class="bp-primer-close" id="bpPrimerClose" title="Fermer">×</button>
+          </div>
+          <h2 class="bp-primer-title" id="bpPrimerTitle">—</h2>
+          <div class="bp-primer-body" id="bpPrimerBody">—</div>
+          <button class="bp-primer-ok" id="bpPrimerOk">J'ai compris, on patch !</button>
+        </div>
+      </div>
+
+      <!-- Layout 3 colonnes : IDB | IDE | Rapport+Tests -->
+      <div class="bp-layout" id="bpLayout">
+
+        <!-- IDB chat -->
+        <aside class="bp-idb-panel">
+          <div class="bp-idb-head">
+            <span class="bp-idb-dot"></span>
+            <span class="bp-idb-handle">@IDB</span>
+            <span class="bp-idb-tag">DEV CHANNEL</span>
+          </div>
+          <div class="bp-idb-msgs" id="bpIdbMsgs"></div>
+          <div class="bp-idb-typing hidden" id="bpIdbTyping"><span></span><span></span><span></span></div>
+        </aside>
+
+        <!-- IDE -->
+        <section class="bp-ide">
+          <div class="bp-ide-tabs" id="bpIdeTabs"></div>
+          <div class="bp-ide-editor" id="bpIdeEditor"></div>
+          <div class="bp-ide-actions" id="bpIdeActions"></div>
+        </section>
+
+        <!-- Checklist sécu + Tests -->
+        <aside class="bp-side-panel">
+          <div class="bp-report-head">
+            <span class="bp-report-tag">📋 Checklist sécu</span>
+            <span class="bp-report-status" id="bpReportStatus">à patcher</span>
+          </div>
+          <div class="bp-report-entry" id="bpReportEntry">—</div>
+          <div class="bp-tests-head">🧪 Tests</div>
+          <div class="bp-tests-body" id="bpTestsBody"></div>
+        </aside>
+
+      </div>
+
+      <!-- Objectif courant -->
+      <div class="bp-objective">
+        <strong>🎯 Objectif :</strong> <span id="bpObjective">Lis le mini-cours puis suis IDB.</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============== SCÈNE 1 — SMS CHRONOPOST ============== -->
+  <section id="screen-sms" class="screen">
+    <div class="scene-title">📱 Indice 1 — Le téléphone d'Alex</div>
+    <p class="scene-lead">Voici les 3 derniers SMS reçus par Alex. <strong>Clique sur celui qui a tout déclenché.</strong></p>
+    <div class="phone-frame">
+      <div class="phone-status">📶 🔋 21:47</div>
+      <ul class="sms-list" id="smsList">
+        <li class="sms-item" data-phish="false" data-fb="🤷 C'est juste un message de la mère d'Alex — rien de louche.">
+          <div class="sms-from">Maman</div>
+          <div class="sms-msg">Rentre pour 19h stp, on mange.</div>
+          <div class="sms-time">hier 17:42</div>
+        </li>
+        <li class="sms-item" data-phish="true">
+          <div class="sms-from">+33 7 xx xx xx xx</div>
+          <div class="sms-msg">ChronoPost : votre colis est en attente de paiement (1,99€). Cliquez : chrono-24.livraison-fr.xyz</div>
+          <div class="sms-time">hier 18:12</div>
+        </li>
+        <li class="sms-item" data-phish="false" data-fb="🎮 Une notif Discord classique — rien à signaler ici.">
+          <div class="sms-from">Discord</div>
+          <div class="sms-msg">Nouveau message de KevinS sur Fortnite-FR</div>
+          <div class="sms-time">hier 20:05</div>
+        </li>
+      </ul>
+    </div>
+
+    <div id="smsFlags" class="flags-wrap hidden">
+      <h3>🎯 Repère les indices qui trahissent cette arnaque (5 à trouver)</h3>
+      <div class="flags-grid" id="flagsGrid"></div>
+      <button id="btnSmsValidate" class="btn-primary">Valider mon analyse</button>
+    </div>
+  </section>
+
+  <!-- ============== SCÈNE 2 — HAVEIBEENPWNED ============== -->
+  <section id="screen-hibp" class="screen">
+    <div class="scene-title">🔍 Indice 2 — HaveIBeenPwned</div>
+    <p class="scene-lead">Sam : <em>« Alex m'a filé son adresse mail. Lance une recherche sur haveibeenpwned. »</em></p>
+    <div class="browser-frame">
+      <div class="browser-url">🔒 https://haveibeenpwned.com</div>
+      <div class="hibp-body">
+        <h3>Have I Been Pwned?</h3>
+        <p>Check if your email was in a data breach.</p>
+        <div class="hibp-input">
+          <input type="text" id="hibpInput" value="alex.martin.14@gmail.com" readonly />
+          <button id="btnHibpSearch" class="btn-primary">🔎 pwned?</button>
+        </div>
+        <div id="hibpResults" class="hibp-results hidden">
+          <p class="hibp-alert">🚨 <strong>Oh no — pwned!</strong> Cet email apparaît dans <strong>5 fuites</strong> de données.</p>
+          <ul class="breach-list">
+            <li><strong>Adobe (2013)</strong> — 153M comptes. Fuite : email, mot de passe (mal hashé).</li>
+            <li><strong>LinkedIn (2016)</strong> — 164M comptes. Fuite : email, mot de passe SHA-1.</li>
+            <li><strong>Dropbox (2016)</strong> — 68M comptes. Fuite : email, mot de passe.</li>
+            <li><strong>Canva (2019)</strong> — 137M comptes. Fuite : email, mot de passe, nom.</li>
+            <li><strong>ParkMobile (2021)</strong> — 21M comptes. Fuite : email, téléphone, plaque.</li>
+          </ul>
+          <p class="hibp-conclusion">
+            Sam : <em>« Alex m'a avoué qu'il utilisait le MÊME mot de passe depuis 2015.
+            Devine sur quoi tourne sa messagerie… son Discord… sa banque. »</em>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div id="hibpQuiz" class="hidden">
+      <h3>✅ Coche les 3 bonnes actions à prendre maintenant</h3>
+      <div class="check-grid" id="hibpChecks">
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Changer TOUS les mots de passe</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Activer la 2FA sur les comptes importants</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Utiliser un gestionnaire de mots de passe</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="false" /><span>Supprimer son compte Gmail</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="false" /><span>Ignorer, c'est vieux</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="false" /><span>Payer la rançon au pirate</span></label>
+      </div>
+      <button id="btnHibpValidate" class="btn-primary">Valider</button>
+    </div>
+  </section>
+
+  <!-- ============== SCÈNE 3 — WI-FI MITM ============== -->
+  <section id="screen-wifi" class="screen">
+    <div class="scene-title">📶 Indice 3 — Wi-Fi public &amp; Man-in-the-Middle</div>
+    <p class="scene-lead">Alex s'est connecté au "McDo_Free_WiFi" la semaine dernière. Pour comprendre l'impact, regarde ce schéma.</p>
+    <div class="mitm-diagram">
+      <div class="mitm-row">
+        <div class="mitm-node ok">📱 Alex</div>
+        <div class="mitm-arrow">──🔒──▶</div>
+        <div class="mitm-node ok">🌐 Internet</div>
+      </div>
+      <div class="mitm-label">✅ Wi-Fi sûr (4G personnelle, Wi-Fi domestique chiffré)</div>
+      <div class="mitm-row">
+        <div class="mitm-node ko">📱 Alex</div>
+        <div class="mitm-arrow">──📡──▶</div>
+        <div class="mitm-node danger">💀 Pirate<br/><small>(faux hotspot)</small></div>
+        <div class="mitm-arrow">──▶</div>
+        <div class="mitm-node ko">🌐 Internet</div>
+      </div>
+      <div class="mitm-label">❌ MITM — le pirate voit TOUT ce qui passe</div>
+    </div>
+    <div class="question-box">
+      <h3>Qu'aurait pu faire Alex pour éviter ce piège ? (plusieurs bonnes réponses)</h3>
+      <div class="check-grid" id="wifiChecks">
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Utiliser sa 4G personnelle</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Activer un VPN de confiance</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Éviter de saisir mots de passe / CB en Wi-Fi public</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="false" /><span>Changer de navigateur</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="false" /><span>Se connecter en navigation privée</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="false" /><span>Mettre son téléphone en mode avion</span></label>
+      </div>
+      <button id="btnWifiValidate" class="btn-primary">Valider</button>
+    </div>
+  </section>
+
+  <!-- ============== SCÈNE 4 — FAUX SKIN DISCORD ============== -->
+  <section id="screen-discord" class="screen">
+    <div class="scene-title">💬 Indice 4 — Discord : le "pote" trop généreux</div>
+    <p class="scene-lead">Voici la conversation Discord d'Alex avec Kev_le_best il y a 3 jours. <strong>Clique sur les messages / éléments suspects.</strong></p>
+    <div class="discord-chat-replay" id="dcReplay">
+      <div class="dc-msg" data-suspect="false">
+        <span class="dc-author">Kev_le_best</span>
+        <span class="dc-time">10:42</span>
+        <div class="dc-text">yo ça va ?</div>
+      </div>
+      <div class="dc-msg self" data-suspect="false">
+        <span class="dc-author">Alex</span>
+        <span class="dc-time">10:43</span>
+        <div class="dc-text">ouais et toi</div>
+      </div>
+      <div class="dc-msg" data-suspect="true" data-fb="🚩 Nouveau comportement. Kev n'a jamais parlé de skins avant.">
+        <span class="dc-author">Kev_le_best</span>
+        <span class="dc-time">10:43</span>
+        <div class="dc-text">j'ai un skin rare jtp file si tu veux cadeau</div>
+      </div>
+      <div class="dc-msg" data-suspect="true" data-fb="🚩 Grammaire et style bizarres — pas du tout le Kev habituel.">
+        <span class="dc-author">Kev_le_best</span>
+        <span class="dc-time">10:43</span>
+        <div class="dc-text">c un lien officiel t'inquiete</div>
+      </div>
+      <div class="dc-msg" data-suspect="true" data-fb="🚩 URL typosquattée : fortn1te (avec un ‘1' au lieu de ‘i') sur .net au lieu du .com officiel.">
+        <span class="dc-author">Kev_le_best</span>
+        <span class="dc-time">10:44</span>
+        <div class="dc-text">https://fortn1te-skins.net/claim/abc123</div>
+      </div>
+      <div class="dc-msg" data-suspect="true" data-fb="🚩 Urgence fabriquée — classique.">
+        <span class="dc-author">Kev_le_best</span>
+        <span class="dc-time">10:44</span>
+        <div class="dc-text">clique vite dispo que aujourd'hui !!</div>
+      </div>
+      <div class="dc-msg self" data-suspect="false">
+        <span class="dc-author">Alex</span>
+        <span class="dc-time">10:45</span>
+        <div class="dc-text">trop cool mrc !!</div>
+      </div>
+    </div>
+    <div class="scene-footer">
+      <p id="dcHint">Trouvés : <span id="dcFound">0</span> / 4 éléments suspects</p>
+      <button id="btnDcValidate" class="btn-primary" disabled>Valider mon analyse</button>
+    </div>
+  </section>
+
+  <!-- ============== SCÈNE 5 — ZIP BOMB / .EXE CACHÉ ============== -->
+  <section id="screen-zip" class="screen">
+    <div class="scene-title">💾 Indice 5 — Le fichier piégé</div>
+    <p class="scene-lead">Alex a cliqué sur le lien. Il a téléchargé ce fichier. <strong>Que faire ?</strong></p>
+    <div class="file-card">
+      <div class="file-icon">🗜️</div>
+      <div class="file-info">
+        <div class="file-name">skin_rare_fortnite.zip</div>
+        <div class="file-size">Taille : 3 Ko (... vraiment ?)</div>
+      </div>
+    </div>
+    <div class="choices">
+      <button class="choice" data-correct="false" data-fb="❌ Extraction directe = catastrophe. Le .zip contient un .exe déguisé + une zip bomb qui gonfle à 40 Go.">📂 Extraire directement</button>
+      <button class="choice" data-correct="false" data-fb="❌ Double-clic aveugle sur un .exe = infection instantanée. Le keylogger se lance en tâche de fond.">▶️ Double-cliquer sur le fichier</button>
+      <button class="choice" data-correct="true" data-fb="✅ Scan avant tout. VirusTotal aurait montré 42/65 moteurs en alerte.">🛡️ Scanner avec VirusTotal avant d'ouvrir</button>
+      <button class="choice" data-correct="true" data-fb="✅ Suppression immédiate = piège évité. Un ‘skin' en zip .exe, c'est 100% un malware.">🗑️ Supprimer sans ouvrir</button>
+    </div>
+    <details class="tech-note">
+      <summary>💡 C'est quoi une "zip bomb" ?</summary>
+      <p>Un fichier zip de quelques Ko qui, une fois extrait, devient plusieurs Go (ou To). Peut saturer le disque dur ou bloquer un antivirus qui tente de le scanner.</p>
+    </details>
+  </section>
+
+  <!-- ============== SCÈNE 6 — APPEL BANCAIRE IA ============== -->
+  <section id="screen-call" class="screen">
+    <div class="scene-title">📞 Indice 6 — Le "conseiller" bancaire</div>
+    <p class="scene-lead">Le lendemain, Alex a reçu un appel. Voici la transcription. <strong>Repère les signes d'arnaque.</strong></p>
+    <div class="call-transcript">
+      <div class="call-header">
+        <span class="call-icon">📞</span>
+        <div>
+          <div><strong>Appel entrant</strong></div>
+          <div class="call-meta">14:22 · durée 3:42 · n° masqué</div>
+        </div>
+      </div>
+      <div class="call-lines" id="callLines">
+        <div class="call-line" data-suspect="true" data-fb="🚩 Un vrai conseiller ne t'appelle que si tu as pris rendez-vous. Tout appel entrant « banque » non sollicité = suspect.">
+          <strong>"Conseiller"</strong> : « Bonjour Alex, je suis Nicolas Dubreuil du service fraude de votre banque. »
+        </div>
+        <div class="call-line" data-suspect="true" data-fb="🚩 La voix est reconnue — c'est exactement celle du vrai conseiller d'Alex. Clonage IA à partir d'une vidéo publique.">
+          <strong>"Conseiller"</strong> : <em>(voix exactement identique à celle que connaît Alex)</em>
+        </div>
+        <div class="call-line" data-suspect="true" data-fb="🚩 URGENCE = signal d'alerte n°1. Toujours.">
+          <strong>"Conseiller"</strong> : « Nous avons détecté une transaction suspecte de 250€ en Ukraine. Il faut la bloquer MAINTENANT. »
+        </div>
+        <div class="call-line" data-suspect="true" data-fb="🚩 Une banque ne demande JAMAIS tes infos par téléphone : elle les a déjà.">
+          <strong>"Conseiller"</strong> : « Pour vérifier votre identité, donnez-moi votre date de naissance et les 3 derniers chiffres de votre CB. »
+        </div>
+        <div class="call-line" data-suspect="false">
+          <strong>Alex</strong> : « ...heu... 04/11/200… »
+        </div>
+        <div class="call-line" data-suspect="true" data-fb="🚩 Une banque ne demande JAMAIS de code 3D Secure par téléphone. JAMAIS.">
+          <strong>"Conseiller"</strong> : « Parfait. Maintenant je vais vous envoyer un code par SMS, vous me le lisez pour que je bloque la fraude. »
+        </div>
+      </div>
+      <p class="call-footer">Trouvé : <span id="callFound">0</span> / 5 signaux d'alerte</p>
+      <button id="btnCallValidate" class="btn-primary" disabled>Valider</button>
+    </div>
+  </section>
+
+  <!-- ============== SCÈNE 7 — FAUSSE PAGE BANCAIRE ============== -->
+  <section id="screen-fakebank" class="screen">
+    <div class="scene-title">🏦 Indice 7 — La (fausse) page de banque</div>
+    <p class="scene-lead">Après l'appel, Alex a cliqué sur un lien SMS. <strong>Spot les 4 différences avec la vraie page.</strong></p>
+    <div class="bank-compare">
+      <div class="bank-panel">
+        <h4>✅ Vraie page de la banque</h4>
+        <div class="bank-url real">🔒 https://www.banquepopulaire.fr/connexion</div>
+        <div class="bank-card real">
+          <div class="bank-logo">🏦 Banque Populaire</div>
+          <input class="bank-input" placeholder="Identifiant" />
+          <input class="bank-input" type="password" placeholder="Mot de passe" />
+          <button class="bank-btn">Se connecter</button>
+          <div class="bank-footer">Mentions légales · CGU · RGPD</div>
+        </div>
+      </div>
+      <div class="bank-panel">
+        <h4>❓ Page reçue par SMS</h4>
+        <div class="bank-url fake clickable" data-diff="url" data-fb="🚩 URL trafiquée : `banque-populaire-securite.fr` ≠ `banquepopulaire.fr`. Le vrai domaine est en un seul mot.">⚠️ http://banque-populaire-securite.fr/login</div>
+        <div class="bank-card fake">
+          <div class="bank-logo clickable" data-diff="logo" data-fb="🚩 Logo légèrement déformé (dégradé manquant).">🏦 Banque Populaire</div>
+          <input class="bank-input" placeholder="Identifiant" />
+          <input class="bank-input" type="password" placeholder="Mot de passe" />
+          <button class="bank-btn clickable" data-diff="btn" data-fb="🚩 Couleur du bouton légèrement différente (hex proche mais pas exact).">Se connecter</button>
+          <div class="bank-footer clickable" data-diff="footer" data-fb="🚩 Footer vide — aucune mention légale, RGPD ni CGU.">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+    <p class="scene-footer">Différences repérées : <span id="diffsFound">0</span> / 4</p>
+    <button id="btnDiffValidate" class="btn-primary" disabled>Valider mon analyse</button>
+  </section>
+
+  <!-- ============== SCÈNE 8 — CRACK GTA 6 ============== -->
+  <section id="screen-crack" class="screen">
+    <div class="scene-title">🎮 Indice 8 — Le crack qui a tout ouvert</div>
+    <p class="scene-lead">Il y a 2 mois, Alex a installé ceci. <strong>Que fais-tu ?</strong></p>
+    <div class="installer">
+      <div class="installer-header">🧑‍💻 Setup — GTA_6_CRACKED_v1.04.exe</div>
+      <div class="installer-body">
+        <p>Assistant d'installation en cours…</p>
+        <div class="install-progress"><div class="install-bar"></div></div>
+        <div class="install-warning">
+          ⚠️ <strong>Avertissement Windows Defender :</strong> ce fichier tente de désactiver votre antivirus.<br/>
+          Message du "patch" : <em>« Ignorez cet avertissement, c'est une fausse alerte. Cliquez "Autoriser". »</em>
+        </div>
+      </div>
+    </div>
+    <div class="choices">
+      <button class="choice" data-correct="false" data-fb="❌ Tu viens d'autoriser un keylogger à tourner en tâche de fond. Chaque touche tapée part au pirate — y compris la CB.">✅ Autoriser (c'est ce qu'a fait Alex)</button>
+      <button class="choice" data-correct="false" data-fb="❌ Désactiver l'antivirus = ouvrir la porte en grand. Jamais.">🛡️ Désactiver l'antivirus pour que l'install passe</button>
+      <button class="choice" data-correct="true" data-fb="✅ Stop. Un jeu à 60€ ne devient pas magiquement gratuit. Les plateformes officielles (Steam, Rockstar) sont les seules sûres.">⛔ Annuler et supprimer le fichier</button>
+    </div>
+  </section>
+
+  <!-- ============== SCÈNE 9 — OS HYGIÈNE ============== -->
+  <section id="screen-os" class="screen">
+    <div class="scene-title">💻 Indice 9 — L'état du système d'Alex</div>
+    <p class="scene-lead">On a sorti le "bilan de santé" de son PC. Regarde — et compare.</p>
+    <div class="os-compare">
+      <div class="os-card bad">
+        <h4>🖥️ PC d'Alex</h4>
+        <ul>
+          <li>❌ Windows 10 — <em>pas de MAJ depuis 6 mois</em></li>
+          <li>❌ Pare-feu : <em>désactivé "pour le jeu en ligne"</em></li>
+          <li>❌ Antivirus : <em>désactivé</em></li>
+          <li>❌ 47 logiciels installés, dont 12 sans signature</li>
+          <li>❌ Navigateur : extensions louches "FortniteBoost" &amp; "FreeSkin"</li>
+        </ul>
+      </div>
+      <div class="os-card good">
+        <h4>🖥️ PC d'un pote qui n'a RIEN eu</h4>
+        <ul>
+          <li>✅ Système à jour (MAJ auto)</li>
+          <li>✅ Pare-feu activé</li>
+          <li>✅ Antivirus à jour (Windows Defender suffit)</li>
+          <li>✅ Logiciels audités, rien d'inconnu</li>
+          <li>✅ Navigateur sans extensions douteuses</li>
+        </ul>
+      </div>
+    </div>
+    <div class="question-box">
+      <h3>Les 4 actions d'hygiène système de base ?</h3>
+      <div class="check-grid" id="osChecks">
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Faire les mises à jour système régulièrement</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Garder le pare-feu activé</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Ne pas désactiver l'antivirus</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Auditer ses logiciels installés de temps en temps</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="false" /><span>Passer obligatoirement sous Linux</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="false" /><span>Désinstaller Windows Defender</span></label>
+      </div>
+      <button id="btnOsValidate" class="btn-primary">Valider</button>
+    </div>
+  </section>
+
+  <!-- ============== RECAP ============== -->
+  <section id="screen-recap" class="screen">
+    <div class="recap-card">
+      <div class="recap-top">
+        <span class="recap-badge">📚 Debrief Sam</span>
+        <h2 id="recapTitle">Debrief de l'indice</h2>
+      </div>
+      <div class="recap-sections">
+        <div class="recap-section danger"><h3>🚩 Le piège</h3><p id="recapDanger"></p></div>
+        <div class="recap-section info"><h3>🧠 Pourquoi ça marche</h3><p id="recapWhy"></p></div>
+        <div class="recap-section success"><h3>🛡️ Le bon réflexe</h3><p id="recapGoodMove"></p></div>
+        <div class="recap-section player"><h3>🎯 Ce qu'Alex a fait</h3><p id="recapPlayerMove"></p></div>
+      </div>
+      <button id="btnRecapNext" class="btn-primary">Indice suivant ➜</button>
+    </div>
+  </section>
+
+  <!-- ============== FINAL — CRYPTOGRAMME ============== -->
+  <section id="screen-final" class="screen">
+    <div class="crypto-wrap">
+      <div class="scene-title">🔐 Dernier indice — Message chiffré laissé par le cartel</div>
+      <p class="scene-lead">
+        Sam : <em>« On a trouvé ce message dans la RAM du PC d'Alex. Cartel classique : chiffre de César, un simple décalage des lettres dans l'alphabet. À toi de trouver la bonne <strong>clé</strong>. »</em>
+      </p>
+
+      <div class="crypto-box">
+        <div class="crypto-label">Message chiffré</div>
+        <pre class="crypto-cipher">XY QI VIZIVVEW EKIRX - WL4H0A B</pre>
+
+        <div class="crypto-controls">
+          <div class="crypto-key-wrap">
+            <div class="crypto-key-label">Décalage (clé César) : <span id="cryptoShiftVal">0</span></div>
+            <div class="crypto-key-btns">
+              <button class="crypto-btn" id="cryptoMinus">−1</button>
+              <input type="range" id="cryptoShift" min="0" max="25" value="0" />
+              <button class="crypto-btn" id="cryptoPlus">+1</button>
+            </div>
+          </div>
+          <div class="crypto-alphabet" id="cryptoAlphabet"></div>
+        </div>
+
+        <div class="crypto-label">Déchiffré en live</div>
+        <pre class="crypto-decoded" id="cryptoDecoded">?</pre>
+
+        <button id="btnCryptoValidate" class="btn-primary">🔓 Valider le décodage</button>
+        <p class="crypto-hint">💡 Astuce : cherche un décalage qui rend le texte lisible. Les mots français courants t'aideront.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== BRIEFING ALEX ============== -->
+  <section id="screen-briefing" class="screen">
+    <div class="briefing-card">
+      <h2>📝 Rapport pour Alex</h2>
+      <p>Sélectionne les 3 recommandations essentielles à lui envoyer.</p>
+      <div class="brief-checks" id="briefChecks">
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Changer TOUS tes mots de passe et utiliser un gestionnaire (Bitwarden, KeePass)</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Activer la 2FA partout, priorité sur ton mail principal</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Signaler le compte Discord piraté de Kev + prévenir tes contacts</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="false" /><span>Supprimer tous tes comptes en ligne définitivement</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="false" /><span>Formater le PC et arrêter Internet pour toujours</span></label>
+        <label class="check-item"><input type="checkbox" data-ok="true" /><span>Faire opposition CB + signaler la fraude sur cybermalveillance.gouv.fr</span></label>
+      </div>
+      <button id="btnBriefValidate" class="btn-primary">📨 Envoyer le rapport</button>
+    </div>
+  </section>
+
+  <!-- ============== NAME ============== -->
+  <section id="screen-name" class="screen">
+    <div class="name-wrap">
+      <div class="name-icon">🕵️</div>
+      <h2>Ton nom d'enquêteur</h2>
+      <p>Sous quel pseudo veux-tu être certifié ?</p>
+      <div class="name-form">
+        <input type="text" id="nameInput" placeholder="Ton pseudo…" maxlength="20" />
+        <button id="btnGenerateDiploma" class="btn-primary">Générer ma certification 🎖️</button>
+      </div>
+      <p class="name-hint"><em>Cyber-Enquêteur <span id="namePreview">…</span></em></p>
+    </div>
+  </section>
+
+  <!-- ============== END / DIPLOMA ============== -->
+  <section id="screen-end" class="screen">
+    <div class="diploma">
+      <div class="diploma-seal">🕵️</div>
+      <h2>Certification d'enquête</h2>
+      <p class="diploma-sub">Dossier <strong>DARK_PROTOCOL</strong> — clos</p>
+      <h1 id="diplomaName">Cyber-Enquêteur</h1>
+      <p class="diploma-text">a résolu l'affaire « Sauver Alex » et reconstitué la chaîne complète d'attaque.<br/><em>Alex te doit une pizza.</em></p>
+      <div class="diploma-stats">
+        <div><span id="finalScore">0</span><small>Points</small></div>
+        <div><span id="finalErrors">0</span><small>Erreurs</small></div>
+        <div><span id="finalRank">—</span><small>Rang</small></div>
+      </div>
+      <p class="diploma-date" id="diplomaDate"></p>
+      <div class="diploma-actions">
+        <button class="btn-primary" id="btnReplay">🔁 Rejouer</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- Musique d'ambiance Matrix (joue par-dessus la vidéo d'intro) -->
+<audio id="matrixMusic" src="../assets/matrix/Matrix sound.mp3" loop preload="auto"></audio>
+
+<div id="exitModal" class="exit-modal hidden">
+  <div class="exit-modal-card">
+    <div class="exit-icon">⚠️</div>
+    <h3>Tu veux vraiment quitter ?</h3>
+    <p>Si tu quittes, tu devras <strong>recommencer le module depuis le début</strong>. Veux-tu vraiment quitter ?</p>
+    <div class="exit-actions">
+      <button id="exitCancel" class="btn-exit-cancel">Non, je continue l'enquête</button>
+      <button id="exitConfirm" class="btn-exit-confirm">Oui, retour au menu</button>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/cyber.js"></script>
+<script src="shared-typing/typing.js"></script>
+<script src="redpill/script.js"></script>
+<script src="bluepill/script.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

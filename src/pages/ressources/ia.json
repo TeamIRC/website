@@ -1,79 +1,40 @@
 {
-  "templates": [
-    {
-      "id": "hero-landing",
-      "template": "Hero",
-      "content": {
-        "badge": {
-          "icon": "✨",
-          "text": "Découvrir l'IA en famille"
-        },
-        "title": {
-          "gradient": "L'Intelligence Artificielle",
-          "normal": "expliquée aux enfants"
-        },
-        "description": "Un guide complet pour comprendre l'IA générative, ses enjeux éthiques et apprendre à l'utiliser de manière responsable. Conçu pour les enfants et leurs parents.",
-        "cta": [
-          {
-            "text": "Commencer l'exploration",
-            "icon": "→",
-            "link": "/ressources/ia-ethics",
-            "primary": true
-          },
-          {
-            "text": "Voir les outils",
-            "icon": "👥",
-            "link": "/ressources/ia-tools",
-            "primary": false
-          }
-        ]
+  "template": "AiGuide",
+  "content": {
+    "title": "Explore l’IA",
+    "accent": "en famille",
+    "intro": "Moi, c’est Néo, l’oiseau du logo en version robot ! Découvre comment une intelligence artificielle peut me dessiner à partir de quelques mots.",
+    "questions": [
+      {
+        "question": "Pour inventer une histoire, l’IA te demande le nom de ton école. Que fais-tu ?",
+        "choices": ["Je lui donne le vrai nom.", "J’invente une école imaginaire.", "Je lui envoie une photo de ma classe."],
+        "answer": 1,
+        "explanation": "Une école imaginaire suffit pour ton histoire. Garde ton nom, ton adresse, ton école et tes photos pour toi."
+      },
+      {
+        "question": "Une IA affirme que tous les oiseaux savent voler. Comment vérifier ?",
+        "choices": ["Je cherche dans une encyclopédie et sur le site d’un musée.", "Je lui demande de le répéter.", "Je lui demande une image pour le prouver."],
+        "answer": 0,
+        "explanation": "Les manchots ont des ailes et pourtant ils ne volent pas ! Une IA peut se tromper. Compare plusieurs sources fiables et demande de l’aide si tu as un doute."
+      },
+      {
+        "question": "Ton professeur autorise l’IA pour trouver des idées. Comment prépares-tu ton exposé ?",
+        "choices": ["Je recopie tout le texte.", "Je change juste le titre.", "Je vérifie les idées, j’écris avec mes mots et je précise comment j’ai utilisé l’IA."],
+        "answer": 2,
+        "explanation": "Tu restes l’auteur de ton exposé. Respecte les consignes, cite tes sources et explique ce que l’IA t’a aidé à faire."
+      },
+      {
+        "question": "Une IA dessine uniquement des hommes quand tu lui demandes des scientifiques. Que remarques-tu ?",
+        "choices": ["L’image reprend un stéréotype.", "Seuls les hommes peuvent faire ce métier.", "L’IA connaît tous les scientifiques."],
+        "answer": 0,
+        "explanation": "Les exemples qui servent à entraîner une IA peuvent contenir des préjugés. Cherche des portraits de scientifiques aux parcours variés."
+      },
+      {
+        "question": "On te propose de fabriquer une fausse vidéo pour se moquer d’un camarade. Que fais-tu ?",
+        "choices": ["Je la partage seulement avec mes amis.", "Je refuse et j’en parle à un adulte de confiance.", "Je la publie sans mettre mon nom."],
+        "answer": 1,
+        "explanation": "Même inventée, une vidéo peut blesser quelqu’un. Refuse de la créer ou de la partager et demande de l’aide à un adulte."
       }
-    },
-    {
-      "id": "features-overview",
-      "template": "CardGrid",
-      "content": {
-        "title": "Que vas-tu apprendre ?",
-        "subtitle": "Explore les différentes facettes de l'intelligence artificielle à travers nos modules interactifs",
-        "items": [
-          {
-            "icon": "⚖️",
-            "title": "Éthique & Sécurité",
-            "description": "Comprendre les enjeux éthiques de l'IA pour un usage responsable",
-            "url": "/ressources/ia-ethics"
-          },
-          {
-            "icon": "✨",
-            "title": "Outils d'IA",
-            "description": "Découvrir les principaux outils d'IA générative adaptés aux enfants",
-            "url": "/ressources/ia-tools"
-          },
-          {
-            "icon": "💡",
-            "title": "Bonnes Pratiques",
-            "description": "Conseils et recommandations pour bien utiliser l'IA",
-            "url": "/ressources/ia-recommendations"
-          }
-        ],
-        "columns": 3,
-        "theme": "info"
-      }
-    },
-    {
-      "id": "final-cta",
-      "template": "Hero",
-      "content": {
-        "title": "Prêt à découvrir l'IA ?",
-        "description": "Commence ton voyage dans le monde fascinant de l'intelligence artificielle",
-        "cta": [
-          {
-            "text": "Commencer maintenant",
-            "icon": "→",
-            "link": "/ressources/ia-ethics",
-            "primary": true
-          }
-        ]
-      }
-    }
-  ]
+    ]
+  }
 }

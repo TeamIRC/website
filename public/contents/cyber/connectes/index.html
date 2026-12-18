@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Connectés – Une journée en famille</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="../shared/cyber.css" />
+</head>
+<body>
+
+<header id="hud" class="hidden">
+  <div class="hud-left"><span class="hud-logo">👨‍👩‍👧‍👦 Connectés</span></div>
+  <div class="hud-center">
+    <button id="btnBack" class="hud-back" title="Revoir un moment passé" disabled>← Voir avant</button>
+    <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+    <span id="progressLabel">Moment 0 / 6</span>
+  </div>
+  <div class="hud-right">
+    <button id="btnHome" class="hud-home" title="Retour à l'accueil Cyber">🏠 Accueil Cyber</button>
+    <div id="volumeSlot"></div>
+    <span class="score-pill">⭐ <span id="scoreValue">0</span></span>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen active">
+    <div class="home-wrap">
+      <span class="badge">👨‍👩‍👧‍👦 VERSION FAMILLE</span>
+      <h1>Connectés</h1>
+      <p class="home-sub">Une journée, 6 moments, 1 charte à co-écrire</p>
+      <p class="home-desc">
+        Bienvenue dans <strong>Connectés</strong>. On va traverser ensemble une journée ordinaire :
+        smartphone au petit-déj, ordi en soirée, groupe WhatsApp du midi.
+        <br/><br/>
+        <strong>Côté parent</strong>, <strong>côté jeune</strong> — chacun a son rôle, chacun a sa manette (⌨️ clavier partagé ou un simple tour par tour).
+        <br/><br/>
+        Objectif final : construire ensemble une charte numérique familiale qu'on affichera sur le frigo.
+      </p>
+      <div class="players-setup">
+        <h3>Installez-vous côte à côte 😊</h3>
+        <div class="player-row">
+          <label>🧑‍💼 Prénom parent : <input id="inputParent" maxlength="15" placeholder="ex: Papa" /></label>
+          <label>🧑 Prénom jeune : <input id="inputKid" maxlength="15" placeholder="ex: Noah" /></label>
+        </div>
+      </div>
+      <button class="btn-primary pulse" id="btnStart">▶ Commencer la journée</button>
+    </div>
+  </section>
+
+  <!-- MOMENT 1 — SMS RÉVEIL -->
+  <section id="screen-m1" class="screen">
+    <div class="scene-title">⏰ 7h30 — Le SMS du réveil</div>
+    <p class="scene-lead">Le téléphone de <span class="kid-name">l'enfant</span> sonne. Un SMS vient d'arriver.</p>
+    <div class="phone-frame">
+      <div class="phone-status">📶 🔋 07:32</div>
+      <div class="phone-notif">
+        <div class="notif-head"><span>📩 SMS · numéro inconnu</span></div>
+        <div class="notif-msg">ChronoPost : votre colis sera renvoyé aujourd'hui. Frais de 1,80€ à régler : https://chrono-livraison.xyz</div>
+      </div>
+    </div>
+
+    <div class="split-zone">
+      <div class="side kid">
+        <h3>🧑 Côté <span class="kid-name">jeune</span></h3>
+        <p>Que fais-tu ?</p>
+        <div class="choices mini">
+          <button class="choice" data-correct="false" data-side="kid" data-fb="🚨 Clic direct = piège ouvert. Le SMS avait tous les signaux d'alarme.">📱 Cliquer sur le lien</button>
+          <button class="choice" data-correct="true" data-side="kid" data-fb="✅ Parler à un adulte = meilleur réflexe. Toujours, même pour un SMS qui a l'air normal.">👀 Montrer le SMS à un parent d'abord</button>
+          <button class="choice" data-correct="true" data-side="kid" data-fb="✅ Bon réflexe. Les vrais colis se suivent dans l'appli officielle.">🗑️ Supprimer sans cliquer</button>
+        </div>
+      </div>
+      <div class="side parent">
+        <h3>🧑‍💼 Côté <span class="parent-name">parent</span></h3>
+        <p>Votre enfant vous montre le SMS. Votre réaction ?</p>
+        <div class="choices mini">
+          <button class="choice" data-correct="false" data-side="parent" data-fb="❌ Gronder refroidit l'habitude de demander. Rester ouvert = essentiel.">😠 « T'aurais pas dû regarder ça ! »</button>
+          <button class="choice" data-correct="true" data-side="parent" data-fb="✅ Valoriser le réflexe encourage à le reproduire.">👏 « Merci de m'avoir montré, c'est bien, c'est une arnaque. »</button>
+          <button class="choice" data-correct="true" data-side="parent" data-fb="✅ Transformer l'incident en leçon = parent 10/10.">🧠 « Regardons ensemble pourquoi c'est louche. »</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="discussion">
+      <h4>💬 Question à discuter à voix haute avant de continuer</h4>
+      <p>« Est-ce que tu me montrerais TOUS les SMS bizarres ? Qu'est-ce qui te ferait hésiter à me les montrer ? »</p>
+      <button id="btnM1Next" class="btn-primary" disabled>On a discuté ➜</button>
+    </div>
+  </section>
+
+  <!-- MOMENT 2 — PARENT AU BUREAU -->
+  <section id="screen-m2" class="screen">
+    <div class="scene-title">💼 10h — Le parent au bureau</div>
+    <p class="scene-lead"><span class="parent-name">Le parent</span> reçoit un mail "urgent" au boulot. Cette fois, c'est <strong>l'enfant qui coache</strong>.</p>
+    <div class="mail-card">
+      <div class="mail-from"><strong>De :</strong> netflix-securite@netflix-verify.com</div>
+      <div class="mail-subject">🚨 Votre abonnement Netflix sera suspendu dans 24h</div>
+      <div class="mail-body">
+        <p>Chère cliente,</p>
+        <p>Nous n'avons pas pu débiter votre carte. Cliquez sous 24h pour réactiver votre compte :</p>
+        <p><a class="fake-link">👉 Mettre à jour mon paiement</a></p>
+      </div>
+    </div>
+
+    <div class="split-zone">
+      <div class="side kid">
+        <h3>🧑 Côté <span class="kid-name">jeune</span> (coach)</h3>
+        <p>Quels indices montrent au parent que c'est un piège ? (coche tout ce qui est suspect)</p>
+        <div class="check-grid mini">
+          <label class="check-item"><input type="checkbox" data-ok="true" /><span>📧 Domaine "netflix-verify.com" au lieu de netflix.com</span></label>
+          <label class="check-item"><input type="checkbox" data-ok="true" /><span>⏳ Urgence ("dans 24h")</span></label>
+          <label class="check-item"><input type="checkbox" data-ok="true" /><span>👤 "Chère cliente" (générique, pas de prénom)</span></label>
+          <label class="check-item"><input type="checkbox" data-ok="false" /><span>✉️ Le mail a une image</span></label>
+          <label class="check-item"><input type="checkbox" data-ok="false" /><span>Le mail contient le mot "Netflix"</span></label>
+        </div>
+      </div>
+      <div class="side parent">
+        <h3>🧑‍💼 Côté <span class="parent-name">parent</span></h3>
+        <p>Après les explications du jeune, que fais-tu ?</p>
+        <div class="choices mini">
+          <button class="choice" data-correct="false" data-side="parent" data-fb="❌ Cliquer = piège ouvert. L'enfant avait raison de prévenir.">🔗 Je clique quand même, on verra bien</button>
+          <button class="choice" data-correct="true" data-side="parent" data-fb="✅ Bon réflexe. J'ouvre netflix.com dans un nouvel onglet depuis mes favoris.">🌐 Je vais sur netflix.com à la main, séparément</button>
+          <button class="choice" data-correct="true" data-side="parent" data-fb="✅ Parfait : marquer comme spam + signaler. Merci le jeune coach !">🚫 Je marque comme spam et supprime</button>
+        </div>
+      </div>
+    </div>
+
+    <button id="btnM2Validate" class="btn-primary" disabled>Valider nos choix</button>
+  </section>
+
+  <!-- MOMENT 3 — V-BUCKS À L'ÉCOLE -->
+  <section id="screen-m3" class="screen">
+    <div class="scene-title">🏫 12h — À l'école, un lien alléchant</div>
+    <p class="scene-lead">À la récré, un "pote" envoie un lien sur Discord à <span class="kid-name">l'enfant</span>.</p>
+    <div class="discord-chat-replay">
+      <div class="dc-msg">
+        <span class="dc-author">LucasS</span>
+        <span class="dc-time">12:15</span>
+        <div class="dc-text">yo j'ai trouvé un site qui donne des V-Bucks gratuits 😎</div>
+      </div>
+      <div class="dc-msg">
+        <span class="dc-author">LucasS</span>
+        <span class="dc-time">12:15</span>
+        <div class="dc-text">https://free-vb.gratuit.xyz/get?code=FORTNITE2024</div>
+      </div>
+      <div class="dc-msg">
+        <span class="dc-author">LucasS</span>
+        <span class="dc-time">12:16</span>
+        <div class="dc-text">faut aller vite, offre limitée jusqu'à ce soir !!</div>
+      </div>
+    </div>
+
+    <div class="split-zone">
+      <div class="side kid">
+        <h3>🧑 Côté <span class="kid-name">jeune</span> (tu décides)</h3>
+        <div class="choices mini">
+          <button class="choice" data-correct="false" data-side="kid" data-fb="❌ Les V-Bucks gratuits n'existent pas, jamais. Ton compte Fortnite va être volé.">🎮 Je clique pour avoir les V-Bucks</button>
+          <button class="choice" data-correct="false" data-side="kid" data-fb="⚠️ Ignorer sans réagir laisse Lucas face au même piège (et peut-être piraté lui aussi).">🙄 J'ignore, sans rien dire</button>
+          <button class="choice" data-correct="true" data-side="kid" data-fb="✅ Super : tu as aidé un pote à éviter le piège, ET tu prépares la discussion du soir.">💬 Je préviens Lucas que c'est une arnaque + j'en parle au retour à la maison</button>
+        </div>
+      </div>
+      <div class="side parent">
+        <h3>🧑‍💼 Côté <span class="parent-name">parent</span> (tu observes)</h3>
+        <p>Le soir, votre enfant vous raconte. Quelle est la meilleure réaction ?</p>
+        <div class="choices mini">
+          <button class="choice" data-correct="false" data-side="parent" data-fb="❌ Interdire crée la clandestinité. L'enfant cachera la prochaine fois.">🚫 « Je te supprime Discord »</button>
+          <button class="choice" data-correct="true" data-side="parent" data-fb="✅ Curiosité + dialogue = l'enfant reviendra vers vous la prochaine fois.">🤔 « Tu peux me montrer le lien ? On va regarder ensemble. »</button>
+          <button class="choice" data-correct="true" data-side="parent" data-fb="✅ Valoriser le partage = comportement renforcé.">💪 « Merci de m'avoir prévenu, bravo d'avoir prévenu Lucas »</button>
+        </div>
+      </div>
+    </div>
+
+    <button id="btnM3Validate" class="btn-primary" disabled>Valider</button>
+  </section>
+
+  <!-- MOMENT 4 — PHOTO À PARTAGER -->
+  <section id="screen-m4" class="screen">
+    <div class="scene-title">📸 16h — Quelles photos partager ?</div>
+    <p class="scene-lead">Fin de journée d'école. <span class="kid-name">L'enfant</span> veut publier une story. <strong>Décidez ensemble lesquelles.</strong></p>
+    <div class="photo-grid">
+      <button class="photo-card" data-safe="true" data-fb="✅ Photo paysage, aucune info identifiable. OK.">
+        <div class="photo-emoji">🌳</div>
+        <p>Parc, branches d'arbres contre le ciel</p>
+      </button>
+      <button class="photo-card" data-safe="false" data-fb="🚩 Panneau d'école + nom visible → géolocalisation facile pour un inconnu.">
+        <div class="photo-emoji">🏫</div>
+        <p>Selfie devant le panneau "Collège Jean Jaurès"</p>
+      </button>
+      <button class="photo-card" data-safe="false" data-fb="🚩 Le bus scolaire avec numéro de ligne révèle l'itinéraire quotidien.">
+        <div class="photo-emoji">🚌</div>
+        <p>Bus scolaire avec numéro de ligne visible</p>
+      </button>
+      <button class="photo-card" data-safe="true" data-fb="✅ Photo de goûter, rien d'identifiable. OK.">
+        <div class="photo-emoji">🍪</div>
+        <p>Goûter de ce soir (cookie + chocolat chaud)</p>
+      </button>
+      <button class="photo-card" data-safe="false" data-fb="🚩 Un autre enfant SANS autorisation de ses parents = non. Toujours demander avant de publier.">
+        <div class="photo-emoji">👭</div>
+        <p>Selfie avec une amie (sans demander à ses parents)</p>
+      </button>
+      <button class="photo-card" data-safe="false" data-fb="🚩 Uniforme avec blason = identifie l'établissement et la classe.">
+        <div class="photo-emoji">🎽</div>
+        <p>Photo en tenue de sport avec blason du collège</p>
+      </button>
+    </div>
+    <div class="split-zone">
+      <div class="side full">
+        <h3>🤝 À décider ensemble (cliquez les photos "OK à publier")</h3>
+        <p>Compteur : <span id="photoOk">0</span> publiées · <span id="photoKo">0</span> privées</p>
+        <button id="btnM4Validate" class="btn-primary">On a décidé ensemble ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOMENT 5 — GROUPE WHATSAPP FAMILLE -->
+  <section id="screen-m5" class="screen">
+    <div class="scene-title">📱 20h — Dans le groupe WhatsApp de la famille</div>
+    <p class="scene-lead">Mamie vient de partager un lien suspect dans le groupe famille. Comment réagir <strong>sans la blesser</strong> ?</p>
+    <div class="whatsapp">
+      <div class="wa-header">👪 Famille (7 membres)</div>
+      <div class="wa-body">
+        <div class="wa-msg">
+          <div class="wa-author">Mamie 🌸</div>
+          <div class="wa-text">Regardez cette vidéo !! 😲 Le gouvernement cache un remède miracle ! Partagez vite avant que ça disparaisse : https://verite-sante.xyz</div>
+        </div>
+        <div class="wa-msg self">
+          <div class="wa-text typing-hint">(à toi d'écrire…)</div>
+        </div>
+      </div>
+    </div>
+    <div class="split-zone">
+      <div class="side full">
+        <h3>👨‍👩‍👧 Quelle réponse envoie la famille ?</h3>
+        <div class="choices">
+          <button class="choice" data-correct="false" data-fb="❌ Ignorer = Mamie continuera à partager et à diffuser sans savoir.">🙊 Ne rien répondre, ça passera</button>
+          <button class="choice" data-correct="false" data-fb="❌ Humilier en public = Mamie se ferme, plus jamais elle ne viendra demander.">😤 « Mamie arrête de partager des conneries »</button>
+          <button class="choice" data-correct="true" data-fb="✅ En privé, avec bienveillance, en donnant des outils pour vérifier. Pédagogie, pas confrontation.">💬 Lui envoyer un message privé gentil + lui montrer comment vérifier une info (Hoaxbuster, AFP Factuel)</button>
+          <button class="choice" data-correct="true" data-fb="✅ Partager l'outil au groupe rend la vérification normale, sans viser quelqu'un.">🛠️ Poster un « truc utile » dans le groupe : comment vérifier une info en 2 clics</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOMENT 6 — CHARTE -->
+  <section id="screen-m6" class="screen">
+    <div class="scene-title">📜 22h — Notre charte numérique familiale</div>
+    <p class="scene-lead">Dernière étape : <strong>co-construisez votre charte</strong>. Cochez ce sur quoi vous vous mettez d'accord. Négociez ce qui coince. 💬</p>
+    <div class="charte-wrap">
+      <h3>🤝 Ce qu'on s'engage à faire — en famille</h3>
+      <ul class="charte-list" id="charteList">
+        <li><label><input type="checkbox" data-charte /><span><strong>Règle 1 — Partage bienveillant.</strong> Si un message / SMS / lien te paraît bizarre, on le montre à un adulte. Pas de jugement, pas de punition.</span></label></li>
+        <li><label><input type="checkbox" data-charte /><span><strong>Règle 2 — Mots de passe.</strong> Chacun a les siens, mais les parents ont une copie en cas d'urgence (dans un gestionnaire, pas sur un post-it).</span></label></li>
+        <li><label><input type="checkbox" data-charte /><span><strong>Règle 3 — Photos.</strong> On ne publie pas une photo de quelqu'un (même soi) sans se poser la question : « Et si un inconnu la voyait ? »</span></label></li>
+        <li><label><input type="checkbox" data-charte /><span><strong>Règle 4 — Achats.</strong> Tout achat en ligne (jeu, skin, appli) passe par un·e parent·e, pas de CB entrée en solo avant 15 ans.</span></label></li>
+        <li><label><input type="checkbox" data-charte /><span><strong>Règle 5 — Signaler.</strong> Face à un inconnu qui met mal à l'aise, on BLOQUE, on SIGNALE, et on EN PARLE. 3018 gratuit, anonyme.</span></label></li>
+        <li><label><input type="checkbox" data-charte /><span><strong>Règle 6 — Écrans &amp; temps.</strong> Heure limite d'écran le soir, portable qui dort HORS de la chambre. On respecte de la même manière en face des parents et des enfants.</span></label></li>
+        <li><label><input type="checkbox" data-charte /><span><strong>Règle 7 — Parler.</strong> Chaque mois, on fait un « debrief cyber » : ce qu'on a vu, ce qu'on n'a pas compris, ce qui nous a fait peur. 10 min autour d'un gâteau.</span></label></li>
+      </ul>
+      <button id="btnM6Validate" class="btn-primary">📝 Générer notre charte</button>
+    </div>
+  </section>
+
+  <!-- RECAP -->
+  <section id="screen-recap" class="screen">
+    <div class="recap-card">
+      <div class="recap-top">
+        <span class="recap-badge">🎈 Moment debrief</span>
+        <h2 id="recapTitle">Debrief</h2>
+      </div>
+      <div class="recap-sections">
+        <div class="recap-section info"><h3>💡 Ce qu'on retient</h3><p id="recapWhat"></p></div>
+        <div class="recap-section success"><h3>🤝 Le bon réflexe famille</h3><p id="recapGood"></p></div>
+      </div>
+      <button id="btnRecapNext" class="btn-primary">Moment suivant ➜</button>
+    </div>
+  </section>
+
+  <!-- END — CHARTE FINALE -->
+  <section id="screen-end" class="screen">
+    <div class="charte-final">
+      <div class="charte-seal">👨‍👩‍👧‍👦</div>
+      <h1>Charte numérique</h1>
+      <p class="charte-sub">de la famille <span id="famName">—</span></p>
+      <ul id="charteSelected" class="charte-final-list"></ul>
+      <div class="signatures">
+        <div class="sig-line">
+          <div>✍️ Signature <span class="parent-name">parent</span></div>
+          <div class="sig-box"></div>
+        </div>
+        <div class="sig-line">
+          <div>✍️ Signature <span class="kid-name">jeune</span></div>
+          <div class="sig-box"></div>
+        </div>
+      </div>
+      <p class="charte-date" id="charteDate"></p>
+      <div class="end-actions">
+        <button class="btn-primary" id="btnPrint">🖨️ Imprimer la charte</button>
+        <button class="btn-secondary" id="btnReplay">🔁 Rejouer</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<div id="exitModal" class="exit-modal hidden">
+  <div class="exit-modal-card">
+    <div class="exit-icon">⚠️</div>
+    <h3>Tu veux vraiment quitter ?</h3>
+    <p>Si tu quittes, tu devras <strong>recommencer le module depuis le début</strong>. Veux-tu vraiment quitter ?</p>
+    <div class="exit-actions">
+      <button id="exitCancel" class="btn-exit-cancel">Non, on continue</button>
+      <button id="exitConfirm" class="btn-exit-confirm">Oui, retour au menu</button>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/cyber.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

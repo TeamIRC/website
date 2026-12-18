@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>κ · Cicada</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="cic-header">
+  <div class="cic-brand">
+    <span class="cic-glyph">🦗</span>
+    <div>
+      <div class="cic-title">CICADA · κ</div>
+      <div class="cic-tag">initiation des nouveaux agents</div>
+    </div>
+  </div>
+  <div class="cic-progress">
+    <span id="cicProgressLabel">PHASE I</span>
+    <div class="cic-progress-bar"><div class="cic-progress-fill" id="cicProgressFill"></div></div>
+    <span class="cic-progress-total">/ X</span>
+  </div>
+</header>
+
+<main class="cic-main">
+  <div class="cic-stage" id="cicStage"></div>
+</main>
+
+<footer class="cic-footer">
+  <span class="cic-footer-quote">— "Be the master of your reality." —</span>
+  <button class="cic-reset" id="cicReset">Recommencer</button>
+</footer>
+
+<dialog id="resetDialog" aria-labelledby="resetTitle">
+  <form method="dialog">
+    <p id="resetTitle">Effacer ta progression et revenir à la première énigme ?</p>
+    <button value="cancel">Annuler</button>
+    <button value="reset">Recommencer</button>
+  </form>
+</dialog>
+
+<!-- κ.010 -->
+<meta name="ω" content="zenith" />
+<span aria-hidden="true" data-frag="zenith" style="display:none"></span>
+
+<script src="script.js"></script>
+</body>
+</html>

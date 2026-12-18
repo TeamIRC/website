@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Forensic – Terminal d'investigation</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="../shared/cyber.css" />
+</head>
+<body>
+
+<header id="hud" class="hidden">
+  <div class="hud-left"><span class="hud-logo">🔬 Forensic</span><span class="hud-sub">— Terminal d'investigation</span></div>
+  <div class="hud-center">
+    <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+    <span id="progressLabel">Mission 0 / 12</span>
+  </div>
+  <div class="hud-right">
+    <button id="btnHome" class="hud-home" title="Retour à l'accueil Cyber">🏠 Accueil Cyber</button>
+    <div id="volumeSlot"></div>
+    <span class="score-pill">⭐ <span id="scoreValue">0</span></span>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- HOME : WAKE-UP CALL -->
+  <section id="screen-home" class="screen active">
+    <div class="home-wrap">
+      <span class="badge">⚠️ WAKE-UP CALL · 09:14</span>
+      <h1>Forensic</h1>
+      <p class="home-sub">— Terminal d'investigation —</p>
+
+      <div class="damage-board">
+        <h3>📊 Alertes critiques en attente</h3>
+        <div class="damage-grid">
+          <div class="damage-card bad">
+            <div class="damage-icon">🏦</div>
+            <div><strong>Compte pro gelé</strong><br/><small>activité suspecte détectée</small></div>
+          </div>
+          <div class="damage-card bad">
+            <div class="damage-icon">💳</div>
+            <div><strong>CB opposée</strong><br/><small>2 200 € retirés à Varsovie</small></div>
+          </div>
+          <div class="damage-card bad">
+            <div class="damage-icon">📧</div>
+            <div><strong>Mail pro compromis</strong><br/><small>virement envoyé "par toi"</small></div>
+          </div>
+          <div class="damage-card bad">
+            <div class="damage-icon">⚡</div>
+            <div><strong>CPU à 98%</strong><br/><small>processus inconnu en cours</small></div>
+          </div>
+          <div class="damage-card bad">
+            <div class="damage-icon">📱</div>
+            <div><strong>SIM désactivée</strong><br/><small>depuis 48h</small></div>
+          </div>
+          <div class="damage-card bad">
+            <div class="damage-icon">💰</div>
+            <div><strong>Wallet vidé</strong><br/><small>4 ETH sortis</small></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="home-desc">
+        Premier mois de boulot. Tu te réveilles. Tout part en vrille.
+        <br/>
+        <strong>Léa&lt;3 — WhiteRabbit</strong> t'attend sur ton terminal forensic pour tout démêler.
+      </p>
+
+      <button class="btn-primary pulse" id="btnStart">▶ $ ssh whiterabbit@forensic</button>
+    </div>
+  </section>
+
+  <!-- TERMINAL (scène unique) -->
+  <section id="screen-terminal" class="screen">
+    <div class="terminal-layout">
+
+      <!-- Léa panel -->
+      <aside class="lea-panel">
+        <div class="lea-header">
+          <div class="lea-avatar">🐰</div>
+          <div class="lea-info">
+            <div class="lea-name">Léa&lt;3</div>
+            <div class="lea-handle">@WhiteRabbit</div>
+          </div>
+          <span class="lea-status" title="connectée">●</span>
+        </div>
+
+        <div class="lea-msg" id="leaMsg">
+          <p>Prête ? On commence.</p>
+        </div>
+
+        <div class="lea-actions">
+          <span class="lea-tip">💡 Astuce : clique sur une commande dans la bulle pour la coller dans le terminal. Tape <code>help</code> pour revoir les options.</span>
+        </div>
+
+        <div class="lea-step">
+          <span>Mission <strong id="stepNum">1</strong> / <span id="stepTotal">12</span></span>
+        </div>
+      </aside>
+
+      <!-- Terminal -->
+      <section class="terminal">
+        <div class="terminal-header">
+          <span class="term-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>
+          <span class="term-title">forensic-session · alex@reset · chiffré E2E</span>
+          <span class="term-spacer"></span>
+        </div>
+        <div class="terminal-body" id="terminalBody"></div>
+        <form class="terminal-prompt" id="termForm">
+          <span class="prompt-prefix" id="promptPrefix">alex@reset:~$</span>
+          <input type="text" id="termInput" autocomplete="off" spellcheck="false" placeholder="tape ta commande…" />
+        </form>
+      </section>
+
+      <!-- Mini-cours dynamique accumulatif -->
+      <aside class="explain-panel" id="explainPanel">
+        <div class="explain-head">
+          <span class="explain-tag">📚 Mini-cours</span>
+          <span class="explain-mission" id="explainMission">—</span>
+        </div>
+        <div class="explain-goal" id="explainGoal">
+          <strong>🎯 Objectif :</strong> <span id="explainGoalText">—</span>
+        </div>
+        <div class="explain-entries" id="explainEntries"></div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- END / DIPLOMA -->
+  <section id="screen-end" class="screen">
+    <div class="diploma">
+      <div class="diploma-seal">🎖️</div>
+      <h2>Post-Mortem Certifié</h2>
+      <p class="diploma-sub">système sécurisé · incident clos</p>
+      <pre class="diploma-report" id="diplomaReport"></pre>
+      <h1 id="diplomaName">Analyste —</h1>
+      <div class="diploma-stats">
+        <div><span id="finalScore">0</span><small>Points</small></div>
+        <div><span id="finalCmd">0</span><small>Commandes</small></div>
+        <div><span id="finalRank">—</span><small>Rang</small></div>
+      </div>
+      <p class="diploma-date" id="diplomaDate"></p>
+      <div class="diploma-actions">
+        <button class="btn-primary" id="btnReplay">🔁 Nouvelle session</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<div id="exitModal" class="exit-modal hidden">
+  <div class="exit-modal-card">
+    <div class="exit-icon">⚠️</div>
+    <h3>Tu veux vraiment quitter ?</h3>
+    <p>Si tu quittes, tu devras <strong>recommencer le module depuis le début</strong>. Veux-tu vraiment quitter ?</p>
+    <div class="exit-actions">
+      <button id="exitCancel" class="btn-exit-cancel">Non, je continue la session</button>
+      <button id="exitConfirm" class="btn-exit-confirm">Oui, retour au menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Popup WhiteRabbit : briefing avant la connexion SSH -->
+<div id="wrPopup" class="wr-popup hidden">
+  <div class="wr-popup-card">
+
+    <!-- Colonne principale -->
+    <div class="wr-main">
+      <div class="wr-popup-head">
+        <div class="wr-rabbit">🐰</div>
+        <div>
+          <div class="wr-tag">Message chiffré de</div>
+          <div class="wr-sender">Léa&lt;3 — @WhiteRabbit</div>
+        </div>
+      </div>
+
+      <div class="wr-name-block">
+        <label for="wrName">Avant tout : <strong>quel est ton prénom ou pseudo ?</strong></label>
+        <input type="text" id="wrName" placeholder="ex : Sam, NeoX, Alice…" maxlength="20" autocomplete="off" />
+        <p class="wr-name-hint">Je m'en servirai pour t'appeler tout au long de la mission.</p>
+      </div>
+
+      <h2>🔬 C'est quoi le <em>Forensic</em> ?</h2>
+      <p class="wr-def">
+        Le Forensic (ou <strong>analyse forensique</strong>) désigne l'application de <strong>méthodes scientifiques</strong> pour collecter, analyser et préserver des <strong>preuves numériques</strong> après une cyberattaque ou un incident. C'est une <em>« scène de crime numérique »</em> visant à identifier l'origine de l'attaque, les méthodes utilisées et le responsable.
+      </p>
+
+      <h4 class="wr-subtitle">🔑 Points clés de l'analyse forensique</h4>
+      <ul class="wr-points">
+        <li><strong>Objectifs</strong> — reconstituer le déroulement d'une cyberattaque, évaluer l'impact (données volées), identifier les failles.</li>
+        <li><strong>Preuves</strong> — récupération de fichiers supprimés, analyse de journaux (logs), disques durs, mémoires vives.</li>
+        <li><strong>Usage</strong> — les rapports produits servent souvent à des procédures judiciaires ou à renforcer la sécurité.</li>
+      </ul>
+
+      <div class="wr-invite">
+        <p>Une fois ton pseudo entré, rejoins-moi sur le terminal :</p>
+        <div class="wr-creds">
+          <code class="wr-cmd">ssh whiterabbit@forensic</code>
+          <code class="wr-pw">password : <span>Les hacker</span></code>
+        </div>
+      </div>
+
+      <button id="btnOpenTerminal" class="btn-primary" disabled>💻 Ouvrir le terminal</button>
+    </div>
+
+    <!-- Colonne droite : à quoi s'attendre -->
+    <aside class="wr-aside">
+      <div class="wr-aside-head">
+        <span class="wr-aside-tag">⌨️ Comment ça se joue ?</span>
+      </div>
+      <h3>Tu vas taper des <em>vraies commandes</em></h3>
+      <p>Pour cette mission, tu joueras dans un <strong>vrai terminal</strong>. Pas de boutons à cliquer pour avancer — tu dois <strong>taper les commandes à la main</strong> dans la ligne de commande.</p>
+
+      <p class="wr-aside-rabbit">🐰 Mais ne panique pas — <strong>moi, WhiteRabbit</strong>, je serai là à chaque étape pour t'aiguiller.</p>
+
+      <ul class="wr-aside-list">
+        <li>Je te propose <strong>plusieurs commandes possibles</strong> à chaque mission</li>
+        <li>Tu peux <strong>cliquer sur une commande</strong> pour la coller dans le terminal</li>
+        <li>Si tu te trompes, je t'<strong>explique pourquoi</strong> en direct</li>
+        <li>Le <strong>mini-cours à droite</strong> garde toutes les commandes apprises en mémoire</li>
+        <li>Tape <code>help</code> à tout moment pour revoir les options</li>
+      </ul>
+
+      <p class="wr-aside-footer">⚡ Allez, on est partis ?</p>
+    </aside>
+
+  </div>
+</div>
+
+<script src="../shared/cyber.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

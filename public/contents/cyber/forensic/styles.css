@@ -1,0 +1,552 @@
+/* Forensic — Terminal d'investigation */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;
+  background:#05070d;
+  background-image:
+    radial-gradient(800px 400px at 10% -10%, #0d1a35 0%, transparent 60%),
+    radial-gradient(800px 400px at 110% 110%, #2a0e1e 0%, transparent 60%);
+  color:#d6deeb;min-height:100vh;overflow-x:hidden
+}
+button{font-family:inherit;cursor:pointer;border:none}
+.hidden{display:none !important}
+.screen{display:none;min-height:100vh;animation:fadeIn .45s ease both}
+.screen.active{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.screen.active#screen-home{padding:80px 20px 40px}
+.screen.active#screen-end{padding:80px 20px 40px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* HUD */
+#hud{
+  position:fixed;top:0;left:0;right:0;height:48px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  background:rgba(5,7,13,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid #1a2238;z-index:50;
+  font-family:Consolas,'Fira Code',monospace;font-size:13px
+}
+.hud-left{display:flex;gap:8px;align-items:baseline}
+.hud-logo{font-weight:800;color:#00d97e;letter-spacing:.5px}
+.hud-sub{color:#7a8aa8;font-size:12px}
+.hud-center{display:flex;align-items:center;gap:10px;flex:1;max-width:520px;margin:0 20px}
+.progress-wrap{flex:1;height:4px;background:#0f1420;border-radius:99px;overflow:hidden;border:1px solid #1a2238}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#00d97e,#22d3ee);transition:width .5s}
+#progressLabel{font-size:11px;color:#7a8aa8;white-space:nowrap}
+.hud-back{
+  background:rgba(0,217,126,.1);border:1px solid #00d97e;color:#00d97e;
+  padding:5px 11px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;
+  font-family:Consolas,monospace;letter-spacing:.3px;transition:.2s
+}
+.hud-back:hover{background:#00d97e;color:#05070d}
+.hud-right{display:flex;align-items:center;gap:10px;flex-shrink:0;flex-wrap:nowrap}
+.hud-left{display:flex;align-items:baseline;gap:8px;flex-shrink:0}
+.score-pill{background:#0f1420;border:1px solid #1a2238;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#00d97e}
+.hud-home{
+  background:rgba(0,217,126,.12);border:1px solid #00d97e;color:#00d97e;
+  padding:5px 11px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;transition:.2s;
+  font-family:Consolas,monospace;letter-spacing:.3px
+}
+.hud-home:hover{background:#00d97e;color:#05070d}
+
+.exit-modal{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  animation:fadeIn .2s
+}
+.exit-modal-card{
+  max-width:480px;width:100%;background:#0c1220;
+  border:2px solid #00d97e;border-radius:10px;padding:30px 28px;text-align:center;
+  box-shadow:0 30px 80px -10px rgba(0,217,126,.3);color:#d6deeb
+}
+.exit-icon{font-size:48px;margin-bottom:8px}
+.exit-modal-card h3{margin:0 0 12px;color:#00d97e;font-size:20px;font-family:Consolas,monospace}
+.exit-modal-card p{margin:0 0 22px;line-height:1.6;color:#c5c9dc;font-size:14px}
+.exit-modal-card em{color:#ff6b7a;font-weight:600}
+.exit-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-exit-cancel{
+  background:transparent;color:#00d97e;border:2px solid #00d97e;
+  padding:11px 18px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;font-family:Consolas,monospace
+}
+.btn-exit-cancel:hover{background:rgba(0,217,126,.15)}
+.btn-exit-confirm{
+  background:linear-gradient(135deg,#ff6b7a,#ef4444);color:#fff;
+  padding:11px 18px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;border:0;font-family:Consolas,monospace
+}
+.btn-exit-confirm:hover{transform:translateY(-1px)}
+
+/* ========== Popup WhiteRabbit (briefing avant SSH) ========== */
+.wr-popup{
+  position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  animation:fadeIn .2s
+}
+.wr-popup.hidden{display:none}
+.wr-popup-card{
+  max-width:1100px;width:100%;max-height:92vh;overflow-y:auto;
+  background:#0c1220;border:2px solid #00d97e;border-radius:14px;
+  padding:0;
+  box-shadow:0 30px 80px -10px rgba(0,217,126,.25);
+  font-family:'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;color:#d6deeb;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:0
+}
+.wr-main{padding:26px 30px;border-right:1px solid #1a2238}
+.wr-aside{padding:26px 28px;background:#060914;display:flex;flex-direction:column;gap:14px}
+.wr-aside-head{display:flex;justify-content:flex-end;margin-bottom:4px}
+.wr-aside-tag{
+  background:linear-gradient(135deg,#22d3ee,#5b8cff);color:#0c1220;
+  padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase
+}
+.wr-aside h3{margin:0;color:#22d3ee;font-size:20px;line-height:1.3}
+.wr-aside h3 em{color:#fbbf24;font-style:italic;font-weight:700}
+.wr-aside p{margin:0;color:#c5c9dc;line-height:1.6;font-size:14px}
+.wr-aside p strong{color:#7fe8ff}
+.wr-aside-rabbit{
+  background:rgba(34,211,238,.08);border-left:3px solid #22d3ee;padding:10px 12px;border-radius:0 6px 6px 0;
+  font-size:14px
+}
+.wr-aside-list{margin:0;padding-left:20px;color:#c5c9dc;font-size:13.5px;line-height:1.7}
+.wr-aside-list li{margin-bottom:5px}
+.wr-aside-list li strong{color:#7fe8ff}
+.wr-aside-list li code{background:#1a2238;color:#00d97e;padding:1px 6px;border-radius:3px;font-family:Consolas,monospace;font-size:12px}
+.wr-aside-footer{font-size:14px;color:#fbbf24;text-align:center;font-style:italic;margin-top:auto;padding-top:8px}
+
+@media (max-width:880px){
+  .wr-popup-card{grid-template-columns:1fr;max-width:620px}
+  .wr-main{border-right:0;border-bottom:1px solid #1a2238}
+}
+.wr-popup-head{
+  display:flex;gap:14px;align-items:center;margin-bottom:18px;
+  padding-bottom:12px;border-bottom:1px solid #1a2238
+}
+.wr-rabbit{
+  width:62px;height:62px;border-radius:50%;
+  background:linear-gradient(135deg,#fff,#d6deeb);
+  display:flex;align-items:center;justify-content:center;font-size:36px;
+  box-shadow:0 0 24px rgba(255,255,255,.2);flex-shrink:0;
+  animation:rabbitPulse 2s ease-in-out infinite
+}
+@keyframes rabbitPulse{0%,100%{transform:scale(1);box-shadow:0 0 24px rgba(255,255,255,.2)}50%{transform:scale(1.05);box-shadow:0 0 34px rgba(255,255,255,.4)}}
+.wr-tag{font-size:11px;color:#7a8aa8;text-transform:uppercase;letter-spacing:1.5px}
+.wr-sender{font-size:15px;color:#00d97e;font-weight:700;font-family:Consolas,monospace}
+.wr-popup h2{margin:0 0 12px;color:#22d3ee;font-size:22px;font-family:Georgia,serif}
+.wr-popup em{color:#00d97e;font-style:italic;font-weight:600}
+.wr-def{color:#c5c9dc;line-height:1.65;font-size:14.5px;margin:0 0 18px}
+.wr-subtitle{color:#7fe8ff;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px}
+.wr-points{margin:0 0 18px;padding-left:20px;color:#c5c9dc;font-size:14px;line-height:1.65}
+.wr-points li{margin-bottom:4px}
+.wr-points strong{color:#22d3ee}
+.wr-invite{background:#060914;border:1px solid #1a2238;border-radius:10px;padding:14px 18px;margin-bottom:18px}
+.wr-invite p{margin:0 0 10px;color:#7fe8ff;font-size:14px;font-style:italic}
+.wr-creds{display:flex;gap:10px;flex-direction:column}
+.wr-cmd{
+  background:#000;color:#00d97e;padding:10px 14px;border-radius:6px;
+  font-family:Consolas,'Fira Code',monospace;font-size:14px;font-weight:700;
+  border:1px solid #00d97e;letter-spacing:.5px
+}
+.wr-pw{
+  background:#000;color:#ff9aa8;padding:8px 14px;border-radius:6px;
+  font-family:Consolas,'Fira Code',monospace;font-size:12px;
+  border:1px solid #3a1414;letter-spacing:.3px
+}
+.wr-pw span{color:#fbbf24;font-weight:700;font-size:13px}
+.wr-popup .btn-primary{width:100%}
+.wr-popup .btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* Champ nom dans la popup */
+.wr-name-block{
+  background:linear-gradient(135deg,rgba(0,217,126,.1),rgba(34,211,238,.1));
+  border:1px solid #00d97e;border-radius:10px;padding:14px 16px;margin-bottom:18px
+}
+.wr-name-block label{display:block;color:#7fe8ff;font-size:14px;margin-bottom:8px}
+.wr-name-block label strong{color:#00d97e}
+#wrName{
+  width:100%;background:#000;color:#00d97e;border:1px solid #00d97e;
+  padding:10px 14px;border-radius:6px;font-family:Consolas,'Fira Code',monospace;
+  font-size:15px;font-weight:700;outline:none;letter-spacing:.5px
+}
+#wrName:focus{box-shadow:0 0 0 3px rgba(0,217,126,.25)}
+.wr-name-hint{margin:6px 0 0;color:#7a8aa8;font-size:11.5px;font-style:italic}
+
+/* Buttons */
+.btn-primary{
+  background:linear-gradient(135deg,#00d97e,#22d3ee);
+  color:#05070d;border-radius:6px;padding:12px 20px;font-weight:800;font-size:14px;
+  font-family:Consolas,'Fira Code',monospace;
+  box-shadow:0 10px 24px -12px #00d97e;transition:.2s;letter-spacing:.5px
+}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-primary:disabled{opacity:.4;cursor:default;transform:none}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,217,126,.5)}50%{box-shadow:0 0 0 14px rgba(0,217,126,0)}}
+
+/* HOME */
+.home-wrap{
+  max-width:820px;width:100%;text-align:center;
+  background:rgba(10,14,26,.85);border:1px solid #1a2238;border-radius:14px;padding:40px 32px;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.7)
+}
+.badge{
+  display:inline-block;background:rgba(239,68,68,.15);color:#ff6b7a;padding:4px 14px;
+  border-radius:4px;font-size:12px;letter-spacing:2px;font-weight:700;
+  font-family:Consolas,'Fira Code',monospace;animation:blinkBadge 2s infinite
+}
+@keyframes blinkBadge{50%{opacity:.6}}
+.home-wrap h1{
+  font-size:64px;margin:12px 0 0;letter-spacing:4px;
+  font-family:Consolas,'Fira Code',monospace;font-weight:900;
+  background:linear-gradient(135deg,#00d97e,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 30px rgba(0,217,126,.2)
+}
+.home-sub{color:#7a8aa8;font-size:14px;letter-spacing:4px;text-transform:uppercase;margin:0 0 24px;font-family:Consolas,monospace}
+.damage-board{background:#0c1220;border:1px solid #1a2238;border-radius:10px;padding:20px;margin:20px 0}
+.damage-board h3{margin:0 0 14px;color:#ff6b7a;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;font-family:Consolas,monospace}
+.damage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.damage-card{
+  background:#1a0a10;border:1px solid #3a1414;border-radius:8px;padding:12px;
+  display:flex;gap:10px;align-items:center;text-align:left;font-size:13px;color:#ff9aa8
+}
+.damage-card strong{color:#ff6b7a}
+.damage-card small{color:#94a3b8;font-size:11px}
+.damage-icon{font-size:26px}
+.home-desc{color:#b8c1d9;line-height:1.7;margin:24px 0;font-size:15px}
+
+/* ============================== TERMINAL LAYOUT ============================== */
+#screen-terminal.active{
+  padding:48px 0 0;
+  display:flex;align-items:stretch;justify-content:stretch;
+  flex-direction:column;
+  height:100vh;min-height:100vh;max-height:100vh;
+  overflow:hidden
+}
+.terminal-layout{
+  display:grid;grid-template-columns:280px 1fr 320px;
+  width:100%;height:100%;gap:0;
+  min-height:0;overflow:hidden
+}
+
+/* Léa panel */
+.lea-panel{
+  background:#0c1220;border-right:1px solid #1a2238;
+  display:flex;flex-direction:column;padding:20px;gap:14px;
+  overflow-y:auto;min-height:0
+}
+.lea-header{
+  display:flex;gap:12px;align-items:center;
+  background:#05070d;border:1px solid #1a2238;border-radius:10px;padding:12px
+}
+.lea-avatar{
+  width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#fff,#d6deeb);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  box-shadow:0 0 20px rgba(255,255,255,.15)
+}
+.lea-info{flex:1;min-width:0}
+.lea-name{font-weight:700;color:#e6e7ee;font-size:14px}
+.lea-handle{font-size:12px;color:#00d97e;font-family:Consolas,monospace}
+.lea-status{color:#00d97e;font-size:14px;animation:blinkStatus 2s infinite}
+@keyframes blinkStatus{50%{opacity:.3}}
+
+.lea-msg{
+  background:#05070d;border:1px solid #1a2238;border-left:3px solid #00d97e;
+  border-radius:6px;padding:14px 16px;color:#c5c9dc;font-size:14px;line-height:1.6;
+  flex:1;min-height:160px;animation:fadeIn .3s
+}
+.lea-msg p{margin:0 0 8px}
+.lea-msg p:last-child{margin:0}
+.lea-msg code{
+  background:#1a2238;color:#00d97e;padding:2px 6px;border-radius:3px;
+  font-family:Consolas,monospace;font-size:13px
+}
+.lea-msg strong{color:#22d3ee}
+
+.lea-actions{display:flex;gap:8px;flex-direction:column}
+.lea-btn{
+  background:#1a2238;border:1px solid #2a2f4a;color:#d6deeb;
+  padding:10px 14px;border-radius:6px;font-size:13px;font-weight:600;transition:.2s;
+  display:flex;align-items:center;gap:8px;justify-content:center
+}
+.lea-btn:hover{background:#22284a;border-color:#00d97e}
+.lea-btn.copied{background:#0a2820;border-color:#00d97e;color:#00d97e}
+.lea-btn.primary{
+  background:linear-gradient(135deg,#00d97e22,#22d3ee22);
+  border-color:#00d97e;color:#00d97e
+}
+.lea-btn.primary:hover{background:linear-gradient(135deg,#00d97e44,#22d3ee44)}
+.lea-tip{
+  font-size:11px;color:#7a8aa8;line-height:1.5;padding:8px 10px;
+  background:#060914;border:1px solid #1a2238;border-radius:6px;display:block
+}
+.lea-tip code{background:#1a2238;color:#00d97e;padding:1px 5px;border-radius:3px;font-size:11px}
+
+/* Chips de commandes cliquables dans la bulle Léa */
+.cmd-list{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px}
+.cmd-list li{display:inline-block}
+.cmd-chip{
+  background:#1a2238;color:#00d97e;padding:5px 10px;border-radius:6px;
+  font-family:Consolas,'Fira Code',monospace;font-size:12.5px;font-weight:700;
+  cursor:pointer;transition:.15s;border:1px solid #2a3050;display:inline-block
+}
+.cmd-chip:hover{background:#22d3ee;color:#05070d;border-color:#22d3ee}
+.cmd-prompt{font-size:11.5px;color:#7a8aa8;font-style:italic;margin-top:10px;line-height:1.5}
+
+/* Détail des commandes dans le panneau droit */
+.explain-detail{color:#9aa3b6;font-size:11.5px;line-height:1.45;font-style:italic}
+
+/* ========== Mini-cours ACCUMULATIF ========== */
+.explain-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #1c2640}
+.explain-tag{
+  background:linear-gradient(135deg,#00d97e,#22d3ee);color:#05070d;
+  padding:3px 10px;border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase
+}
+.explain-mission{font-family:Consolas,monospace;font-size:11px;color:#7fe8ff;text-align:right}
+.explain-goal{
+  background:#060914;border-left:3px solid #00d97e;padding:8px 10px;border-radius:0 6px 6px 0;
+  font-size:12px;line-height:1.5;color:#c5c9dc;margin-bottom:12px
+}
+.explain-goal strong{color:#00d97e}
+.explain-entries{display:flex;flex-direction:column;gap:8px}
+.explain-placeholder{
+  color:#7a8aa8;font-size:11.5px;font-style:italic;
+  padding:12px;background:#060914;border:1px dashed #1c2640;border-radius:6px;text-align:center
+}
+.explain-entry{
+  background:#060914;border:1px solid #1c2640;border-radius:6px;padding:10px 12px;
+  animation:entryIn .25s ease-out both
+}
+@keyframes entryIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.explain-entry.correct{border-left:3px solid #00d97e}
+.explain-entry.neutral{border-left:3px solid #7a8aa8}
+.explain-entry.alt{border-left:3px solid #5b8cff;opacity:.85}
+.explain-entry.not-tried{background:#0a0e1a;border-style:dashed}
+.entry-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.entry-header code{
+  background:#1a2238;color:#00d97e;padding:2px 7px;border-radius:4px;
+  font-family:Consolas,'Fira Code',monospace;font-size:11.5px;font-weight:700
+}
+.entry-tag{font-size:10px;color:#7a8aa8;font-style:italic;white-space:nowrap}
+.explain-entry.correct .entry-tag{color:#00d97e}
+.entry-desc{margin:0;color:#c5c9dc;font-size:12px;line-height:1.5}
+.explain-recap-header{
+  margin-top:14px;padding:10px;background:rgba(0,217,126,.08);border:1px solid #00d97e;border-radius:6px;
+  animation:entryIn .3s ease-out both
+}
+.explain-recap-header h4{margin:0 0 6px;color:#00d97e;font-size:13px;letter-spacing:.5px}
+.explain-recap-header p{margin:0;color:#c5c9dc;font-size:11.5px;line-height:1.5}
+.explain-continue-btn{
+  margin-top:14px;padding:12px 18px;
+  background:linear-gradient(135deg,#00d97e,#22d3ee);color:#05070d;
+  border:0;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;
+  font-family:Consolas,'Fira Code',monospace;letter-spacing:.3px;
+  box-shadow:0 8px 20px -8px #00d97e;animation:entryIn .35s ease-out both, pulseBtn 2s infinite 1s
+}
+@keyframes pulseBtn{0%,100%{box-shadow:0 8px 20px -8px #00d97e}50%{box-shadow:0 0 0 6px rgba(0,217,126,.3),0 8px 20px -8px #00d97e}}
+.explain-continue-btn:hover{transform:translateY(-1px)}
+
+.lea-step{
+  font-family:Consolas,monospace;font-size:12px;color:#7a8aa8;
+  text-align:center;padding:8px;background:#05070d;border-radius:6px;border:1px solid #1a2238
+}
+.lea-step strong{color:#00d97e}
+
+/* Terminal main */
+.terminal{
+  background:#000;display:flex;flex-direction:column;
+  font-family:Consolas,'Fira Code','Courier New',monospace;
+  color:#c5e1c5;
+  min-height:0;overflow:hidden
+}
+.terminal-header{
+  background:linear-gradient(180deg,#2a2a2a,#1a1a1a);padding:8px 14px;
+  display:flex;align-items:center;gap:14px;border-bottom:1px solid #000;flex-shrink:0
+}
+.term-dots{display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot.red{background:#ff5f56}
+.dot.yellow{background:#ffbd2e}
+.dot.green{background:#27c93f}
+.term-title{color:#aaa;font-size:12px;flex:1;text-align:center}
+.term-spacer{width:54px}
+
+.terminal-body{
+  flex:1 1 auto;min-height:0;
+  padding:14px 18px;overflow-y:auto;font-size:14px;line-height:1.55
+}
+.terminal-body .line{white-space:pre-wrap;word-break:break-word;animation:lineIn .15s ease both}
+@keyframes lineIn{from{opacity:0}to{opacity:1}}
+.terminal-body .motd{color:#22d3ee}
+.terminal-body .prompt{color:#00d97e}
+.terminal-body .cmd{color:#fff}
+.terminal-body .output{color:#c5e1c5}
+.terminal-body .alert{color:#ff6b7a;font-weight:700}
+.terminal-body .warn{color:#fbbf24}
+.terminal-body .ok{color:#00d97e;font-weight:700}
+.terminal-body .info{color:#22d3ee}
+.terminal-body .comment{color:#7a8aa8;font-style:italic}
+.terminal-body .fail{color:#ff6b7a}
+.terminal-body .box{color:#22d3ee}
+
+.terminal-prompt{
+  display:flex;align-items:center;gap:8px;padding:10px 18px;
+  background:#000;border-top:1px solid #1a2238;flex-shrink:0
+}
+.prompt-prefix{color:#00d97e;font-weight:700;font-size:14px;white-space:nowrap}
+#termInput{
+  min-width:0;
+  flex:1;background:transparent;border:0;color:#fff;font-family:inherit;font-size:14px;
+  outline:none;padding:4px 0;caret-color:#00d97e
+}
+#termInput::placeholder{color:#3a4a5a}
+.cursor-blink::after{content:"▋";animation:blinkCursor 1s infinite;color:#00d97e}
+@keyframes blinkCursor{50%{opacity:0}}
+
+/* DIPLOMA */
+.diploma{
+  max-width:760px;width:100%;background:#0a0e1a;
+  border:2px solid #00d97e;border-radius:14px;padding:40px 32px;text-align:center;
+  box-shadow:0 30px 80px -10px rgba(0,217,126,.25);color:#d6deeb
+}
+.diploma-seal{
+  font-size:56px;width:100px;height:100px;border-radius:50%;margin:0 auto 10px;
+  background:linear-gradient(135deg,#00d97e,#22d3ee);color:#05070d;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 4px #0a0e1a,0 0 0 6px #00d97e,0 12px 30px rgba(0,0,0,.4)
+}
+.diploma h2{margin:0;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:#00d97e;font-family:Consolas,monospace}
+.diploma-sub{color:#7a8aa8;font-size:13px;font-family:Consolas,monospace;margin:4px 0}
+.diploma-report{
+  background:#000;color:#c5e1c5;border:1px solid #1a2238;border-radius:6px;
+  padding:16px;text-align:left;font-size:12px;line-height:1.5;margin:20px 0;
+  overflow-x:auto
+}
+.diploma h1{font-size:28px;margin:16px 0;color:#22d3ee;font-family:Consolas,monospace}
+.diploma-stats{display:flex;justify-content:space-around;margin:20px 0;flex-wrap:wrap;gap:14px}
+.diploma-stats div{display:flex;flex-direction:column}
+.diploma-stats span{font-size:28px;font-weight:800;color:#00d97e;font-family:Consolas,monospace}
+.diploma-stats small{color:#7a8aa8;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+.diploma-date{color:#7a8aa8;font-style:italic;font-size:12px;font-family:Consolas,monospace}
+
+/* ============================== EXPLAIN PANEL (right) ============================== */
+.explain-panel{
+  background:#0c1220;border-left:1px solid #1a2238;
+  padding:20px 18px;overflow-y:auto;min-height:0;
+  display:flex;flex-direction:column;gap:14px;
+  animation:fadeIn .3s ease both
+}
+.explain-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:10px;border-bottom:1px solid #1a2238
+}
+.explain-tag{
+  display:inline-block;background:linear-gradient(135deg,#00d97e,#22d3ee);
+  color:#05070d;padding:3px 10px;border-radius:99px;font-size:11px;letter-spacing:1.5px;
+  text-transform:uppercase;font-weight:800
+}
+.explain-sub{font-family:Consolas,monospace;font-size:11px;color:#7a8aa8}
+.explain-cmd{margin:0;font-size:18px}
+.explain-cmd code{
+  background:#000;color:#00d97e;padding:6px 12px;border-radius:6px;
+  font-family:Consolas,'Fira Code',monospace;font-weight:700;border:1px solid #1a2238;
+  font-size:14px;display:inline-block;word-break:break-all;line-height:1.4
+}
+.explain-section{margin-bottom:6px}
+.explain-section h4{
+  margin:0 0 6px;color:#22d3ee;font-size:11px;letter-spacing:1.2px;
+  text-transform:uppercase;font-family:Consolas,monospace
+}
+.explain-section p{margin:0;color:#c5c9dc;line-height:1.55;font-size:13.5px}
+.explain-section ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.explain-section ul li{
+  background:#05070d;border-left:3px solid #00d97e;padding:7px 10px;border-radius:0 4px 4px 0;
+  font-size:12.5px;line-height:1.45;color:#c5c9dc
+}
+.explain-section ul li code{
+  background:#1a2238;color:#00d97e;padding:1px 5px;border-radius:3px;
+  font-family:Consolas,'Fira Code',monospace;font-size:11.5px;font-weight:700;margin-right:4px
+}
+
+/* CMD MODAL */
+.cmd-modal{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  animation:modalIn .2s ease both
+}
+@keyframes modalIn{from{opacity:0}to{opacity:1}}
+.cmd-modal-card{
+  max-width:560px;width:100%;max-height:90vh;overflow-y:auto;
+  background:#0c1220;border:2px solid #00d97e;border-radius:12px;
+  padding:28px 30px;box-shadow:0 30px 80px -10px rgba(0,217,126,.3);
+  position:relative;color:#d6deeb;
+  animation:modalCardIn .25s ease both
+}
+@keyframes modalCardIn{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.cmd-modal-close{
+  position:absolute;top:12px;right:14px;
+  background:transparent;color:#7a8aa8;font-size:18px;cursor:pointer;
+  width:32px;height:32px;border-radius:50%;transition:.2s
+}
+.cmd-modal-close:hover{background:#1a2238;color:#ff6b7a}
+.cmd-modal-header{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #1a2238}
+.cmd-modal-tag{
+  display:inline-block;background:linear-gradient(135deg,#00d97e,#22d3ee);
+  color:#05070d;padding:3px 12px;border-radius:99px;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;font-weight:800
+}
+.cmd-modal-cmd{margin:10px 0 0;font-size:24px}
+.cmd-modal-cmd code{
+  background:#000;color:#00d97e;padding:6px 14px;border-radius:6px;
+  font-family:Consolas,'Fira Code',monospace;font-weight:700;border:1px solid #1a2238
+}
+.cmd-section{margin-bottom:18px}
+.cmd-section h4{margin:0 0 6px;color:#22d3ee;font-size:13px;letter-spacing:1px;text-transform:uppercase;font-family:Consolas,monospace}
+.cmd-section p{margin:0;color:#c5c9dc;line-height:1.6;font-size:14px}
+.cmd-section ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.cmd-section ul li{
+  background:#05070d;border-left:3px solid #00d97e;padding:8px 12px;border-radius:0 4px 4px 0;
+  font-size:13px;line-height:1.5;color:#c5c9dc
+}
+.cmd-section ul li code{
+  background:#1a2238;color:#00d97e;padding:1px 6px;border-radius:3px;
+  font-family:Consolas,'Fira Code',monospace;font-size:12px;font-weight:700;margin-right:6px
+}
+.cmd-modal .btn-primary{width:100%;margin-top:6px}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#0a0e1a;border:1px solid #1a2238;padding:12px 18px;border-radius:6px;
+  font-size:13px;max-width:90vw;z-index:100;opacity:0;transition:.3s;
+  font-family:Consolas,monospace;color:#d6deeb
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:#00d97e;color:#00d97e}
+.toast.ko{border-color:#ff6b7a;color:#ff6b7a}
+
+@media (max-width:1180px){
+  .terminal-layout{grid-template-columns:260px 1fr 280px}
+}
+@media (max-width:980px){
+  .terminal-layout{grid-template-columns:240px 1fr;grid-template-rows:1fr auto}
+  .explain-panel{
+    grid-column:1 / -1;border-left:0;border-top:1px solid #1a2238;
+    max-height:220px
+  }
+}
+@media (max-width:680px){
+  .terminal-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:30% 43% 27%}
+  .lea-panel{border-right:0;border-bottom:1px solid #1a2238}
+  .lea-panel,.explain-panel{padding:8px;gap:6px;overflow-wrap:anywhere}
+  .lea-header,.lea-msg,.terminal-body,.terminal-prompt{padding:8px}
+  .lea-msg{min-height:fit-content}
+  .lea-avatar{width:26px;height:26px;font-size:16px}
+  .lea-header,.lea-actions,.lea-step,.explain-panel > *{flex-shrink:0}
+  .terminal{min-height:0}
+  .term-title,.prompt-prefix{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .prompt-prefix{max-width:45%}
+  .home-wrap h1{font-size:42px}
+  .damage-grid{grid-template-columns:1fr}
+}
+@media (max-height:530px){
+  #screen-terminal.active{height:auto;max-height:none}
+  .terminal-layout{height:540px}
+}

@@ -23,14 +23,8 @@ const socialLinks = [
   },
 ];
 
-const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value;
-  if (isMenuOpen.value) {
-    document.body.style.overflow = "hidden";
-  } else {
-    document.body.style.overflow = "auto";
-  }
-};
+const toggleMenu = () => { isMenuOpen.value = !isMenuOpen.value; };
+const closeMenu = () => { isMenuOpen.value = false; };
 
 const toggleDarkMode = () => {
   isDarkMode.value = !isDarkMode.value;
@@ -67,10 +61,10 @@ onUnmounted(() => {
     </a>
 
     <!-- Desktop Menu -->
-    <nav class="nav-links" :class="{ active: isMenuOpen }">
+    <nav id="nav-links" class="nav-links" :class="{ active: isMenuOpen }">
       <DropdownMenu :routes="sitemap.$r">
         <template #default="{ item, active }">
-          <router-link :to="'/' + item.path" class="nav-button">
+          <router-link :to="'/' + item.path" class="nav-button" @click="closeMenu">
             {{ item.title }}
             <div class="nav-button-line" :class="{ active }"></div>
           </router-link>
@@ -82,7 +76,7 @@ onUnmounted(() => {
           </div>  
         </template>
         <template #subitem="{ item, subItem }">
-          <router-link :to="'/' + item.path + '/' + subItem.path">
+          <router-link :to="'/' + item.path + '/' + subItem.path" @click="closeMenu">
             <h3>{{ subItem.title }}</h3>
             <p>{{ subItem.description }}</p>
           </router-link>
@@ -113,7 +107,8 @@ onUnmounted(() => {
       </button>
 
       <!-- Mobile Menu Toggle -->
-      <button class="mobile-menu-toggle" @click="toggleMenu">
+      <button class="mobile-menu-toggle" @click="toggleMenu" aria-controls="nav-links"
+        :aria-expanded="isMenuOpen" :aria-label="isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'">
         <v-icon :name="isMenuOpen ? 'fa-times' : 'fa-bars'" />
       </button>
     </div>
@@ -365,11 +360,21 @@ onUnmounted(() => {
 }
 
 @media (max-width: 768px) {
+  :global(body:has(.nav-links.active)) {
+    overflow: hidden;
+  }
+
+  .nav-container {
+    /* Keep the off-screen menu from widening the viewport as the header slides away. */
+    overflow-x: clip;
+  }
+
   .nav-links {
     position: fixed;
     top: 80px;
     right: -100%;
-    height: 100vh;
+    height: calc(100dvh - 80px);
+    justify-content: flex-start;
     width: 100%;
     background: var(--nav-mobile-bg);
     flex-direction: column;
@@ -381,6 +386,11 @@ onUnmounted(() => {
 
   .nav-links.active {
     right: 0;
+  }
+
+  .nav-links .adhesion-button {
+    flex: 0 0 48px;
+    align-self: center;
   }
 
   .mobile-menu-toggle {
